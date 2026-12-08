@@ -180,6 +180,10 @@
             return;
         }
 
+        if (hasRecentlyCheckedAuctionEmpty()) {
+            return;
+        }
+
         if (getCurrentGold() <= 0 || getCurrentGold() < getAuctionMinGold()) {
             return;
         }
@@ -190,6 +194,11 @@
 
         auctionBuyingStarted = true;
         window.location.href = buildAuctionAmuletsUrl(type);
+    }
+
+    function hasRecentlyCheckedAuctionEmpty() {
+        const checkedAt = Number(sessionStorage.getItem('tdmAuctionCheckedEmptyAt') || '0');
+        return checkedAt > 0 && Date.now() - checkedAt < 300000;
     }
 
     function getCurrentGold() {

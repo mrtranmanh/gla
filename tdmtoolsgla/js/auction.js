@@ -13,6 +13,7 @@
 
     const AUCTION_ITEM_TYPES = ['9', '6'];
     const AMULETS_CHECKED_PREFIX = 'tdmAuctionAmuletsCheckedAt_';
+    const AUCTION_EMPTY_CHECKED_KEY = 'tdmAuctionCheckedEmptyAt';
 
     const url = new URL(window.location.href);
     const auctionType = url.searchParams.get('ttype') === '3' ? 'mercenary' : 'gladiator';
@@ -28,10 +29,17 @@
     }
 
     if (auctionStatus && !isActiveAuctionStatus(auctionStatus)) {
+        if (auctionType === 'gladiator' && mercenaryChecked) {
+            markAuctionCheckedEmpty();
+            console.log('Da check mercenary va gladiator chua den gio');
+            return;
+        }
+
         checkOtherAuctionStatus(auctionType).then(function (otherAuction) {
             if (otherAuction.active) {
                 goToAuction(otherAuction.type, '9');
             } else {
+                markAuctionCheckedEmpty();
                 console.log('Chua den gio');
             }
         });
@@ -105,6 +113,7 @@
         });
 
         if (boughtItem) {
+            clearAuctionCheckedEmpty();
             if (itemType === '9') {
                 clearAmuletsChecked(auctionType);
             }
@@ -130,6 +139,7 @@
 
         if (auctionType === 'gladiator') {
             clearMercenaryChecked();
+            markAuctionCheckedEmpty();
         }
     }
 
@@ -175,6 +185,14 @@
 
     function clearAmuletsChecked(type) {
         sessionStorage.removeItem(AMULETS_CHECKED_PREFIX + type);
+    }
+
+    function markAuctionCheckedEmpty() {
+        sessionStorage.setItem(AUCTION_EMPTY_CHECKED_KEY, String(Date.now()));
+    }
+
+    function clearAuctionCheckedEmpty() {
+        sessionStorage.removeItem(AUCTION_EMPTY_CHECKED_KEY);
     }
 
     function checkOtherAuctionStatus(currentType) {
