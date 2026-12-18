@@ -337,8 +337,18 @@
         { key: '0', label: 'Green' },
         { key: '1', label: 'Blue' },
         { key: '2', label: 'Purple' },
-        { key: '3', label: 'Orange' }
+        { key: '3', label: 'Orange' },
+        { key: '4', label: 'Red' }
     ];
+
+    // Package Rotation
+    let packageRotationEnabled = localStorage.getItem('tdmPackageRotationEnabled') === 'true';
+    let packageRotationDays = localStorage.getItem('tdmPackageRotationDays') !== null
+        ? localStorage.getItem('tdmPackageRotationDays')
+        : '1';
+    let packageRotationInterval = localStorage.getItem('tdmPackageRotationInterval') !== null
+        ? localStorage.getItem('tdmPackageRotationInterval')
+        : '30';
 
     /*****************
     *  Translations  *
@@ -378,6 +388,9 @@
         smelterBags: 'Inventories (empty = Packages)',
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
+        packageRotation: 'Package Rotation',
+        packageRotationDays: 'Expire under (days)',
+        packageRotationInterval: 'Check interval (minutes)',
         shortcuts: 'Shortcuts',
         shortcutsBar: 'Shortcuts Bar',
         auctionStatusBar: 'Auction Status Bar',
@@ -431,6 +444,9 @@
         smelterBags: 'Inventories (empty = Packages)',
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
+        packageRotation: 'Package Rotation',
+        packageRotationDays: 'Expire under (days)',
+        packageRotationInterval: 'Check interval (minutes)',
         shortcuts: 'Shortcuts',
         shortcutsBar: 'Shortcuts Bar',
         auctionStatusBar: 'Auction Status Bar',
@@ -484,6 +500,9 @@
         smelterBags: 'Inventories (empty = Packages)',
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
+        packageRotation: 'Package Rotation',
+        packageRotationDays: 'Expire under (days)',
+        packageRotationInterval: 'Check interval (minutes)',
         shortcuts: 'Shortcuts',
         shortcutsBar: 'Shortcuts Bar',
         auctionStatusBar: 'Auction Status Bar',
@@ -537,6 +556,9 @@
         smelterBags: 'Túi đồ nấu (trống = quét Packages)',
         smelterQualities: 'Phẩm chất đồ nấu',
         smelterStoreHorreum: 'Tự cất nguyên liệu vào Horreum',
+        packageRotation: 'Làm mới Package',
+        packageRotationDays: 'Hết hạn dưới (ngày)',
+        packageRotationInterval: 'Chu kỳ kiểm tra (phút)',
         shortcuts: 'Phím tắt',
         shortcutsBar: 'Thanh phím tắt',
         auctionStatusBar: 'Thanh trạng thái đấu giá',
@@ -891,6 +913,25 @@
                         <div class="settingsSubcontent">
                             <div id="do_smelter_horreum_true" class="settingsButton">${content.yes}</div>
                             <div id="do_smelter_horreum_false" class="settingsButton">${content.no}</div>
+                        </div>
+                    </div>
+
+                    <div
+                        id="package_rotation_settings"
+                        class="settings_box"
+                    >
+                        <div class="settingsHeaderBig">${content.packageRotation}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_package_rotation_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_package_rotation_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.packageRotationDays}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_package_rotation_days" class="settingsInput" type="number" min="0.1" step="0.1" value="${packageRotationDays}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.packageRotationInterval}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_package_rotation_interval" class="settingsInput" type="number" min="5" step="1" value="${packageRotationInterval}">
                         </div>
                     </div>
                 </div>`;
@@ -1396,7 +1437,33 @@
                 $(`#set_smelter_quality_${quality}`).addClass('active');
             });
             $(`#do_smelter_horreum_${smelterStoreHorreum}`).addClass('active');
+
+            $('#package_rotation_settings').addClass(packageRotationEnabled ? 'active' : 'inactive');
+            $(`#do_package_rotation_${packageRotationEnabled}`).addClass('active');
         };
+
+        $('#do_package_rotation_true').click(function () {
+            packageRotationEnabled = true;
+            localStorage.setItem('tdmPackageRotationEnabled', 'true');
+            reloadSettings();
+        });
+        $('#do_package_rotation_false').click(function () {
+            packageRotationEnabled = false;
+            localStorage.setItem('tdmPackageRotationEnabled', 'false');
+            reloadSettings();
+        });
+        $('#set_package_rotation_days').on('change', function () {
+            const val = parseFloat($(this).val());
+            packageRotationDays = !Number.isNaN(val) && val > 0 ? String(val) : '1';
+            $(this).val(packageRotationDays);
+            localStorage.setItem('tdmPackageRotationDays', packageRotationDays);
+        });
+        $('#set_package_rotation_interval').on('change', function () {
+            const val = parseInt($(this).val(), 10);
+            packageRotationInterval = !Number.isNaN(val) && val >= 5 ? String(val) : '30';
+            $(this).val(packageRotationInterval);
+            localStorage.setItem('tdmPackageRotationInterval', packageRotationInterval);
+        });
 
         setActiveButtons();
 
