@@ -1,78 +1,20 @@
 (function () {
     'use strict';
 
-    const SMELT_CONTAINER_ID = '384';
-    const PACKAGE_PAGE_LIMIT = 20;
-    const START_PENDING_KEY = 'tdmSmelterStartPending';
+    const INVENTORY_SIZE = { width: 8, height: 5 };
+    const FALLBACK_INVENTORY_BAGS = [512, 513, 514, 515];
+    const PACKAGE_PAGE_LIMIT = 15;
+    const NEXT_TRY_KEY = 'tdmSmelterNextTryAt';
     const LAST_ACTION_KEY = 'tdmSmelterLastActionAt';
+    const DEFAULT_QUALITIES = ['-1', '0', '1'];
     const SMELTABLE_ITEM_TYPES = new Set(['1', '2', '3', '4', '5', '6', '8', '9', '15']);
 
     let isRunning = false;
 
-    if (!isSmelterEnabled()) {
-        return;
-    }
-
-    setTimeout(runSmelter, 800);
-
-    async function runSmelter() {
-        if (isRunning || shouldThrottle()) {
-            return;
-        }
-
-        if (!isSmelteryPage()) {
-            if (hasFinishedSmelterNotice()) {
-                goToSmeltery();
-                return;
-            }
-
-            if (isPackagesPage() && pageHasSmeltablePackageItem(document)) {
-                goToSmeltery();
-            }
-            return;
-        }
-
-        isRunning = true;
-
-        try {
-            if (await storeFinishedResources()) {
-                markAction();
-                reloadSmeltery(1200);
-                return;
-            }
-
-            if (await finishPendingStart()) {
-                markAction();
-                return;
-            }
-
-            if (!hasOpenSmelterSlot()) {
-                return;
-            }
-
-            await selectClosedSlotIfAvailable();
-
-            if (!isSmelterInputEmpty()) {
-                sessionStorage.setItem(START_PENDING_KEY, '1');
-                await finishPendingStart();
-                return;
-            }
-
-            const item = await findNextSmeltablePackageItem();
-            if (!item) {
-                console.log('[TDM Smelter] Khong tim thay item trong packages de phan giai.');
-                return;
-            }
-
-            await movePackageToSmelter(item);
-            sessionStorage.setItem(START_PENDING_KEY, '1');
-            markAction();
-            reloadSmeltery(900);
-        } catch (error) {
-            console.error('[TDM Smelter]', error);
-        } finally {
-            isRunning = false;
-        }
+    function delay(ms) {
+        return new Promise(function (resolve) {
+            setTimeout(resolve, ms);
+        });
     }
 
     function isAutoGoActive() {
@@ -83,17 +25,43 @@
         if (!isAutoGoActive()) {
             return false;
         }
-
         return localStorage.getItem('smelterEnabled') === 'true';
     }
 
-    function shouldThrottle() {
-        const lastActionAt = Number(sessionStorage.getItem(LAST_ACTION_KEY) || '0');
-        return lastActionAt > 0 && Date.now() - lastActionAt < 3000;
+    function isStoreHorreumEnabled() {
+        const raw = localStorage.getItem('tdmSmelterStoreHorreum');
+        return raw === null ? true : raw === 'true';
     }
 
-    function markAction() {
-        sessionStorage.setItem(LAST_ACTION_KEY, String(Date.now()));
+    function getConfiguredBagNumbers() {
+        const raw = localStorage.getItem('tdmSmelterBags') || '';
+        const nums = raw
+            .split(/[,\s]+/)
+            .map(function (part) { return parseInt(part.trim(), 10); })
+            .filter(function (num) { return !Number.isNaN(num) && num >= 1 && num <= 8; });
+
+        if (!nums.length) {
+            return [];
+        }
+
+        const nav = document.querySelector('#inventory_nav');
+        const navBags = nav ? Array.from(nav.querySelectorAll('[data-bag-number]')) : [];
+        return nums.map(function (num) {
+            const node = navBags[num - 1];
+            return node ? parseInt(node.getAttribute('data-bag-number'), 10) : (511 + num);
+        }).filter(Boolean);
+    }
+
+    function getAllowedQualities() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('tdmSmelterQualities'));
+            if (Array.isArray(saved)) {
+                return new Set(saved.map(String));
+            }
+        } catch (error) {
+            return new Set(DEFAULT_QUALITIES);
+        }
+        return new Set(DEFAULT_QUALITIES);
     }
 
     function getQuery() {
@@ -105,21 +73,17 @@
         return params.get('mod') === 'forge' && params.get('submod') === 'smeltery';
     }
 
-    function isPackagesPage() {
-        return getQuery().get('mod') === 'packages';
-    }
-
-    function hasFinishedSmelterNotice() {
-        return document.body.textContent.includes('The item was successfully melted down');
-    }
-
     function getSecureHash() {
         const queryHash = getQuery().get('sh');
         if (queryHash) {
             return queryHash;
         }
 
-        const inputHash = document.querySelector('input[name="sh"]');
+        if (typeof secureHash !== 'undefined' && secureHash) {
+            return secureHash;
+        }
+
+        const inputHash = document.querySelector('input[name="sh"], input[name="secureHash"]');
         if (inputHash && inputHash.value) {
             return inputHash.value;
         }
@@ -127,8 +91,16 @@
         const hashSource = document.querySelector('a[href*="sh="], form[action*="sh="]');
         const source = hashSource && (hashSource.getAttribute('href') || hashSource.getAttribute('action'));
         const hashMatch = source && source.match(/[?&]sh=([^&]+)/);
-
         return hashMatch ? hashMatch[1] : '';
+    }
+
+    function getCsrfToken() {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        if (meta && meta.getAttribute('content')) {
+            return meta.getAttribute('content');
+        }
+        const input = document.querySelector('input[name="csrf_token"]');
+        return (input && input.value) || '';
     }
 
     function buildGameUrl(file, params) {
@@ -145,302 +117,505 @@
             next.set('sh', sh);
         }
 
-        return `${file}?${next.toString()}`;
+        return file + '?' + next.toString();
     }
 
-    function goToSmeltery() {
-        window.location.href = buildGameUrl('index.php', {
-            mod: 'forge',
-            submod: 'smeltery',
-        });
-    }
+    async function gameRequest(file, params, method) {
+        const isPost = method === 'POST';
+        const url = buildGameUrl(file, isPost ? { a: params.a || Date.now() } : params);
+        const csrfToken = getCsrfToken();
+        const headers = {
+            'X-Requested-With': 'XMLHttpRequest',
+        };
 
-    function reloadSmeltery(delay) {
-        setTimeout(goToSmeltery, delay);
-    }
-
-    async function gameGet(file, params) {
-        const response = await fetch(buildGameUrl(file, params), {
+        const options = {
+            method: isPost ? 'POST' : 'GET',
             credentials: 'same-origin',
-        });
+            headers,
+        };
+
+        if (isPost) {
+            const body = new URLSearchParams();
+            Object.keys(params).forEach(function (key) {
+                if (params[key] !== undefined && params[key] !== null) {
+                    body.set(key, String(params[key]));
+                }
+            });
+            if (csrfToken && !body.has('csrf_token')) {
+                body.set('csrf_token', csrfToken);
+            }
+            headers['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8';
+            if (csrfToken) {
+                headers['x-csrf-token'] = csrfToken;
+            }
+            options.body = body;
+        }
+
+        const response = await fetch(url, options);
         const text = await response.text();
-
         if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${text.slice(0, 120)}`);
+            throw new Error('HTTP ' + response.status + ': ' + text.slice(0, 120));
         }
 
-        return text;
-    }
-
-    async function gameAction(params) {
-        const response = await fetch(buildGameUrl('ajax.php', Object.assign({
-            a: Date.now(),
-        }, params)), {
-            credentials: 'same-origin',
-            redirect: 'manual',
-        });
-        const text = await response.text();
-
-        if (response.type === 'opaqueredirect' || response.status === 0) {
-            throw new Error('Game redirect sang lobby. Hay reload trang roi thu lai.');
+        try {
+            return JSON.parse(text);
+        } catch (error) {
+            return text;
         }
-
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}: ${text.slice(0, 120)}`);
-        }
-
-        return text;
     }
 
     function parseHtml(html) {
         return new DOMParser().parseFromString(html, 'text/html');
     }
 
-    function getSlotsData(doc) {
-        const scripts = Array.from((doc || document).querySelectorAll('script'));
-        const script = scripts.find(function (node) {
-            return node.textContent.includes('var slotsData');
-        });
-
-        if (!script) {
+    function parseSlotsFromHtml(html) {
+        if (!html || typeof html !== 'string') {
             return [];
         }
 
-        const match = script.textContent.match(/var\s+slotsData\s*=\s*(\[.*?\]);\s*var\s+mode/s);
-        if (!match) {
-            return [];
-        }
-
-        try {
-            return JSON.parse(match[1]);
-        } catch (error) {
-            console.warn('[TDM Smelter] Khong parse duoc slotsData.', error);
-            return [];
-        }
-    }
-
-    function getSlotNumber(slotData, fallback) {
-        const rawSlot = slotData && slotData['forge_slots.slot'];
-        const slot = Number(rawSlot);
-        return Number.isFinite(slot) ? slot : fallback;
-    }
-
-    async function storeFinishedResources() {
-        const slots = getSlotsData();
-        const finishedSlots = slots
-            .map(function (slotData, index) {
-                return {
-                    state: slotData && (slotData.state || slotData['forge_slots.state']),
-                    slot: getSlotNumber(slotData, index),
-                };
-            })
-            .filter(function (slotData) {
-                return slotData.state === 'finished-succeeded';
-            });
-
-        if (!finishedSlots.length && !hasFinishedSmelterNotice()) {
-            return false;
-        }
-
-        if (!finishedSlots.length) {
-            const visibleStoreButton = document.querySelector('#forge_horreum:not(.hidden)');
-            if (visibleStoreButton) {
-                visibleStoreButton.click();
-                return true;
+        const match = html.match(/var\s+slotsData\s*=\s*(\[[\s\S]*?\]);/) || html.match(/slotsData\s*=\s*(\[[\s\S]*?\])\s*[;,]/);
+        if (match) {
+            try {
+                return JSON.parse(match[1]);
+            } catch (error) {
+                // fall through to DOM parse
             }
-
-            finishedSlots.push({ slot: 0 });
         }
 
-        for (const finishedSlot of finishedSlots) {
-            await gameAction({
+        const doc = parseHtml(html);
+        const forgeNav = doc.querySelector('#forge_nav');
+        const nodes = forgeNav ? Array.from(forgeNav.children) : Array.from(doc.querySelectorAll('[class*="forge_"]'));
+        return nodes.map(function (node, idx) {
+            const cls = node.className || '';
+            const numMatch = cls.match(/\b(\d+)\b/);
+            const index = numMatch ? parseInt(numMatch[1], 10) : idx;
+            let state = 'closed';
+            if (cls.includes('forge_finished')) {
+                state = 'finished';
+            } else if (cls.includes('forge_crafting')) {
+                state = 'crafting';
+            }
+            return {
+                'forge_slots.state': state,
+                'forge_slots.finishedIn': parseInt(node.getAttribute('data-finished-in') || '0', 10) || 0,
+                'forge_slots.index': index,
+            };
+        });
+    }
+
+    async function getSlotsData() {
+        const html = await gameRequest('index.php', {
+            mod: 'forge',
+            submod: 'smeltery',
+        }, 'GET');
+        return parseSlotsFromHtml(html);
+    }
+
+    async function sendSlotsToPackage(finishedSlots) {
+        for (const slot of finishedSlots) {
+            await gameRequest('ajax.php', {
                 mod: 'forge',
-                submod: 'storeSmelted',
+                submod: 'lootbox',
                 mode: 'smelting',
-                slot: finishedSlot.slot,
-            });
+                slot: slot.index,
+                a: Date.now(),
+            }, 'POST');
+            await delay(200);
         }
-
-        return true;
     }
 
-    function hasOpenSmelterSlot() {
-        const slots = getSlotsData();
-        if (!slots.length) {
-            return true;
-        }
+    async function storeResourcesToHorreum() {
+        await gameRequest('ajax.php', {
+            mod: 'forge',
+            submod: 'storageIn',
+            inventory: '0',
+            packages: '1',
+            sell: '1',
+            a: Date.now(),
+        }, 'POST');
+    }
 
-        return slots.some(function (slotData) {
-            const state = slotData && (slotData.state || slotData['forge_slots.state']);
-            return state === 'closed';
+    function getAvailableInventoryBags() {
+        const navBags = Array.from(document.querySelectorAll('#inventory_nav [data-bag-number][data-available="true"]'))
+            .map(function (node) { return parseInt(node.getAttribute('data-bag-number'), 10); })
+            .filter(function (num) { return !Number.isNaN(num) && num > 0; });
+        return navBags.length ? navBags : FALLBACK_INVENTORY_BAGS;
+    }
+
+    function createGrid(width, height, items) {
+        const grid = Array.from({ length: height }, function () {
+            return Array(width).fill(false);
         });
-    }
-
-    async function selectClosedSlotIfAvailable() {
-        const closedSlot = document.querySelector('#forge_nav .forge_closed');
-        if (!closedSlot || !isVisible(closedSlot)) {
-            return false;
-        }
-
-        closedSlot.click();
-        await wait(700);
-        return true;
-    }
-
-    function isSmelterInputEmpty() {
-        const input = document.querySelector(`#itembox[data-container-number="${SMELT_CONTAINER_ID}"]`);
-        return !input || !input.querySelector('[data-content-type], .ui-draggable, [class*="item-i-"]');
-    }
-
-    async function finishPendingStart() {
-        if (sessionStorage.getItem(START_PENDING_KEY) !== '1') {
-            return false;
-        }
-
-        if (isSmelterInputEmpty()) {
-            return false;
-        }
-
-        const goldRentButton = document.querySelector('#rent [data-rent="2"]');
-        if (goldRentButton && isVisible(goldRentButton)) {
-            goldRentButton.click();
-            await wait(900);
-        }
-
-        const startButton = document.getElementById('forge_start');
-        if (startButton && isVisible(startButton)) {
-            startButton.click();
-            sessionStorage.removeItem(START_PENDING_KEY);
-            reloadSmeltery(1200);
-            return true;
-        }
-
-        return false;
-    }
-
-    function isVisible(element) {
-        return element && element.offsetParent !== null && !element.classList.contains('hidden');
-    }
-
-    function wait(ms) {
-        return new Promise(function (resolve) {
-            setTimeout(resolve, ms);
+        items.forEach(function (item) {
+            markGrid(grid, item.x, item.y, item.width, item.height, true);
         });
+        return grid;
     }
 
-    async function findNextSmeltablePackageItem() {
-        const firstPageHtml = await gameGet('index.php', {
-            mod: 'packages',
-            f: 0,
-            fq: -1,
-            qry: '',
-            page: 1,
-        });
-        const firstPageDoc = parseHtml(firstPageHtml);
-        const pages = getPackagePageNumbers(firstPageDoc).slice(0, PACKAGE_PAGE_LIMIT);
-
-        for (const page of pages) {
-            let doc = firstPageDoc;
-
-            if (page !== 1) {
-                const html = await gameGet('index.php', {
-                    mod: 'packages',
-                    f: 0,
-                    fq: -1,
-                    qry: '',
-                    page,
-                });
-                doc = parseHtml(html);
-            }
-
-            const item = findSmeltablePackageItemInDoc(doc);
-
-            if (item) {
-                return item;
+    function markGrid(grid, startX, startY, width, height, value) {
+        for (let y = startY; y < startY + height; y++) {
+            for (let x = startX; x < startX + width; x++) {
+                if (grid[y] && x < grid[y].length) {
+                    grid[y][x] = value;
+                }
             }
         }
+    }
 
+    function findGridSpot(width, height, grid) {
+        const gridHeight = grid.length;
+        const gridWidth = gridHeight ? grid[0].length : 0;
+        for (let x = 0; x <= gridWidth - width; x++) {
+            for (let y = 0; y <= gridHeight - height; y++) {
+                let fits = true;
+                for (let dy = 0; dy < height && fits; dy++) {
+                    for (let dx = 0; dx < width; dx++) {
+                        if (grid[y + dy][x + dx]) {
+                            fits = false;
+                            break;
+                        }
+                    }
+                }
+                if (fits) {
+                    return { x, y };
+                }
+            }
+        }
         return null;
     }
 
-    function getPackagePageNumbers(doc) {
-        const pageNumbers = Array.from(doc.querySelectorAll('.pagination a, .pagination span'))
-            .map(function (element) {
-                const textPage = parseInt(element.textContent.trim(), 10);
-                const href = element.getAttribute('href') || '';
-                const hrefMatch = href.match(/[?&]page=(\d+)/g);
-                const hrefPage = hrefMatch ? parseInt(hrefMatch[hrefMatch.length - 1].replace(/\D/g, ''), 10) : NaN;
-
-                return !Number.isNaN(textPage) ? textPage : hrefPage;
-            })
-            .filter(function (page) {
-                return Number.isFinite(page) && page > 0;
-            });
-
-        if (!pageNumbers.length) {
-            pageNumbers.push(1);
-        }
-
-        return Array.from(new Set(pageNumbers)).sort(function (left, right) {
-            return left - right;
+    function parseBagItems(doc) {
+        return Array.from(doc.querySelectorAll('[data-item-id]')).map(function (el) {
+            const x = parseInt(el.dataset.positionX || '1', 10) - 1;
+            const y = parseInt(el.dataset.positionY || '1', 10) - 1;
+            const width = parseInt(el.dataset.measurementX || '1', 10) || 1;
+            const height = parseInt(el.dataset.measurementY || '1', 10) || 1;
+            return {
+                element: el,
+                x: Math.max(0, x),
+                y: Math.max(0, y),
+                width,
+                height,
+            };
         });
     }
 
-    function pageHasSmeltablePackageItem(doc) {
-        return Boolean(findSmeltablePackageItemInDoc(doc));
-    }
-
-    function findSmeltablePackageItemInDoc(doc) {
-        return Array.from(doc.querySelectorAll('#packages .packageItem, .packageItem'))
-            .map(getPackageItemData)
-            .find(isSmeltablePackageItem) || null;
-    }
-
-    function getPackageItemData(packageItem) {
-        const item = packageItem.querySelector('[data-content-type]');
-        const input = packageItem.querySelector('input[value]');
-
-        if (!item) {
-            return null;
+    async function loadInventoryBag(bagId, bagGridCache) {
+        if (bagGridCache && bagGridCache.has(bagId)) {
+            return bagGridCache.get(bagId);
         }
-
-        const basis = item.dataset.basis || '';
-        const itemType = basis.split('-')[0];
-        const inputContainerId = input && input.value;
-        const dataContainerId = item.dataset.containerNumber || packageItem.dataset.containerNumber;
-        const containerId = inputContainerId || dataContainerId;
-
-        if (!containerId || !itemType) {
-            return null;
-        }
-
-        return {
-            containerId: String(containerId).replace(/^-/, ''),
-            itemType,
-            basis,
-            amount: parseInt(item.dataset.amount || '1', 10) || 1,
+        const html = await gameRequest('ajax.php', {
+            mod: 'inventory',
+            submod: 'loadBag',
+            bag: bagId,
+            shopType: '0',
+            a: Date.now(),
+        }, 'GET');
+        const doc = parseHtml(typeof html === 'string' ? html : '');
+        const items = parseBagItems(doc);
+        const state = {
+            bagId,
+            items,
+            grid: createGrid(INVENTORY_SIZE.width, INVENTORY_SIZE.height, items),
         };
+        if (bagGridCache) {
+            bagGridCache.set(bagId, state);
+        }
+        return state;
     }
 
-    function isSmeltablePackageItem(item) {
-        if (!item) {
+    async function findEmptySpotInInventory(width, height, bagGridCache) {
+        const bags = getAvailableInventoryBags();
+        for (const bagId of bags) {
+            const bagState = await loadInventoryBag(bagId, bagGridCache);
+            const spot = findGridSpot(width, height, bagState.grid);
+            if (spot) {
+                return { bagId, spot, bagState };
+            }
+        }
+        return null;
+    }
+
+    function isSmeltableElement(el, allowedQualities) {
+        if (!el) {
             return false;
         }
-
-        return SMELTABLE_ITEM_TYPES.has(item.itemType);
+        const basis = el.dataset.basis || '';
+        const itemType = basis ? basis.split('-')[0] : '';
+        if (!SMELTABLE_ITEM_TYPES.has(itemType)) {
+            return false;
+        }
+        const quality = String(el.dataset.quality !== undefined ? el.dataset.quality : '-1');
+        if (allowedQualities.size > 0 && !allowedQualities.has(quality)) {
+            return false;
+        }
+        return true;
     }
 
-    async function movePackageToSmelter(item) {
-        return gameAction({
+    async function findCandidates(allowedQualities, bagGridCache) {
+        const configuredBags = getConfiguredBagNumbers();
+        const candidates = [];
+
+        if (configuredBags.length > 0) {
+            for (const bagId of configuredBags) {
+                const bagState = await loadInventoryBag(bagId, bagGridCache);
+                bagState.items.forEach(function (entry) {
+                    if (isSmeltableElement(entry.element, allowedQualities)) {
+                        candidates.push({
+                            source: 'inventory',
+                            itemId: entry.element.dataset.itemId,
+                            width: entry.width,
+                            height: entry.height,
+                        });
+                    }
+                });
+            }
+            return candidates;
+        }
+
+        const firstHtml = await gameRequest('index.php', {
+            mod: 'packages',
+            f: '0',
+            fq: '-1',
+            qry: '',
+            page: '1',
+        }, 'GET');
+        const firstDoc = parseHtml(typeof firstHtml === 'string' ? firstHtml : '');
+        let maxPage = 1;
+        Array.from(firstDoc.querySelectorAll('a[href*="page="]')).forEach(function (link) {
+            const match = (link.getAttribute('href') || '').match(/page=(\d+)/);
+            if (match) {
+                maxPage = Math.max(maxPage, parseInt(match[1], 10) || 1);
+            }
+        });
+
+        const pagesToScan = Math.min(maxPage, PACKAGE_PAGE_LIMIT);
+        for (let page = 1; page <= pagesToScan; page++) {
+            const doc = page === 1
+                ? firstDoc
+                : parseHtml(await gameRequest('index.php', {
+                    mod: 'packages',
+                    f: '0',
+                    fq: '-1',
+                    qry: '',
+                    page: String(page),
+                }, 'GET'));
+
+            const pkgItems = Array.from(doc.querySelectorAll('#packages .packageItem'));
+            for (const pkg of pkgItems) {
+                const el = pkg.querySelector('[data-content-type]');
+                const input = pkg.querySelector('input[value]');
+                const containerId = (input && input.value) || (el && el.dataset.containerNumber) || pkg.dataset.containerNumber;
+                if (!el || !containerId) {
+                    continue;
+                }
+                if (isSmeltableElement(el, allowedQualities)) {
+                    candidates.push({
+                        source: 'package',
+                        containerId: String(containerId).replace(/^-/, ''),
+                        width: parseInt(el.dataset.measurementX || '1', 10) || 1,
+                        height: parseInt(el.dataset.measurementY || '1', 10) || 1,
+                    });
+                }
+            }
+            if (candidates.length >= 12) {
+                break;
+            }
+            if (page < pagesToScan) {
+                await delay(150);
+            }
+        }
+
+        return candidates;
+    }
+
+    async function movePackageToInventory(candidate, bagGridCache) {
+        const target = await findEmptySpotInInventory(candidate.width, candidate.height, bagGridCache);
+        if (!target) {
+            return null;
+        }
+        const moved = await gameRequest('ajax.php', {
             mod: 'inventory',
             submod: 'move',
-            from: `-${item.containerId}`,
-            fromX: 1,
-            fromY: 1,
-            to: SMELT_CONTAINER_ID,
-            toX: 1,
-            toY: 1,
-            amount: item.amount,
+            from: '-' + candidate.containerId,
+            fromX: '1',
+            fromY: '1',
+            to: String(target.bagId),
+            toX: String(target.spot.x + 1),
+            toY: String(target.spot.y + 1),
+            amount: '1',
+            a: Date.now(),
+        }, 'GET');
+
+        if (!moved || moved.error) {
+            return null;
+        }
+
+        markGrid(target.bagState.grid, target.spot.x, target.spot.y, candidate.width, candidate.height, true);
+        if (moved.to && moved.to.data && moved.to.data.itemId) {
+            return String(moved.to.data.itemId);
+        }
+
+        bagGridCache.delete(target.bagId);
+        const refreshed = await loadInventoryBag(target.bagId, bagGridCache);
+        const found = refreshed.items.find(function (entry) {
+            return entry.x === target.spot.x && entry.y === target.spot.y;
         });
+        return found ? String(found.element.dataset.itemId || '') : null;
     }
+
+    async function startSmeltingSlot(slotIndex, candidate, bagGridCache) {
+        let itemId = candidate.itemId || '';
+        if (candidate.source === 'package') {
+            itemId = await movePackageToInventory(candidate, bagGridCache);
+            if (!itemId) {
+                return { ok: false, insufficientGold: false };
+            }
+            await delay(300);
+        }
+
+        const preview = await gameRequest('ajax.php', {
+            mod: 'forge',
+            submod: 'getSmeltingPreview',
+            mode: 'smelting',
+            slot: String(slotIndex),
+            iid: itemId,
+            amount: '1',
+            a: Date.now(),
+        }, 'GET');
+
+        const currentGold = preview && preview.header && preview.header.gold
+            ? (parseInt(preview.header.gold.value, 10) || 0)
+            : null;
+        const slotInfo = preview && preview.slots ? preview.slots[slotIndex] : null;
+        const rentCost = slotInfo && slotInfo.formula && Array.isArray(slotInfo.formula.rent)
+            ? (parseInt(slotInfo.formula.rent[2], 10) || 0)
+            : null;
+
+        if (currentGold !== null && rentCost !== null && currentGold < rentCost) {
+            return { ok: false, insufficientGold: true };
+        }
+
+        const rentResult = await gameRequest('ajax.php', {
+            mod: 'forge',
+            submod: 'rent',
+            mode: 'smelting',
+            slot: String(slotIndex),
+            rent: '2',
+            item: itemId,
+            a: Date.now(),
+        }, 'POST');
+
+        const ok = Boolean(rentResult) && !String(JSON.stringify(rentResult)).includes('"error"');
+        return { ok, insufficientGold: false };
+    }
+
+    function setNextTry(msFromNow) {
+        sessionStorage.setItem(NEXT_TRY_KEY, String(Date.now() + msFromNow));
+    }
+
+    function shouldSkipBySchedule() {
+        const nextTryAt = Number(sessionStorage.getItem(NEXT_TRY_KEY) || '0');
+        if (nextTryAt > Date.now()) {
+            return true;
+        }
+        const lastActionAt = Number(sessionStorage.getItem(LAST_ACTION_KEY) || '0');
+        return lastActionAt > 0 && Date.now() - lastActionAt < 5000;
+    }
+
+    async function runSmelter() {
+        if (isRunning || !isSmelterEnabled() || shouldSkipBySchedule()) {
+            return;
+        }
+
+        isRunning = true;
+        sessionStorage.setItem(LAST_ACTION_KEY, String(Date.now()));
+
+        try {
+            const slots = await getSlotsData();
+            if (!slots.length) {
+                setNextTry(60000);
+                return;
+            }
+
+            const finishedSlots = [];
+            const openSlots = [];
+            const craftingSeconds = [];
+
+            slots.forEach(function (slot, idx) {
+                const state = String(slot['forge_slots.state'] || '');
+                const index = slot['forge_slots.index'] !== undefined
+                    ? slot['forge_slots.index']
+                    : (slot['forge_slots.slot'] !== undefined ? slot['forge_slots.slot'] : idx);
+                const finishedIn = parseInt(slot['forge_slots.finishedIn'] || '0', 10) || 0;
+
+                if (state.includes('finished')) {
+                    finishedSlots.push({ index });
+                } else if (state === 'closed' || state === 'empty') {
+                    openSlots.push({ index });
+                } else if (state === 'crafting' && finishedIn > 0) {
+                    craftingSeconds.push(finishedIn);
+                }
+            });
+
+            let didWork = false;
+
+            if (finishedSlots.length > 0) {
+                console.log('[TDM Smelter] Thu hoach ' + finishedSlots.length + ' lo da nau xong.');
+                await sendSlotsToPackage(finishedSlots);
+                didWork = true;
+            }
+
+            if (openSlots.length > 0) {
+                const allowedQualities = getAllowedQualities();
+                const bagGridCache = new Map();
+                const candidates = await findCandidates(allowedQualities, bagGridCache);
+
+                if (!candidates.length) {
+                    console.log('[TDM Smelter] Khong tim thay do phu hop de nau, tam nghi 3 phut.');
+                    setNextTry(180000);
+                } else {
+                    let candidateIdx = 0;
+                    for (const slot of openSlots) {
+                        if (candidateIdx >= candidates.length) {
+                            break;
+                        }
+                        const result = await startSmeltingSlot(slot.index, candidates[candidateIdx], bagGridCache);
+                        candidateIdx += 1;
+                        if (result.ok) {
+                            didWork = true;
+                            console.log('[TDM Smelter] Da bat dau nau o slot ' + slot.index + '.');
+                        } else if (result.insufficientGold) {
+                            console.log('[TDM Smelter] Khong du gold thue lo, tam nghi 5 phut.');
+                            setNextTry(300000);
+                            break;
+                        }
+                        await delay(400);
+                    }
+                }
+            } else if (finishedSlots.length === 0 && craftingSeconds.length > 0) {
+                const minWaitMs = Math.max(15000, Math.min.apply(null, craftingSeconds) * 1000);
+                setNextTry(minWaitMs);
+            }
+
+            if (didWork && isStoreHorreumEnabled()) {
+                console.log('[TDM Smelter] Dang cat nguyen lieu vao Horreum...');
+                await storeResourcesToHorreum();
+            }
+
+            if (didWork && isSmelteryPage()) {
+                setTimeout(function () {
+                    window.location.reload();
+                }, 1200);
+            }
+        } catch (error) {
+            console.warn('[TDM Smelter] Loi:', error);
+            setNextTry(60000);
+        } finally {
+            isRunning = false;
+        }
+    }
+
+    setTimeout(runSmelter, 1200);
+    setInterval(runSmelter, 15000);
 })();

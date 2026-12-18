@@ -312,6 +312,29 @@
     if (localStorage.getItem('smelterEnabled')) {
         smelterEnabled = localStorage.getItem('smelterEnabled') === "true" ? true : false;
     };
+    let smelterBags = localStorage.getItem('tdmSmelterBags') !== null ? localStorage.getItem('tdmSmelterBags') : '';
+    const defaultSmelterQualities = ['-1', '0', '1'];
+    let smelterQualities = defaultSmelterQualities.slice();
+    if (localStorage.getItem('tdmSmelterQualities')) {
+        try {
+            const savedSmelterQualities = JSON.parse(localStorage.getItem('tdmSmelterQualities'));
+            if (Array.isArray(savedSmelterQualities)) {
+                smelterQualities = savedSmelterQualities.map(String);
+            }
+        } catch (error) {
+            smelterQualities = defaultSmelterQualities.slice();
+        }
+    };
+    let smelterStoreHorreum = localStorage.getItem('tdmSmelterStoreHorreum') !== null
+        ? localStorage.getItem('tdmSmelterStoreHorreum') === 'true'
+        : true;
+    const smelterQualityOptions = [
+        { key: '-1', label: 'White' },
+        { key: '0', label: 'Green' },
+        { key: '1', label: 'Blue' },
+        { key: '2', label: 'Purple' },
+        { key: '3', label: 'Orange' }
+    ];
 
     /*****************
     *  Translations  *
@@ -347,6 +370,9 @@
         random: 'Random',
         settings: 'Settings',
         smelter: 'Smelter',
+        smelterBags: 'Inventories (empty = Packages)',
+        smelterQualities: 'Qualities to smelt',
+        smelterStoreHorreum: 'Store resources to Horreum',
         shortcuts: 'Shortcuts',
         shortcutsBar: 'Shortcuts Bar',
         auctionStatusBar: 'Auction Status Bar',
@@ -396,6 +422,9 @@
         random: 'Losowy',
         settings: 'Ustawienia',
         smelter: 'Smelter',
+        smelterBags: 'Inventories (empty = Packages)',
+        smelterQualities: 'Qualities to smelt',
+        smelterStoreHorreum: 'Store resources to Horreum',
         shortcuts: 'Shortcuts',
         shortcutsBar: 'Shortcuts Bar',
         auctionStatusBar: 'Auction Status Bar',
@@ -445,6 +474,9 @@
         random: 'Aleatorio',
         settings: 'Configuración',
         smelter: 'Smelter',
+        smelterBags: 'Inventories (empty = Packages)',
+        smelterQualities: 'Qualities to smelt',
+        smelterStoreHorreum: 'Store resources to Horreum',
         shortcuts: 'Shortcuts',
         shortcutsBar: 'Shortcuts Bar',
         auctionStatusBar: 'Auction Status Bar',
@@ -494,6 +526,9 @@
         random: 'Ngẫu nhiên',
         settings: 'Cài đặt',
         smelter: 'Luyện kim',
+        smelterBags: 'Túi đồ nấu (trống = quét Packages)',
+        smelterQualities: 'Phẩm chất đồ nấu',
+        smelterStoreHorreum: 'Tự cất nguyên liệu vào Horreum',
         shortcuts: 'Phím tắt',
         shortcutsBar: 'Thanh phím tắt',
         auctionStatusBar: 'Thanh trạng thái đấu giá',
@@ -823,12 +858,26 @@
                     <div
                         id="smelter_settings"
                         class="settings_box"
-                        style=" opacity: 0.5; "
                     >
                         <div class="settingsHeaderBig">${content.smelter}</div>
                         <div class="settingsSubcontent">
                             <div id="do_smelter_true" class="settingsButton">${content.yes}</div>
                             <div id="do_smelter_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.smelterBags}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_smelter_bags" class="settingsInput" type="text" placeholder="1,2,3 (trong = Packages)" value="${smelterBags.replace(/"/g, '&quot;')}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.smelterQualities}</div>
+                        <div class="settingsSubcontent auction-status-settings-list">
+                            ${smelterQualityOptions.map(function (option) {
+                                return `<div id="set_smelter_quality_${option.key}" class="settingsButton auction-status-setting-button">${option.label}</div>`;
+                            }).join('')}
+                        </div>
+                        <div class="settingsHeaderSmall">${content.smelterStoreHorreum}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_smelter_horreum_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_smelter_horreum_false" class="settingsButton">${content.no}</div>
                         </div>
                     </div>
                 </div>`;
@@ -1217,11 +1266,45 @@
         function setSmelterEnabled(bool) {
             smelterEnabled = bool;
             localStorage.setItem('smelterEnabled', bool);
+            sessionStorage.removeItem('tdmSmelterNextTryAt');
             reloadSettings();
         };
 
         $("#do_smelter_true").click(function () { setSmelterEnabled(true) });
         $("#do_smelter_false").click(function () { setSmelterEnabled(false) });
+
+        function setSmelterBags(value) {
+            smelterBags = String(value || '').trim();
+            localStorage.setItem('tdmSmelterBags', smelterBags);
+            sessionStorage.removeItem('tdmSmelterNextTryAt');
+            reloadSettings();
+        };
+
+        $("#set_smelter_bags").change(function () { setSmelterBags(this.value) });
+
+        function toggleSmelterQuality(quality) {
+            if (smelterQualities.includes(quality)) {
+                smelterQualities = smelterQualities.filter(function (q) { return q !== quality; });
+            } else {
+                smelterQualities.push(quality);
+            }
+            localStorage.setItem('tdmSmelterQualities', JSON.stringify(smelterQualities));
+            sessionStorage.removeItem('tdmSmelterNextTryAt');
+            reloadSettings();
+        };
+
+        smelterQualityOptions.forEach(function (option) {
+            $(`#set_smelter_quality_${option.key}`).click(function () { toggleSmelterQuality(option.key) });
+        });
+
+        function setSmelterStoreHorreum(bool) {
+            smelterStoreHorreum = bool;
+            localStorage.setItem('tdmSmelterStoreHorreum', bool);
+            reloadSettings();
+        };
+
+        $("#do_smelter_horreum_true").click(function () { setSmelterStoreHorreum(true) });
+        $("#do_smelter_horreum_false").click(function () { setSmelterStoreHorreum(false) });
 
         function reloadSettings() {
             const settingsContent = document.getElementById("settingsContent");
@@ -1286,6 +1369,10 @@
 
             $('#smelter_settings').addClass(smelterEnabled ? 'active' : 'inactive');
             $(`#do_smelter_${smelterEnabled}`).addClass('active');
+            smelterQualities.forEach(function (quality) {
+                $(`#set_smelter_quality_${quality}`).addClass('active');
+            });
+            $(`#do_smelter_horreum_${smelterStoreHorreum}`).addClass('active');
         };
 
         setActiveButtons();
