@@ -212,14 +212,23 @@
     };
     let auctionMinGold = parseGoldValue(localStorage.getItem('tdmAuctionMinGold'));
 
-    // Guild Market
+    // Protect your gold (Guild Market)
 
     let guildMarketAutoBuyEnabled = true;
     if (localStorage.getItem('tdmGuildMarketAutoBuyEnabled')) {
         guildMarketAutoBuyEnabled = localStorage.getItem('tdmGuildMarketAutoBuyEnabled') === "true" ? true : false;
     };
     let guildMarketAutoBuyMinGold = parseGoldValue(localStorage.getItem('tdmGuildMarketAutoBuyMinGold')) || 100000;
+    const DEFAULT_GUILD_MARKET_ALLOWED_NAMES = 'Malachite pendant, Triskele, Scarab, Gold symbol, Ra`s Eye, Sugilith pendant';
+    let guildMarketAutoBuyMinPrice = parseGoldValue(localStorage.getItem('tdmGuildMarketAutoBuyMinPrice')) || 10000;
     let guildMarketAutoBuyMaxPrice = parseGoldValue(localStorage.getItem('tdmGuildMarketAutoBuyMaxPrice')) || 100000;
+    let guildMarketCooldownMinutes = Number(localStorage.getItem('tdmGuildMarketCooldownMinutes')) || 3;
+    let guildMarketAllowedNames = localStorage.getItem('tdmGuildMarketAllowedNames') !== null
+        ? localStorage.getItem('tdmGuildMarketAllowedNames')
+        : DEFAULT_GUILD_MARKET_ALLOWED_NAMES;
+    let guildMarketItemLevel = localStorage.getItem('tdmGuildMarketItemLevel') !== null
+        ? (parseInt(localStorage.getItem('tdmGuildMarketItemLevel'), 10) || 0)
+        : 1;
 
     const auctionStatusOptions = [
         { key: 'very short', label: 'Very short' },
@@ -343,10 +352,14 @@
         auctionStatusBar: 'Auction Status Bar',
         auctionBuyStatuses: 'Buy statuses',
         auctionMinGold: 'Minimum gold',
-        guildMarket: 'Guild Market',
-        guildMarketAutoBuy: 'Auto buy and relist',
-        guildMarketMinGold: 'Minimum gold to start',
-        guildMarketMaxPrice: 'Maximum item price',
+        guildMarket: 'Protect your gold',
+        guildMarketAutoBuy: 'Guild Market (buy oldest & relist 24h)',
+        guildMarketMinGold: 'Minimum gold to activate',
+        guildMarketMinPrice: 'Minimum pack gold',
+        guildMarketMaxPrice: 'Maximum pack gold',
+        guildMarketItemNames: 'Allowed item names (comma separated)',
+        guildMarketItemLevel: 'Item level (0 = all)',
+        guildMarketCooldown: 'Disable if unavailable (minutes)',
         gcaUi: 'GCA UI',
         soon: 'Soon...',
         type: 'Type',
@@ -388,10 +401,14 @@
         auctionStatusBar: 'Auction Status Bar',
         auctionBuyStatuses: 'Buy statuses',
         auctionMinGold: 'Minimum gold',
-        guildMarket: 'Guild Market',
-        guildMarketAutoBuy: 'Auto buy and relist',
-        guildMarketMinGold: 'Minimum gold to start',
-        guildMarketMaxPrice: 'Maximum item price',
+        guildMarket: 'Protect your gold',
+        guildMarketAutoBuy: 'Guild Market (buy oldest & relist 24h)',
+        guildMarketMinGold: 'Minimum gold to activate',
+        guildMarketMinPrice: 'Minimum pack gold',
+        guildMarketMaxPrice: 'Maximum pack gold',
+        guildMarketItemNames: 'Allowed item names (comma separated)',
+        guildMarketItemLevel: 'Item level (0 = all)',
+        guildMarketCooldown: 'Disable if unavailable (minutes)',
         gcaUi: 'GCA UI',
         soon: 'Wkrótce...',
         type: 'Rodzaj',
@@ -433,10 +450,14 @@
         auctionStatusBar: 'Auction Status Bar',
         auctionBuyStatuses: 'Buy statuses',
         auctionMinGold: 'Minimum gold',
-        guildMarket: 'Guild Market',
-        guildMarketAutoBuy: 'Auto buy and relist',
-        guildMarketMinGold: 'Minimum gold to start',
-        guildMarketMaxPrice: 'Maximum item price',
+        guildMarket: 'Protect your gold',
+        guildMarketAutoBuy: 'Guild Market (buy oldest & relist 24h)',
+        guildMarketMinGold: 'Minimum gold to activate',
+        guildMarketMinPrice: 'Minimum pack gold',
+        guildMarketMaxPrice: 'Maximum pack gold',
+        guildMarketItemNames: 'Allowed item names (comma separated)',
+        guildMarketItemLevel: 'Item level (0 = all)',
+        guildMarketCooldown: 'Disable if unavailable (minutes)',
         gcaUi: 'GCA UI',
         soon: 'Próximamente...',
         type: 'Tipo',
@@ -478,10 +499,14 @@
         auctionStatusBar: 'Thanh trạng thái đấu giá',
         auctionBuyStatuses: 'Trạng thái mua',
         auctionMinGold: 'Vàng tối thiểu',
-        guildMarket: 'Chợ liên minh',
-        guildMarketAutoBuy: 'Tự động mua và đăng lại',
-        guildMarketMinGold: 'Vàng tối thiểu để bắt đầu',
-        guildMarketMaxPrice: 'Giá vật phẩm tối đa',
+        guildMarket: 'Protect your gold',
+        guildMarketAutoBuy: 'Chợ bang (mua cũ nhất & đăng lại 24h)',
+        guildMarketMinGold: 'Vàng tối thiểu để kích hoạt',
+        guildMarketMinPrice: 'Giá gói tối thiểu (Min pack)',
+        guildMarketMaxPrice: 'Giá gói tối đa (Max pack)',
+        guildMarketItemNames: 'Tên vật phẩm (cách nhau dấu phẩy)',
+        guildMarketItemLevel: 'Cấp độ vật phẩm (0 = tất cả)',
+        guildMarketCooldown: 'Tạm nghỉ nếu hết đồ/đầy (phút)',
         gcaUi: 'GCA UI',
         soon: 'Sắp có...',
         type: 'Loại',
@@ -755,9 +780,25 @@
                         <div class="settingsSubcontent">
                             <input id="set_guild_market_auto_buy_min_gold" class="settingsInput" type="text" placeholder="100k" value="${formatGoldValue(guildMarketAutoBuyMinGold)}">
                         </div>
+                        <div class="settingsHeaderSmall">${content.guildMarketMinPrice}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_guild_market_auto_buy_min_price" class="settingsInput" type="text" placeholder="10k" value="${formatGoldValue(guildMarketAutoBuyMinPrice)}">
+                        </div>
                         <div class="settingsHeaderSmall">${content.guildMarketMaxPrice}</div>
                         <div class="settingsSubcontent">
                             <input id="set_guild_market_auto_buy_max_price" class="settingsInput" type="text" placeholder="100k" value="${formatGoldValue(guildMarketAutoBuyMaxPrice)}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.guildMarketItemNames}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_guild_market_item_names" class="settingsInput" type="text" placeholder="Malachite pendant, Triskele" value="${guildMarketAllowedNames.replace(/"/g, '&quot;')}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.guildMarketItemLevel}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_guild_market_item_level" class="settingsInput" type="number" min="0" max="999" value="${guildMarketItemLevel}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.guildMarketCooldown}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_guild_market_cooldown" class="settingsInput" type="number" min="1" max="120" value="${guildMarketCooldownMinutes}">
                         </div>
                     </div>
 
@@ -1063,9 +1104,14 @@
             $(`#set_auction_buy_status_${option.key.replace(/\s/g, '_')}`).click(function () { setAuctionBuyStatus(option.key) });
         });
 
+        function clearGuildMarketCooldown() {
+            sessionStorage.removeItem('tdmGuildMarketCooldownUntil');
+        };
+
         function setGuildMarketAutoBuyEnabled(bool) {
             guildMarketAutoBuyEnabled = bool;
             localStorage.setItem('tdmGuildMarketAutoBuyEnabled', bool);
+            clearGuildMarketCooldown();
             reloadSettings();
         };
 
@@ -1075,18 +1121,56 @@
         function setGuildMarketAutoBuyMinGold(value) {
             guildMarketAutoBuyMinGold = parseGoldValue(value) || 100000;
             localStorage.setItem('tdmGuildMarketAutoBuyMinGold', String(guildMarketAutoBuyMinGold));
+            clearGuildMarketCooldown();
             reloadSettings();
         };
 
         $("#set_guild_market_auto_buy_min_gold").change(function () { setGuildMarketAutoBuyMinGold(this.value) });
 
+        function setGuildMarketAutoBuyMinPrice(value) {
+            guildMarketAutoBuyMinPrice = Math.max(0, parseGoldValue(value));
+            localStorage.setItem('tdmGuildMarketAutoBuyMinPrice', String(guildMarketAutoBuyMinPrice));
+            clearGuildMarketCooldown();
+            reloadSettings();
+        };
+
+        $("#set_guild_market_auto_buy_min_price").change(function () { setGuildMarketAutoBuyMinPrice(this.value) });
+
         function setGuildMarketAutoBuyMaxPrice(value) {
             guildMarketAutoBuyMaxPrice = parseGoldValue(value) || 100000;
             localStorage.setItem('tdmGuildMarketAutoBuyMaxPrice', String(guildMarketAutoBuyMaxPrice));
+            clearGuildMarketCooldown();
             reloadSettings();
         };
 
         $("#set_guild_market_auto_buy_max_price").change(function () { setGuildMarketAutoBuyMaxPrice(this.value) });
+
+        function setGuildMarketCooldownMinutes(value) {
+            guildMarketCooldownMinutes = Math.max(1, parseInt(value, 10) || 3);
+            localStorage.setItem('tdmGuildMarketCooldownMinutes', String(guildMarketCooldownMinutes));
+            clearGuildMarketCooldown();
+            reloadSettings();
+        };
+
+        $("#set_guild_market_cooldown").change(function () { setGuildMarketCooldownMinutes(this.value) });
+
+        function setGuildMarketAllowedNames(value) {
+            guildMarketAllowedNames = String(value || '').trim();
+            localStorage.setItem('tdmGuildMarketAllowedNames', guildMarketAllowedNames);
+            clearGuildMarketCooldown();
+            reloadSettings();
+        };
+
+        $("#set_guild_market_item_names").change(function () { setGuildMarketAllowedNames(this.value) });
+
+        function setGuildMarketItemLevel(value) {
+            guildMarketItemLevel = Math.max(0, parseInt(value, 10) || 0);
+            localStorage.setItem('tdmGuildMarketItemLevel', String(guildMarketItemLevel));
+            clearGuildMarketCooldown();
+            reloadSettings();
+        };
+
+        $("#set_guild_market_item_level").change(function () { setGuildMarketItemLevel(this.value) });
 
         function notifyGcaFeaturesChanged() {
             window.dispatchEvent(new CustomEvent('tdmGcaFeaturesChanged'));
@@ -1396,6 +1480,13 @@
     function buildGuildMarketUrl() {
         const url = new URL('/game/index.php', window.location.origin);
         url.searchParams.set('mod', 'guildMarket');
+        url.searchParams.set('fl', '0');
+        url.searchParams.set('fq', '-1');
+        url.searchParams.set('f', '0');
+        url.searchParams.set('qry', '');
+        url.searchParams.set('seller', '');
+        url.searchParams.set('s', 'd');
+        url.searchParams.set('p', '1');
 
         const hash = getSecureHash();
         if (hash) {
@@ -1405,14 +1496,32 @@
         return url.toString();
     }
 
+    function hasPendingGuildMarketPacks() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem('tdmGuildMarketPendingPacks') || '[]');
+            return Array.isArray(parsed) && parsed.length > 0;
+        } catch (error) {
+            return false;
+        }
+    }
+
     function shouldPauseForGuildMarket() {
-        if (!guildMarketAutoBuyEnabled || player.gold < guildMarketAutoBuyMinGold) {
+        if (!guildMarketAutoBuyEnabled) {
+            return false;
+        }
+
+        if (!hasPendingGuildMarketPacks() && player.gold < guildMarketAutoBuyMinGold) {
+            return false;
+        }
+
+        const cooldownUntil = Number(sessionStorage.getItem('tdmGuildMarketCooldownUntil') || '0');
+        if (cooldownUntil > Date.now()) {
             return false;
         }
 
         const currentMod = new URL(window.location.href).searchParams.get('mod');
         if (currentMod === 'guildMarket') {
-            console.log('TDM Guild Market: pause Auto Go tren guildMarket de mua/ban.');
+            console.log('TDM Protect Gold: pause Auto Go tren guildMarket de mua/ban.');
             return true;
         }
 

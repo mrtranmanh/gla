@@ -172,7 +172,7 @@
     }
 
     function startAuctionBuyingIfReady(type, status) {
-        if (auctionBuyingStarted || !isEnabled('auctionEnabled', true) || isAuctionPage()) {
+        if (auctionBuyingStarted || !isEnabled('auctionEnabled', true) || isAuctionPage() || isGuildMarketPage()) {
             return;
         }
 
@@ -213,6 +213,11 @@
     function isAuctionPage() {
         const url = new URL(window.location.href);
         return url.searchParams.get('mod') === 'auction';
+    }
+
+    function isGuildMarketPage() {
+        const url = new URL(window.location.href);
+        return url.searchParams.get('mod') === 'guildMarket';
     }
 
     function getAuctionBuyStatuses() {
