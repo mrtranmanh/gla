@@ -1,0 +1,1096 @@
+/**
+ * TBG Settings UI - Tema Padrão (Dark)
+ * 
+ * FONTE: TBG style.css
+ * 
+ * Sistema de variáveis CSS para fácil customização.
+ * Mudar cores, tamanhos e estilos é trivial - apenas edite as variáveis abaixo.
+ */
+
+/* ============ VARIÁVEIS GLOBAIS (FÁCIL CUSTOMIZAR) ============ */
+:root {
+    /* Cores Principais - Troque aqui para mudar tema */
+    --tbg-primary: #00bfff;           /* Azul principal (botões, destaques) - cyber-blue */
+    --tbg-primary-hover: #0099cc;     /* Hover do primary */
+    --tbg-secondary: #004080;         /* Azul secundário */
+    --tbg-accent: #facc15;            /* Amarelo destaque */
+    --tbg-danger: #f44336;            /* Vermelho erros/alertas */
+    --tbg-warning: #ffeb3b;           /* Amarelo avisos */
+
+    /* Cores de Fundo */
+    --tbg-bg-primary: #1a1a1a;        /* Fundo principal (escuro) */
+    --tbg-bg-secondary: #2d2d2d;      /* Fundo secundário (sidebar) */
+    --tbg-bg-tertiary: #3d3d3d;       /* Fundo terciário (inputs) */
+    --tbg-bg-hover: #444444;          /* Hover em itens */
+    --tbg-bg-active: #4a4a4a;         /* Item ativo/selecionado */
+
+    /* Cores de Texto */
+    --tbg-text-primary: var(--tbg-menu-text-primary);      /* Texto principal — segue o tema ativo */
+    --tbg-text-secondary: #b0b0b0;    /* Texto secundário */
+    --tbg-text-muted: #888888;        /* Texto desabilitado */
+    --tbg-text-link: #4CAF50;         /* Links */
+
+    /* Bordas */
+    --tbg-border-color: #444444;      /* Cor das bordas */
+    --tbg-border-width: 1px;          /* Largura da borda */
+    --tbg-border-radius: 4px;         /* Arredondamento */
+
+    /* Aliases para settings UI — acompanham o tema ativo via --tbg-menu-* */
+    --tbg-surface: var(--tbg-menu-bg-input);       /* Fundo de inputs/boxes na UI de settings */
+    --tbg-border: var(--tbg-menu-border-color);    /* Borda na UI de settings */
+
+    /* Espaçamento */
+    --tbg-spacing-xs: 4px;
+    --tbg-spacing-sm: 8px;
+    --tbg-spacing-md: 16px;
+    --tbg-spacing-lg: 24px;
+    --tbg-spacing-xl: 32px;
+
+    /* Tipografia */
+    --tbg-font-family: 'Segoe UI', Arial, sans-serif;
+    --tbg-font-size-xs: 11px;
+    --tbg-font-size-sm: 12px;
+    --tbg-font-size-md: 14px;
+    --tbg-font-size-lg: 16px;
+    --tbg-font-size-xl: 18px;
+    --tbg-font-size-xxl: 24px;
+
+    /* Tamanhos de Componentes */
+    --tbg-sidebar-width: 280px;       /* Largura do menu lateral */
+    --tbg-row-height: 40px;           /* Altura das linhas */
+    --tbg-input-height: 32px;         /* Altura dos inputs */
+    --tbg-button-height: 32px;        /* Altura dos botões */
+
+    /* Animações */
+    --tbg-transition-fast: 150ms;
+    --tbg-transition-normal: 250ms;
+    --tbg-transition-slow: 350ms;
+
+    /* Sombras */
+    --tbg-shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --tbg-shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+    --tbg-shadow-lg: 0 10px 20px rgba(0,0,0,0.5);
+
+    /* ============ VARIÁVEIS DO MENU TBG ============ */
+    /* Fundos do Menu Principal */
+    --tbg-menu-bg-primary: #050505;          /* Fundo do container */
+    --tbg-menu-bg-header: #002040;            /* Fundo do header */
+    --tbg-menu-bg-status: #0a0a1a;            /* Fundo do painel de status */
+    --tbg-menu-bg-panel: rgba(0,0,0,0.4);      /* Fundo do painel do menu */
+    --tbg-menu-bg-item: rgba(0,64,128,0.1);   /* Fundo do item do menu */
+    --tbg-menu-bg-item-hover: rgba(0,191,255,0.12); /* Hover do item */
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #083b73, #021226); /* Botões header */
+    --tbg-menu-bg-btn-action: #002040;        /* Botões de ação */
+    --tbg-menu-bg-toggle: rgba(0,64,128,0.4); /* Toggle switch */
+    --tbg-menu-bg-toggle-active: #00bfff;     /* Toggle ativo */
+    --tbg-menu-bg-thumb: #ffffff;             /* Toggle thumb */
+    --tbg-menu-bg-input: #0f172a;             /* Inputs */
+    --tbg-menu-bg-popup: #0a1428;             /* Fundo dos popups */
+
+    /* Bordas */
+    --tbg-menu-border-color: #004080;         /* Cor principal das bordas */
+    --tbg-menu-border-color-hover: #00bfff;   /* Borda hover */
+    --tbg-menu-border-input: #0ea5e9;         /* Borda de inputs */
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22); /* Borda toggle inativo */
+
+    /* Cores de Texto */
+    --tbg-menu-text-primary: #e5e7eb;         /* Texto principal */
+    --tbg-menu-text-secondary: #f8fafc;       /* Texto secundário */
+    --tbg-menu-text-header: #00bfff;          /* Texto do header */
+    --tbg-menu-text-status: #00bfff;         /* Texto de status */
+    --tbg-menu-text-action: #facc15;         /* Texto de ação */
+    --tbg-menu-text-close: #facc15;          /* Botão fechar */
+
+    /* Cores de Estado (Play/Pause) */
+    --tbg-menu-color-play: #16a34a;           /* Play - verde */
+    --tbg-menu-border-play: #0f5f2c;         /* Play - borda */
+    --tbg-menu-color-pause: #dc2626;          /* Pause - vermelho */
+    --tbg-menu-border-pause: #7a1414;        /* Pause - borda */
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%); /* Countdown */
+    --tbg-menu-border-countdown: #92400e;     /* Countdown - borda */
+    --tbg-menu-text-warning: #f87171;        /* Mensagens de aviso/erro suave */
+
+    /* Sombras e Glows */
+    --tbg-menu-shadow-color: rgba(0,191,255,0.3); /* Sombra principal */
+    --tbg-menu-glow-color: rgba(0,191,255,0.4);  /* Glow hover */
+    --tbg-menu-glow-header: rgba(0,191,255,0.5);  /* Glow header */
+    --tbg-menu-bg-overlay: rgba(0, 0, 0, 0.85);   /* Overlay de fundo */
+    --tbg-menu-text-muted: #888888;               /* Texto desabilitado/placeholder */
+
+    /* Scrollbar */
+    --tbg-menu-scrollbar-track: #030712;      /* Track */
+    --tbg-menu-scrollbar-thumb: #0ea5e9;      /* Thumb */
+    --tbg-menu-scrollbar-thumb-hover: #22d3ee; /* Thumb hover */
+}
+
+/* ============ CONTAINER PRINCIPAL ============ */
+
+/* Lista de Menu */
+.tbg-settings-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--tbg-spacing-sm) 0;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Item do Menu */
+.tbg-menu-item {
+    display: flex;
+    align-items: center;
+    padding: var(--tbg-spacing-sm) var(--tbg-spacing-md);
+    cursor: pointer;
+    transition: background var(--tbg-transition-fast);
+    border-left: 3px solid transparent;
+}
+
+.tbg-menu-item:hover {
+    background: var(--tbg-bg-hover);
+}
+
+.tbg-menu-item.active {
+    background: var(--tbg-bg-active);
+    border-left-color: var(--tbg-primary);
+}
+
+/* Checkbox do Menu */
+.tbg-menu-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--tbg-spacing-sm);
+    cursor: pointer;
+    accent-color: var(--tbg-primary);
+}
+
+/* Label do Menu */
+.tbg-menu-label {
+    flex: 1;
+    color: var(--tbg-text-primary);
+    font-size: var(--tbg-font-size-md);
+    cursor: pointer;
+    user-select: none;
+}
+
+.tbg-menu-item:hover .tbg-menu-label {
+    color: var(--tbg-primary);
+}
+
+/* ============ ÁREA DE CONTEÚDO ============ */
+
+.tbg-settings-inner-content {
+    max-width: min(800px, 90vw);
+    margin: 0 auto;
+}
+
+/* ============ SEÇÕES E CABEÇALHOS ============ */
+.tbg-section-header {
+    margin: 0 0 var(--tbg-spacing-md) 0;
+    padding-bottom: var(--tbg-spacing-sm);
+    font-size: var(--tbg-font-size-xl);
+    font-weight: 500;
+    color: var(--tbg-primary);
+    border-bottom: 2px solid var(--tbg-border-color);
+}
+
+/* ============ LINHAS DE CONFIGURAÇÃO ============ */
+.tbg-settings-row {
+    display: flex;
+    align-items: center;
+    min-height: var(--tbg-row-height);
+    padding: var(--tbg-spacing-sm) 0;
+    border-bottom: var(--tbg-border-width) solid var(--tbg-border-color);
+}
+
+.tbg-settings-row:last-child {
+    border-bottom: none;
+}
+
+/* Label da Linha */
+.tbg-settings-label {
+    flex: 1;
+    min-width: 0;
+    color: var(--tbg-text-primary);
+    font-size: var(--tbg-font-size-lg);
+}
+
+/* Container de Elementos */
+.tbg-settings-elements {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--tbg-spacing-sm);
+    flex-wrap: wrap;
+}
+
+/* ============ COMPONENTES DE INPUT ============ */
+
+/* Input de Texto/Número */
+.tbg-input,
+.tbg-input-text,
+.tbg-input-number {
+    height: var(--tbg-input-height);
+    padding: 0 var(--tbg-spacing-sm);
+    background: var(--tbg-bg-tertiary);
+    border: var(--tbg-border-width) solid var(--tbg-border-color);
+    border-radius: var(--tbg-border-radius);
+    color: var(--tbg-text-primary);
+    font-size: var(--tbg-font-size-md);
+    transition: border-color var(--tbg-transition-fast);
+}
+
+.tbg-input:focus,
+.tbg-input-text:focus,
+.tbg-input-number:focus {
+    outline: none;
+    border-color: var(--tbg-primary);
+}
+
+.tbg-input::placeholder {
+    color: var(--tbg-text-muted);
+}
+
+/* Input pequeno */
+.tbg-input-small {
+    width: 80px;
+}
+
+/* Input médio */
+.tbg-input-medium {
+    width: 150px;
+}
+
+/* Select/Dropdown */
+.tbg-select {
+    height: var(--tbg-input-height);
+    padding: 0 var(--tbg-spacing-sm);
+    background: var(--tbg-bg-tertiary);
+    border: var(--tbg-border-width) solid var(--tbg-border-color);
+    border-radius: var(--tbg-border-radius);
+    color: var(--tbg-text-primary);
+    font-size: var(--tbg-font-size-md);
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.tbg-select:focus {
+    outline: none;
+    border-color: var(--tbg-primary);
+}
+
+
+/* Checkbox */
+.tbg-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--tbg-primary);
+    cursor: pointer;
+}
+
+/* Radio Button */
+.tbg-radio {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--tbg-primary);
+    cursor: pointer;
+}
+
+/* ============ BOTÕES ============ */
+.tbg-button {
+    height: var(--tbg-button-height);
+    padding: 0 var(--tbg-spacing-md);
+    background: var(--tbg-primary);
+    border: none;
+    border-radius: var(--tbg-border-radius);
+    color: white;
+    font-size: var(--tbg-font-size-md);
+    cursor: pointer;
+    transition: background var(--tbg-transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tbg-spacing-xs);
+}
+
+.tbg-button:hover {
+    background: var(--tbg-primary-hover);
+}
+
+.tbg-button:active {
+    transform: translateY(1px);
+}
+
+.tbg-button:disabled {
+    background: var(--tbg-bg-tertiary);
+    color: var(--tbg-text-muted);
+    cursor: not-allowed;
+}
+
+/* Botão Secundário */
+.tbg-button-secondary {
+    background: var(--tbg-bg-tertiary);
+    border: var(--tbg-border-width) solid var(--tbg-border-color);
+    color: var(--tbg-text-primary);
+}
+
+.tbg-button-secondary:hover {
+    background: var(--tbg-bg-hover);
+}
+
+/* Botão de Perigo */
+.tbg-button-danger {
+    background: var(--tbg-danger);
+}
+
+.tbg-button-danger:hover {
+    background: #d32f2f;
+}
+
+/* ============ TEXTOS E LABELS ============ */
+.tbg-text-muted {
+    color: var(--tbg-text-muted);
+    font-size: var(--tbg-font-size-sm);
+}
+
+.tbg-text-secondary {
+    color: var(--tbg-text-secondary);
+}
+
+.tbg-label-inline {
+    display: inline-block;
+    margin: 0 var(--tbg-spacing-xs);
+    color: var(--tbg-text-secondary);
+}
+
+/* ============ GRUPOS ============ */
+.tbg-group {
+    background: var(--tbg-bg-secondary);
+    border: var(--tbg-border-width) solid var(--tbg-border-color);
+    border-radius: var(--tbg-border-radius);
+    padding: var(--tbg-spacing-md);
+    margin-bottom: var(--tbg-spacing-md);
+}
+
+.tbg-group-title {
+    font-size: var(--tbg-font-size-lg);
+    font-weight: 500;
+    color: var(--tbg-text-primary);
+    margin-bottom: var(--tbg-spacing-sm);
+    padding-bottom: var(--tbg-spacing-xs);
+    border-bottom: 1px solid var(--tbg-border-color);
+}
+
+/* ============ SCROLLBAR PERSONALIZADA ============ */
+
+/* ============ UTILITÁRIOS ============ */
+.tbg-hidden {
+    display: none !important;
+}
+
+/* ============ PLACEHOLDER ============ */
+.tbg-placeholder-msg {
+    color: var(--tbg-text-muted);
+    font-style: italic;
+    padding: var(--tbg-spacing-lg);
+    text-align: center;
+    border: 2px dashed var(--tbg-border-color);
+    border-radius: var(--tbg-border-radius);
+}
+
+/* ============ RESPONSIVIDADE ============ */
+@media (max-width: 768px) {
+    .tbg-settings-label {
+        width: 100%;
+        margin-bottom: var(--tbg-spacing-xs);
+    }
+
+    .tbg-settings-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ============ TEMAS DO MENU TBG ============ */
+
+/* Tema 1: Cyber Blue (TBG Default) */
+[data-tbg-theme="cyber-blue"] {
+    /* Fundos */
+    --tbg-menu-bg-primary: #050505;
+    --tbg-menu-bg-header: #002040;
+    --tbg-menu-bg-status: #0a0a1a;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.4);
+    --tbg-menu-bg-item: rgba(0,64,128,0.1);
+    --tbg-menu-bg-item-hover: rgba(0,191,255,0.12);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #083b73, #021226);
+    --tbg-menu-bg-btn-action: #002040;
+    --tbg-menu-bg-toggle: rgba(0,64,128,0.4);
+    --tbg-menu-bg-toggle-active: #00bfff;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #0f172a;
+    --tbg-menu-bg-popup: #0a1428;
+
+    /* Bordas */
+    --tbg-menu-border-color: #004080;
+    --tbg-menu-border-color-hover: #00bfff;
+    --tbg-menu-border-input: #0ea5e9;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+
+    /* Texto */
+    --tbg-menu-text-primary: #e5e7eb;
+    --tbg-menu-text-secondary: #f8fafc;
+    --tbg-menu-text-header: #00bfff;
+    --tbg-menu-text-status: #00bfff;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+
+    /* Estado */
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-warning: #f87171;
+
+    /* Sombras */
+    --tbg-menu-shadow-color: rgba(0,191,255,0.3);
+    --tbg-menu-glow-color: rgba(0,191,255,0.4);
+    --tbg-menu-glow-header: rgba(0,191,255,0.5);
+    --tbg-menu-bg-overlay: rgba(0, 0, 0, 0.85);
+    --tbg-menu-text-muted: #888888;
+
+    /* Scrollbar */
+    --tbg-menu-scrollbar-track: #030712;
+    --tbg-menu-scrollbar-thumb: #0ea5e9;
+    --tbg-menu-scrollbar-thumb-hover: #22d3ee;
+
+    /* Variáveis globais para settings */
+    --tbg-primary: #00bfff;
+    --tbg-secondary: #004080;
+    --tbg-accent: #facc15;
+}
+
+/* Tema 2: Dark Gray */
+[data-tbg-theme="dark-gray"] {
+    /* Fundos */
+    --tbg-menu-bg-primary: #0a0a0a;
+    --tbg-menu-bg-header: #1a1a1a;
+    --tbg-menu-bg-status: #151515;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(60,60,60,0.15);
+    --tbg-menu-bg-item-hover: rgba(80,80,80,0.2);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #2d2d2d, #1a1a1a);
+    --tbg-menu-bg-btn-action: #1a1a1a;
+    --tbg-menu-bg-toggle: rgba(60,60,60,0.4);
+    --tbg-menu-bg-toggle-active: #4CAF50;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #2d2d2d;
+    --tbg-menu-bg-popup: #1e1e1e;
+
+    /* Bordas */
+    --tbg-menu-border-color: #3d3d3d;
+    --tbg-menu-border-color-hover: #4CAF50;
+    --tbg-menu-border-input: #4CAF50;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+
+    /* Texto */
+    --tbg-menu-text-primary: #e5e7eb;
+    --tbg-menu-text-secondary: #f8fafc;
+    --tbg-menu-text-header: #4CAF50;
+    --tbg-menu-text-status: #4CAF50;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+
+    /* Estado */
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-warning: #f87171;
+
+    /* Sombras */
+    --tbg-menu-shadow-color: rgba(76,175,80,0.2);
+    --tbg-menu-glow-color: rgba(76,175,80,0.3);
+    --tbg-menu-glow-header: rgba(76,175,80,0.4);
+    --tbg-menu-bg-overlay: rgba(0, 0, 0, 0.85);
+    --tbg-menu-text-muted: #888888;
+
+    /* Scrollbar */
+    --tbg-menu-scrollbar-track: #0a0a0a;
+    --tbg-menu-scrollbar-thumb: #4CAF50;
+    --tbg-menu-scrollbar-thumb-hover: #66bb6a;
+
+    /* Variáveis globais para settings */
+    --tbg-primary: #4CAF50;
+    --tbg-secondary: #2d2d2d;
+    --tbg-accent: #ff9800;
+}
+
+/* Tema 3: Royal Purple (Violeta real elegante) */
+[data-tbg-theme="royal-purple"] {
+    --tbg-menu-bg-primary: #0a0414;
+    --tbg-menu-bg-header: #1a0b2e;
+    --tbg-menu-bg-status: #150924;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(168,85,247,0.06);
+    --tbg-menu-bg-item-hover: rgba(168,85,247,0.14);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #2d1b4e, #1a0b2e);
+    --tbg-menu-bg-btn-action: #1a0b2e;
+    --tbg-menu-bg-toggle: rgba(168,85,247,0.25);
+    --tbg-menu-bg-toggle-active: #a855f7;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #2d1b4e;
+    --tbg-menu-bg-popup: #150924;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.85);
+    --tbg-menu-border-color: #4c1d95;
+    --tbg-menu-border-color-hover: #a855f7;
+    --tbg-menu-border-input: #7c3aed;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+    --tbg-menu-text-primary: #ede9fe;
+    --tbg-menu-text-secondary: #faf5ff;
+    --tbg-menu-text-header: #a855f7;
+    --tbg-menu-text-status: #a855f7;
+    --tbg-menu-text-muted: #7a6f8a;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+    --tbg-menu-shadow-color: rgba(168,85,247,0.3);
+    --tbg-menu-glow-color: rgba(168,85,247,0.4);
+    --tbg-menu-glow-header: rgba(168,85,247,0.5);
+    --tbg-menu-scrollbar-track: #0a0414;
+    --tbg-menu-scrollbar-thumb: #a855f7;
+    --tbg-menu-scrollbar-thumb-hover: #c084fc;
+    --tbg-primary: #a855f7;
+    --tbg-secondary: #4c1d95;
+    --tbg-accent: #facc15;
+}
+
+/* Tema 4: Crimson Arena (Temático Gladiatus) */
+[data-tbg-theme="crimson"] {
+    --tbg-menu-bg-primary: #140303;
+    --tbg-menu-bg-header: #2a0808;
+    --tbg-menu-bg-status: #1a0505;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(220,20,60,0.06);
+    --tbg-menu-bg-item-hover: rgba(220,20,60,0.14);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #4a0f0f, #1a0505);
+    --tbg-menu-bg-btn-action: #2a0808;
+    --tbg-menu-bg-toggle: rgba(220,20,60,0.25);
+    --tbg-menu-bg-toggle-active: #dc143c;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #2a0808;
+    --tbg-menu-bg-popup: #1a0505;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.85);
+    --tbg-menu-border-color: #5c1414;
+    --tbg-menu-border-color-hover: #dc143c;
+    --tbg-menu-border-input: #b91c1c;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+    --tbg-menu-text-primary: #f5e6e6;
+    --tbg-menu-text-secondary: #fff5f5;
+    --tbg-menu-text-header: #dc143c;
+    --tbg-menu-text-status: #dc143c;
+    --tbg-menu-text-muted: #8b6262;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+    --tbg-menu-shadow-color: rgba(220,20,60,0.3);
+    --tbg-menu-glow-color: rgba(220,20,60,0.4);
+    --tbg-menu-glow-header: rgba(220,20,60,0.5);
+    --tbg-menu-scrollbar-track: #140303;
+    --tbg-menu-scrollbar-thumb: #dc143c;
+    --tbg-menu-scrollbar-thumb-hover: #ff4d6d;
+    --tbg-primary: #dc143c;
+    --tbg-secondary: #5c1414;
+    --tbg-accent: #facc15;
+}
+
+/* Tema 5: Emerald (Verde militar tático) */
+[data-tbg-theme="emerald"] {
+    --tbg-menu-bg-primary: #04140a;
+    --tbg-menu-bg-header: #082817;
+    --tbg-menu-bg-status: #051a0c;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(16,185,129,0.06);
+    --tbg-menu-bg-item-hover: rgba(16,185,129,0.14);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #0f3d2a, #051a0c);
+    --tbg-menu-bg-btn-action: #082817;
+    --tbg-menu-bg-toggle: rgba(16,185,129,0.25);
+    --tbg-menu-bg-toggle-active: #10b981;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #0a2818;
+    --tbg-menu-bg-popup: #051a0c;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.85);
+    --tbg-menu-border-color: #14532d;
+    --tbg-menu-border-color-hover: #10b981;
+    --tbg-menu-border-input: #15803d;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+    --tbg-menu-text-primary: #e5f5ed;
+    --tbg-menu-text-secondary: #f0fdf4;
+    --tbg-menu-text-header: #10b981;
+    --tbg-menu-text-status: #10b981;
+    --tbg-menu-text-muted: #6b8276;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+    --tbg-menu-shadow-color: rgba(16,185,129,0.3);
+    --tbg-menu-glow-color: rgba(16,185,129,0.4);
+    --tbg-menu-glow-header: rgba(16,185,129,0.5);
+    --tbg-menu-scrollbar-track: #04140a;
+    --tbg-menu-scrollbar-thumb: #10b981;
+    --tbg-menu-scrollbar-thumb-hover: #34d399;
+    --tbg-primary: #10b981;
+    --tbg-secondary: #14532d;
+    --tbg-accent: #facc15;
+}
+
+/* Tema 6: Solar Amber (Laranja-dourado sofisticado) */
+[data-tbg-theme="solar-amber"] {
+    --tbg-menu-bg-primary: #140905;
+    --tbg-menu-bg-header: #2a1408;
+    --tbg-menu-bg-status: #1a0e05;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(245,158,11,0.06);
+    --tbg-menu-bg-item-hover: rgba(245,158,11,0.14);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #4a2c0f, #1a0e05);
+    --tbg-menu-bg-btn-action: #2a1408;
+    --tbg-menu-bg-toggle: rgba(245,158,11,0.25);
+    --tbg-menu-bg-toggle-active: #f59e0b;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #2a1408;
+    --tbg-menu-bg-popup: #1a0e05;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.85);
+    --tbg-menu-border-color: #92400e;
+    --tbg-menu-border-color-hover: #f59e0b;
+    --tbg-menu-border-input: #b45309;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+    --tbg-menu-text-primary: #fef3c7;
+    --tbg-menu-text-secondary: #fffbeb;
+    --tbg-menu-text-header: #f59e0b;
+    --tbg-menu-text-status: #f59e0b;
+    --tbg-menu-text-muted: #8a7a5a;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #fcd34d 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-action: #fde68a;
+    --tbg-menu-text-close: #fde68a;
+    --tbg-menu-shadow-color: rgba(245,158,11,0.3);
+    --tbg-menu-glow-color: rgba(245,158,11,0.4);
+    --tbg-menu-glow-header: rgba(245,158,11,0.5);
+    --tbg-menu-scrollbar-track: #140905;
+    --tbg-menu-scrollbar-thumb: #f59e0b;
+    --tbg-menu-scrollbar-thumb-hover: #fcd34d;
+    --tbg-primary: #f59e0b;
+    --tbg-secondary: #92400e;
+    --tbg-accent: #fde68a;
+}
+
+/* Tema 7: Obsidian (Minimalista monocromático) */
+[data-tbg-theme="obsidian"] {
+    /* Fundos */
+    --tbg-menu-bg-primary: #0a0a0a;
+    --tbg-menu-bg-header: #1a1a1a;
+    --tbg-menu-bg-status: #141414;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(255,255,255,0.04);
+    --tbg-menu-bg-item-hover: rgba(255,255,255,0.08);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #262626, #0a0a0a);
+    --tbg-menu-bg-btn-action: #1a1a1a;
+    --tbg-menu-bg-toggle: rgba(255,255,255,0.2);
+    --tbg-menu-bg-toggle-active: #e0e0e0;
+    --tbg-menu-bg-thumb: #0a0a0a;
+    --tbg-menu-bg-input: #1f1f1f;
+    --tbg-menu-bg-popup: #141414;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.85);
+
+    /* Bordas */
+    --tbg-menu-border-color: #2a2a2a;
+    --tbg-menu-border-color-hover: #e0e0e0;
+    --tbg-menu-border-input: #404040;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.35);
+
+    /* Texto */
+    --tbg-menu-text-primary: #e5e5e5;
+    --tbg-menu-text-secondary: #ffffff;
+    --tbg-menu-text-header: #e0e0e0;
+    --tbg-menu-text-status: #e0e0e0;
+    --tbg-menu-text-muted: #888888;
+    --tbg-menu-text-warning: #f87171;
+
+    /* Estado (UNIVERSAL — regra 10) */
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+
+    /* Sombras */
+    --tbg-menu-shadow-color: rgba(255,255,255,0.1);
+    --tbg-menu-glow-color: rgba(255,255,255,0.15);
+    --tbg-menu-glow-header: rgba(255,255,255,0.2);
+
+    /* Scrollbar */
+    --tbg-menu-scrollbar-track: #0a0a0a;
+    --tbg-menu-scrollbar-thumb: #404040;
+    --tbg-menu-scrollbar-thumb-hover: #e0e0e0;
+
+    /* Vars globais (settings legados) */
+    --tbg-primary: #606060;
+    --tbg-secondary: #2a2a2a;
+    --tbg-accent: #facc15;
+}
+
+/* Tema 8: Arctic Ice (Azul gelo, baixa fadiga ocular) */
+[data-tbg-theme="arctic"] {
+    --tbg-menu-bg-primary: #0a0f1a;
+    --tbg-menu-bg-header: #142033;
+    --tbg-menu-bg-status: #0f1828;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.4);
+    --tbg-menu-bg-item: rgba(125,211,252,0.05);
+    --tbg-menu-bg-item-hover: rgba(125,211,252,0.12);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #1e3a5f, #142033);
+    --tbg-menu-bg-btn-action: #142033;
+    --tbg-menu-bg-toggle: rgba(125,211,252,0.2);
+    --tbg-menu-bg-toggle-active: #7dd3fc;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #1e3a5f;
+    --tbg-menu-bg-popup: #0f1828;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.8);
+    --tbg-menu-border-color: #334d6e;
+    --tbg-menu-border-color-hover: #7dd3fc;
+    --tbg-menu-border-input: #38bdf8;
+    --tbg-menu-toggle-border-inactive: rgba(125, 211, 252, 0.4);
+    --tbg-menu-text-primary: #e0f2fe;
+    --tbg-menu-text-secondary: #f0f9ff;
+    --tbg-menu-text-header: #7dd3fc;
+    --tbg-menu-text-status: #7dd3fc;
+    --tbg-menu-text-muted: #6b7e92;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #92400e;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+    --tbg-menu-shadow-color: rgba(125,211,252,0.25);
+    --tbg-menu-glow-color: rgba(125,211,252,0.35);
+    --tbg-menu-glow-header: rgba(125,211,252,0.45);
+    --tbg-menu-scrollbar-track: #0a0f1a;
+    --tbg-menu-scrollbar-thumb: #7dd3fc;
+    --tbg-menu-scrollbar-thumb-hover: #bae6fd;
+    --tbg-primary: #38bdf8;
+    --tbg-secondary: #334d6e;
+    --tbg-accent: #facc15;
+}
+
+/* Tema 9: Rose Gold & Alabaster (Ouro rosa metálico, alabastro sofisticado) */
+[data-tbg-theme="rose-gold"] {
+    --tbg-menu-bg-primary: #0a0808;
+    --tbg-menu-bg-header: #1a1414;
+    --tbg-menu-bg-status: #140e0e;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(183,110,121,0.06);
+    --tbg-menu-bg-item-hover: rgba(183,110,121,0.14);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #2a2020, #140e0e);
+    --tbg-menu-bg-btn-action: #1a1414;
+    --tbg-menu-bg-toggle: rgba(183,110,121,0.25);
+    --tbg-menu-bg-toggle-active: #b76e79;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #1a1414;
+    --tbg-menu-bg-popup: #140e0e;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.88);
+    --tbg-menu-border-color: #5c3a40;
+    --tbg-menu-border-color-hover: #b76e79;
+    --tbg-menu-border-input: #8a5a60;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+    --tbg-menu-text-primary: #faf0f2;
+    --tbg-menu-text-secondary: #fffbfb;
+    --tbg-menu-text-header: #b76e79;
+    --tbg-menu-text-status: #b76e79;
+    --tbg-menu-text-muted: #7a6a6a;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #facc15 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #5c3a40;
+    --tbg-menu-text-action: #faf0f2;
+    --tbg-menu-text-close: #faf0f2;
+    --tbg-menu-shadow-color: rgba(183,110,121,0.3);
+    --tbg-menu-glow-color: rgba(183,110,121,0.4);
+    --tbg-menu-glow-header: rgba(183,110,121,0.5);
+    --tbg-menu-scrollbar-track: #0a0808;
+    --tbg-menu-scrollbar-thumb: #b76e79;
+    --tbg-menu-scrollbar-thumb-hover: #c98a94;
+    --tbg-primary: #b76e79;
+    --tbg-secondary: #5c3a40;
+    --tbg-accent: #faf0f2;
+}
+
+/* Tema 10: Muted Mauve & Silver (Malva acinzentado pálido, prata sofisticado) */
+[data-tbg-theme="mauve"] {
+    --tbg-menu-bg-primary: #0a0a0d;
+    --tbg-menu-bg-header: #141418;
+    --tbg-menu-bg-status: #0f0f14;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(150,130,160,0.05);
+    --tbg-menu-bg-item-hover: rgba(150,130,160,0.12);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #1e1e28, #0f0f14);
+    --tbg-menu-bg-btn-action: #141418;
+    --tbg-menu-bg-toggle: rgba(150,130,160,0.2);
+    --tbg-menu-bg-toggle-active: #9682a0;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #141418;
+    --tbg-menu-bg-popup: #0f0f14;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.85);
+    --tbg-menu-border-color: #3a3a4a;
+    --tbg-menu-border-color-hover: #9682a0;
+    --tbg-menu-border-input: #5a5a6a;
+    --tbg-menu-toggle-border-inactive: rgba(255, 255, 255, 0.22);
+    --tbg-menu-text-primary: #f0f0f5;
+    --tbg-menu-text-secondary: #f5f5fa;
+    --tbg-menu-text-header: #9682a0;
+    --tbg-menu-text-status: #9682a0;
+    --tbg-menu-text-muted: #7a7a8a;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #facc15 0%, #b45309 100%);
+    --tbg-menu-border-countdown: #3a3a4a;
+    --tbg-menu-text-action: #facc15;
+    --tbg-menu-text-close: #facc15;
+    --tbg-menu-shadow-color: rgba(150,130,160,0.25);
+    --tbg-menu-glow-color: rgba(150,130,160,0.35);
+    --tbg-menu-glow-header: rgba(150,130,160,0.4);
+    --tbg-menu-scrollbar-track: #0a0a0d;
+    --tbg-menu-scrollbar-thumb: #9682a0;
+    --tbg-menu-scrollbar-thumb-hover: #a696b0;
+    --tbg-primary: #9682a0;
+    --tbg-secondary: #3a3a4a;
+    --tbg-accent: #facc15;
+}
+
+/* Tema 11: Imperial Gold (Ouro romano premium) */
+[data-tbg-theme="imperial-gold"] {
+    --tbg-menu-bg-primary: #0a0805;
+    --tbg-menu-bg-header: #1a1408;
+    --tbg-menu-bg-status: #140e08;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(212,175,55,0.06);
+    --tbg-menu-bg-item-hover: rgba(212,175,55,0.14);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #3a2c14, #140e08);
+    --tbg-menu-bg-btn-action: #1a1408;
+    --tbg-menu-bg-toggle: rgba(212,175,55,0.25);
+    --tbg-menu-bg-toggle-active: #d4af37;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #1a1408;
+    --tbg-menu-bg-popup: #140e08;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.88);
+    --tbg-menu-border-color: #5c4514;
+    --tbg-menu-border-color-hover: #d4af37;
+    --tbg-menu-border-input: #b8860b;
+    --tbg-menu-toggle-border-inactive: rgba(212, 175, 55, 0.35);
+    --tbg-menu-text-primary: #f5edd6;
+    --tbg-menu-text-secondary: #fffbeb;
+    --tbg-menu-text-header: #d4af37;
+    --tbg-menu-text-status: #d4af37;
+    --tbg-menu-text-muted: #8a7e5a;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #d4af37 0%, #92750f 100%);
+    --tbg-menu-border-countdown: #5c4514;
+    --tbg-menu-text-action: #fef3c7;
+    --tbg-menu-text-close: #fef3c7;
+    --tbg-menu-shadow-color: rgba(212,175,55,0.3);
+    --tbg-menu-glow-color: rgba(212,175,55,0.4);
+    --tbg-menu-glow-header: rgba(212,175,55,0.5);
+    --tbg-menu-scrollbar-track: #0a0805;
+    --tbg-menu-scrollbar-thumb: #d4af37;
+    --tbg-menu-scrollbar-thumb-hover: #f5d76e;
+    --tbg-primary: #d4af37;
+    --tbg-secondary: #5c4514;
+    --tbg-accent: #fef3c7;
+}
+
+/* Tema 12: Gladiatus Style (Estilo Gladiatus - preto, vermelho escuro, dourado) */
+[data-tbg-theme="gladiatus"] {
+    --tbg-menu-bg-primary: #0a0a0a;
+    --tbg-menu-bg-header: #4A0704;
+    --tbg-menu-bg-status: #4A0704;
+    --tbg-menu-bg-panel: rgba(0,0,0,0.5);
+    --tbg-menu-bg-item: rgba(199,174,66,0.06);
+    --tbg-menu-bg-item-hover: rgba(199,174,66,0.14);
+    --tbg-menu-bg-btn-header: radial-gradient(circle at top, #4A0704, #4A0704);
+    --tbg-menu-bg-btn-action: #4A0704;
+    --tbg-menu-bg-toggle: rgba(199,174,66,0.25);
+    --tbg-menu-bg-toggle-active: #C7AE42;
+    --tbg-menu-bg-thumb: #ffffff;
+    --tbg-menu-bg-input: #4A0704;
+    --tbg-menu-bg-popup: #4A0704;
+    --tbg-menu-bg-overlay: rgba(0,0,0,0.88);
+    --tbg-menu-border-color: #6B3B00;
+    --tbg-menu-border-color-hover: #D1A12E;
+    --tbg-menu-border-input: #A97A1B;
+    --tbg-menu-toggle-border-inactive: rgba(180, 140, 90, 0.35);
+    --tbg-menu-text-primary: #C7AE42;
+    --tbg-menu-text-secondary: #D8C15A;
+    --tbg-menu-text-header: #C7AE42;
+    --tbg-menu-text-status: #C7AE42;
+    --tbg-menu-text-muted: #8A7A50;
+    --tbg-menu-text-warning: #f87171;
+    --tbg-menu-color-play: #16a34a;
+    --tbg-menu-border-play: #0f5f2c;
+    --tbg-menu-color-pause: #dc2626;
+    --tbg-menu-border-pause: #7a1414;
+    --tbg-menu-bg-countdown: linear-gradient(180deg, #C7AE42 0%, #8A7A30 100%);
+    --tbg-menu-border-countdown: #6B3B00;
+    --tbg-menu-text-action: #C7AE42;
+    --tbg-menu-text-close: #C7AE42;
+    --tbg-menu-shadow-color: rgba(199,174,66,0.3);
+    --tbg-menu-glow-color: rgba(199,174,66,0.4);
+    --tbg-menu-glow-header: rgba(199,174,66,0.5);
+    --tbg-menu-scrollbar-track: #0a0a0a;
+    --tbg-menu-scrollbar-thumb: #C7AE42;
+    --tbg-menu-scrollbar-thumb-hover: #D8C15A;
+    --tbg-primary: #C7AE42;
+    --tbg-primary-hover: #D8C15A;
+    --tbg-secondary: #6B3B00;
+    --tbg-accent: #C7AE42;
+}
+
+/* Botão com fundo vermelho escuro e texto branco para contraste no tema Gladiatus */
+[data-tbg-theme="gladiatus"] .tbg-button {
+    background: #4A0704 !important;
+    color: #ffffff !important;
+}
+
+[data-tbg-theme="gladiatus"] .tbg-button:hover {
+    background: #650B06 !important;
+}
+
+/* ============ INPUT TAGS ============ */
+.tbg-input-tag {
+    background: var(--tbg-menu-bg-toggle-active);
+    color: #fff;
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ============ TOGGLES ============ */
+.tbg-toggle {
+    width: 32px;
+    height: 18px;
+    background: var(--tbg-menu-bg-toggle);
+    border: 1px solid var(--tbg-menu-toggle-border-inactive);
+    border-radius: 9px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    box-sizing: border-box;
+}
+.tbg-toggle-active {
+    background: var(--tbg-menu-bg-toggle-active);
+    border-color: var(--tbg-menu-bg-toggle-active);
+}
+.tbg-toggle-thumb {
+    width: 14px;
+    height: 14px;
+    background: var(--tbg-menu-bg-thumb);
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+}
+.tbg-toggle-thumb-active {
+    transform: translateX(14px);
+}
+
+/* ============ BADGES UTILITÁRIOS (Etapa 17) ============ */
+.tbg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+.tbg-badge-success {
+    background: color-mix(in srgb, var(--tbg-menu-color-play) 18%, transparent);
+    color: var(--tbg-menu-color-play);
+    border-color: var(--tbg-menu-border-play);
+}
+.tbg-badge-danger {
+    background: color-mix(in srgb, var(--tbg-menu-color-pause) 18%, transparent);
+    color: var(--tbg-menu-color-pause);
+    border-color: var(--tbg-menu-border-pause);
+}
+.tbg-badge-warning {
+    background: color-mix(in srgb, #f59e0b 18%, transparent);
+    color: #f59e0b;
+    border-color: #92400e;
+}
+.tbg-badge-info {
+    background: color-mix(in srgb, var(--tbg-menu-text-header) 15%, transparent);
+    color: var(--tbg-menu-text-header);
+    border-color: var(--tbg-menu-border-color-hover);
+}
+
+/* ============ BOTÕES UTILITÁRIOS DE LINHA (Etapa 17) ============ */
+.tbg-icon-button-danger {
+    background: transparent;
+    border: 1px solid var(--tbg-menu-border-pause);
+    color: var(--tbg-menu-color-pause);
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+}
+.tbg-icon-button-danger:hover {
+    background: color-mix(in srgb, var(--tbg-menu-color-pause) 20%, transparent);
+}
