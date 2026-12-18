@@ -1,0 +1,1655 @@
+/**
+ * TBG - TOP Bot Gladiatus Styles
+ * Estilos para a extensão Chrome
+ */
+
+/* ============================================================
+   TBG PAGE BUTTONS - centralização
+   ============================================================ */
+
+#tbg-magus-upgrade,
+#tbg-magus-panel,
+#tbg-guildmarket-1gold,
+#tbg-full-fix-button,
+#tbg-workbench-actions .tbg-button {
+    display: block;
+    margin: 4px auto;
+}
+
+/* ============================================================
+   QUALITY SELECTOR
+   ============================================================ */
+
+.tbg-quality-selector {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.tbg-quality-square {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+    border: 2px solid transparent;
+}
+
+.tbg-quality-square.active {
+    opacity: 1;
+    border: 2px solid var(--tbg-primary,#00bfff);
+}
+
+.tbg-quality-square:hover {
+    opacity: 0.7;
+}
+
+.tbg-quality-square.active:hover {
+    opacity: 0.85;
+}
+
+.item-quality-white  { background-color: #ffffff; border: 1px solid #aaa; }
+.item-quality-green  { box-shadow: 0 0 0 2px #2e7d32; }
+.item-quality-blue   { box-shadow: 0 0 0 2px #1565c0; }
+.item-quality-purple { box-shadow: 0 0 0 2px #6a1b9a; }
+.item-quality-orange { box-shadow: 0 0 0 2px #e65100; }
+.item-quality-red    { box-shadow: 0 0 0 2px #b71c1c; }
+
+/* ============================================================
+   ITEM TYPE SELECTOR
+   ============================================================ */
+
+.tbg-item-type-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+}
+
+.tbg-item-type {
+    display: inline-block;
+    padding: 2px;
+    opacity: 0.4;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 2px solid transparent;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.tbg-item-type.active {
+    opacity: 1;
+    border: 2px solid var(--tbg-primary,#00bfff);
+}
+
+.tbg-item-type:hover {
+    opacity: 0.65;
+}
+
+.tbg-item-type.active:hover {
+    opacity: 0.85;
+}
+
+.item-type-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    background-repeat: no-repeat;
+    border-radius: 3px;
+}
+
+/* Container do Ícone no Seletor */
+.tbg-item-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 3px;
+    background: rgba(0,0,0,0.15);
+    box-sizing: border-box;
+}
+
+.tbg-item-type.active {
+    border: 2px solid var(--tbg-primary,#00bfff);
+    opacity: 1;
+}
+
+/* Ícones criados via JavaScript com transform: scale() */
+
+/* Garante que a imagem do Gladiatus apareça na UI do bot */
+.tbg-item-type i[class*="item-i-"] {
+    background-repeat: no-repeat !important;
+    background-color: transparent !important;
+    border: none !important;
+}
+
+/* Forçar os itens a terem um tamanho inicial */
+.tbg-item-type i {
+    min-width: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   CONDITION BUILDER
+   ============================================================ */
+
+.tbg-condition-builder {
+    padding: 8px 0;
+}
+
+.tbg-condition-row {
+    display: flex;
+    gap: 4px;
+    margin: 4px 0;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.tbg-condition-property,
+.tbg-condition-operator {
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+.tbg-condition-value {
+    flex: 1;
+    min-width: 80px;
+}
+
+.tbg-condition-remove {
+    flex: 0 0 auto;
+    padding: 2px 6px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.tbg-condition-hint {
+    flex: 0 0 100%;
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--tbg-menu-text-header, #00bfff);
+    padding: 0 2px;
+}
+
+/* ============================================================
+   RULES BUILDER
+   ============================================================ */
+
+.tbg-rules-builder {
+    width: 100%;
+}
+
+.tbg-rules-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.tbg-rule-container {
+    border: 1px solid var(--tbg-border,#444);
+    border-radius: 4px;
+    margin: 4px 0;
+    background: var(--tbg-bg-secondary,#2a2a2a);
+    cursor: grab;
+    width: 100%;
+}
+
+.tbg-rule-container:active {
+    cursor: grabbing;
+}
+
+.tbg-rule-container[style*="opacity: 0.5"] {
+    border-color: var(--tbg-primary, #8B6914);
+}
+
+.tbg-rule-header {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    background: var(--tbg-bg-tertiary,#333);
+    border-radius: 4px 4px 0 0;
+    gap: 4px;
+}
+
+.tbg-rule-body {
+    padding: 8px;
+    border-top: 1px solid var(--tbg-border,#444);
+}
+
+.tbg-rule-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+/* ============================================================
+   TBG BUTTONS (usados em páginas injetadas)
+   ============================================================ */
+
+.tbg-button {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--tbg-surface,#2c2c2c);
+    border: 1px solid var(--tbg-border,#666);
+    border-radius: 3px;
+    color: var(--tbg-text-primary,#ddd);
+    font-size: 11px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.tbg-button:hover {
+    background: var(--tbg-bg-hover,#3a3a3a);
+    border-color: var(--tbg-border,#888);
+    color: #fff;
+}
+
+.tbg-button:active {
+    background: var(--tbg-border,#444);
+}
+
+.tbg-button:disabled,
+.tbg-button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ============================================================
+   ACCESS BUTTON (botão fixo de acesso ao painel TBG)
+   Botão fixo de acesso — sempre visível na página do jogo
+   ============================================================ */
+
+#tbg-access-btn {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 99999;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    width: 130px;
+    height: 130px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    transition: transform 0.15s, box-shadow 0.15s;
+    overflow: hidden;
+}
+
+#tbg-access-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.7);
+}
+
+#tbg-access-btn .tbg-btn-img {
+    width: 130px;
+    height: 130px;
+    display: block;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+/* ============================================================
+   WIDGET BASE — classe usada pelos widgets flutuantes
+   (pauseStatusWidget, smelteryQueueWidget, auctionWidget, etc.)
+   Cada widget aplica estilos inline que sobrescrevem estas bases.
+   ============================================================ */
+
+.tbg-widget {
+    background: #1e1e1e;
+    border: 1px solid #555;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #ddd;
+    min-width: 180px;
+    z-index: 9999;
+}
+
+/* Overview — botões de ação rápida dentro do #char */
+#char .put-up {
+    position: absolute;
+    right: 50px;
+    bottom: 20px;
+}
+#char .put-down {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+}
+#char .awesome-button {
+    padding: 0;
+    font-size: 17px;
+    line-height: 1;
+    width: 26px;
+    height: 24px;
+    background: var(--tbg-surface,#1e2d45);
+    background-image: none;
+    filter: none;
+    border: 2px solid var(--tbg-border,#2b6cb0);
+    border-radius: 4px;
+    box-shadow: none;
+    color: var(--tbg-text-primary,#a8c8f0);
+    font-weight: bold;
+    transition: background 0.15s, border-color 0.15s;
+}
+#char .awesome-button:hover {
+    background: var(--tbg-bg-hover,#2a3a52);
+    background-image: none;
+    filter: none;
+    border-color: var(--tbg-primary,#4a95e0);
+}
+#char .awesome-button:active {
+    background: var(--tbg-border,#2b6cb0);
+}
+
+/* ─────────────── TBG Guild Market ─────────────── */
+#inv [data-content-type].cart {
+    cursor: url('icons/icon_market.ico'), auto;
+}
+#inv [data-content-type].fixing-inprogress {
+    pointer-events: none;
+    filter: grayscale(0.7);
+}
+.awesome-button.quick-offer {
+    margin-top: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    border: 2px solid var(--tbg-border,#2b6cb0);
+    background: var(--tbg-surface,#1e2d45);
+    color: var(--tbg-text-primary,#a8c8f0);
+    transition: background 0.15s, border-color 0.15s;
+}
+.awesome-button.quick-offer:hover {
+    background: var(--tbg-bg-hover,#2a3a52);
+    border-color: var(--tbg-primary,#4a95e0);
+}
+.awesome-button.quick-offer:active {
+    background: var(--tbg-border,#2b6cb0);
+}
+.awesome-button.quick-offer.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ─────────────── TBG Magus Module ─────────────── */
+
+/* =========================================
+   CLASSE HAMMER (CURSOR DE MARTÊLO)
+   ========================================= */
+
+.hammer {
+    cursor: url('icons/martelo_g.ico'), auto !important;
+}
+
+/* =========================================
+   ACTIONS
+   ========================================= */
+
+#tbg-magus-actions{
+    position: absolute;
+    left: -6px;
+    top: 224px;
+    width: 250px;
+    padding: 4.2px 9px 0px 9px;
+    border: 2px groove rgb(240, 240, 240);
+    font-size: 12px;
+    line-height: 18px;
+    color: rgb(81, 63, 44);
+    background: none;
+    text-align: center;
+    z-index: 1;
+}
+#tbg-magus-actions legend {
+    font-size: 16px;
+    padding: 0 4px;
+    color: black !important;
+    font-weight: bold !important;
+}
+#tbg-magus-actions .settings {
+    font-size: 12px;
+    text-align: left;
+}
+#tbg-magus-actions .settings-item {
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+#tbg-magus-actions label {
+    font-size: 12px;
+    color: rgb(81, 63, 44);
+    margin-right: 8px;
+    font-weight: bold;
+}
+#tbg-magus-actions select,
+#tbg-magus-actions input[type="number"] {
+    font-size: 12px;
+    padding: 2px;
+    width: 80px;
+}
+
+/* =========================================
+   EMPURRA CONTEÚDO DO JOGO PARA BAIXO
+   ========================================= */
+
+/* margin-bottom aplicado via JavaScript apenas no mod=magus */
+#tbg-magus-upgrade,
+#tbg-magus-history {
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 4px;
+    border: 2px solid var(--tbg-border,#2b6cb0);
+    background: var(--tbg-surface,#1e2d45);
+    color: var(--tbg-text-primary,#a8c8f0);
+    transition: background 0.15s, border-color 0.15s;
+}
+#tbg-magus-upgrade:hover,
+#tbg-magus-history:hover {
+    background: var(--tbg-bg-hover,#2a3a52);
+    border-color: var(--tbg-primary,#4a95e0);
+}
+#tbg-magus-upgrade:active,
+#tbg-magus-history:active {
+    background: var(--tbg-border,#2b6cb0);
+}
+#tbg-magus-upgrade:disabled,
+#tbg-magus-history:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+
+/* ───── MAGUS MODULE (TBG v2) ─────────────────────────── */
+.magus-actions {
+  text-align: center;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--tbg-border,#2a2a2a);
+}
+.magus-actions legend {
+  padding: 0 6px;
+  color: #e8c252;
+  font-weight: bold;
+}
+.magus-actions .settings {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+.magus-actions .settings .settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--tbg-text-primary,#ddd);
+}
+.magus-actions .settings .settings-item .input-gold {
+  width: 80px;
+  padding: 2px 4px;
+  border: 1px solid var(--tbg-border,#555);
+  background: var(--tbg-surface,#1a1a1a);
+  color: #e8c252;
+}
+.magus-actions #tbg-magus-message {
+  display: block;
+  margin-top: 6px;
+  min-height: 14px;
+  font-size: 12px;
+  color: #ff8c8c;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Cursor de martelo para itens selecionáveis */
+#inv .hammer {
+  cursor: pointer;
+}
+#inv [data-content-type].hammer:hover {
+  outline: 1px solid #e8c252;
+  outline-offset: -1px;
+}
+
+/* ─────────────── TBG Packages Panel ─────────────── */
+/* Header Quick Actions — mesmo estilo do Atalhos TBG */
+.tbg-quick-actions-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--tbg-menu-bg-primary,#002040);
+    border: 1px solid var(--tbg-menu-border-color,#004080);
+    border-radius: 4px 4px 0 0;
+    padding: 3px 8px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+.tbg-quick-actions-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--tbg-text-primary,#a8c8f0);
+    letter-spacing: 0.5px;
+    user-select: none;
+}
+.section-header { cursor: pointer; margin-top: 8px; }
+.package-settings { padding: 6px; border: 1px solid var(--tbg-border,#555); margin-bottom: 6px; background: rgba(0,0,0,0.15); }
+.package-options-section .row { display: flex; align-items: center; padding: 3px 0; gap: 6px; }
+.package-options-section .col.label { min-width: 140px; font-weight: bold; }
+.package-options-section .col { flex: 1; }
+.item-type-list { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.item-type { display: inline-block; border: 1px solid var(--tbg-border,#777); border-radius: 3px; opacity: 0.4; cursor: pointer; }
+.item-type.active { opacity: 1; border-color: var(--tbg-primary,#1e88e5); box-shadow: 0 0 4px var(--tbg-primary,#1e88e5); }
+.item-type .quality { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+#tbg-packages-actions { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 0; }
+#tbg-packages-actions .awesome-button { min-width: 110px; }
+
+/* ===== Packages panel — chips de tipo de item (etapa 35) ===== */
+/* .item-type contém um <i class="item-i-X-Y icon-medium-size"> */
+/* O sprite do jogo tem background-image próprio; aqui só       */
+/* garantimos que o chip e o <i> tenham dimensão e display.     */
+#tbg-packages-section {
+    z-index: 1;
+}
+#tbg-packages-section .item-type {
+    width: 32px;
+    height: 32px;
+    box-sizing: content-box;
+    vertical-align: middle;
+    text-align: center;
+    overflow: hidden;
+}
+#tbg-packages-section .item-type > i {
+    display: inline-block;
+    vertical-align: middle;
+}
+#tbg-packages-section .item-type > i.icon-big-size {
+    width: 30px; height: 30px;
+}
+#tbg-packages-section .item-type > i.icon-medium-size {
+    width: 24px; height: 24px;
+}
+#tbg-packages-section .item-type > i.icon-small-size {
+    width: 20px; height: 20px;
+}
+/* Chips de qualidade — círculo colorido centralizado */
+#tbg-packages-section .item-type.with-quality {
+    width: 26px;
+    height: 26px;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#tbg-packages-section .item-type.with-quality > .quality {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.3);
+    vertical-align: middle;
+}
+/* Hover destaca tipo desativado */
+#tbg-packages-section .item-type:hover {
+    opacity: 0.85;
+    filter: brightness(1.1);
+}
+#tbg-packages-section .item-type.active:hover {
+    filter: brightness(1.2);
+}
+
+/* Etapa 47 — Botões de ação Packages com padrão TBG (bancada) */
+#tbg-packages-actions .tbg-wb-btn,
+#tbg-packages-section .tbg-wb-btn,
+#tbg-smeltery-panel .tbg-wb-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    min-width: auto;
+    width: auto;
+    height: auto;
+    background: var(--tbg-surface,#1e2d45);
+    background-image: none;
+    filter: none;
+    border: 2px solid var(--tbg-border,#2b6cb0);
+    border-radius: 4px;
+    box-shadow: none;
+    color: var(--tbg-text-primary,#a8c8f0);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    margin: 2px 3px;
+}
+#tbg-packages-actions .tbg-wb-btn:hover,
+#tbg-packages-section .tbg-wb-btn:hover,
+#tbg-smeltery-panel .tbg-wb-btn:hover {
+    background: #8b1a1a;
+    border-color: var(--tbg-primary,#4a95e0);
+    color: #fff;
+}
+#tbg-packages-actions .tbg-wb-btn:active,
+#tbg-packages-section .tbg-wb-btn:active,
+#tbg-smeltery-panel .tbg-wb-btn:active {
+    background: var(--tbg-border,#2b6cb0);
+}
+#tbg-packages-actions .tbg-wb-btn[disabled],
+#tbg-packages-section .tbg-wb-btn[disabled],
+#tbg-smeltery-panel .tbg-wb-btn[disabled] {
+    opacity: .5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Etapa 62 — Botão ativo durante ação async */
+#tbg-packages-actions .tbg-wb-btn.tbg-wb-btn-active,
+#tbg-packages-section .tbg-wb-btn.tbg-wb-btn-active {
+    background: var(--tbg-border,#2b6cb0) !important;
+    border-color: var(--tbg-primary,#4a95e0) !important;
+    color: #fff !important;
+    box-shadow: 0 0 6px 1px var(--tbg-primary,#4a95e0);
+    animation: tbg-wb-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes tbg-wb-pulse {
+    from { box-shadow: 0 0 4px 1px var(--tbg-primary,#4a95e0); }
+    to   { box-shadow: 0 0 10px 2px var(--tbg-primary,#4a95e0); }
+}
+
+/* Etapa 54 — Grid de chips + checkmark + opacidade */
+#tbg-packages-section .item-type-list {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Seções com borda e centralização */
+#tbg-packages-section .section-with-border {
+    border-top: 1px solid #8a7a50;
+    border-bottom: 1px solid #8a7a50;
+    padding: 10px 0;
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* Container de botões de ação */
+#tbg-packages-actions {
+    background-color: #b8a872;
+    border: 1px solid #8a7a50;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+/* Ícones com tamanho uniforme */
+#tbg-packages-section .item-type-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+}
+
+/* Layout de rows para packages */
+#tbg-packages-section .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+#tbg-packages-section .col.label {
+    min-width: 120px;
+    white-space: nowrap;
+}
+
+#tbg-packages-section .col {
+    flex: 1;
+}
+
+/* Inputs com largura fixa */
+#tbg-packages-section input[type="number"] {
+    width: 60px;
+    background-color: #c8b882;
+    color: #2a1f0e;
+    border: 1px solid #8a7a50;
+}
+
+#tbg-packages-section input[type="text"] {
+    background-color: #c8b882;
+    color: #2a1f0e;
+    border: 1px solid #8a7a50;
+}
+
+#tbg-packages-section .tbg-input-small {
+    width: 60px;
+    max-width: 60px;
+    background-color: #c8b882;
+    color: #2a1f0e;
+    border: 1px solid #8a7a50;
+}
+
+/* Grid de configurações em 2 colunas */
+#tbg-packages-section .config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+#tbg-packages-section .config-cell {
+    padding: 8px;
+    border: 1px solid #8a7a50;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#tbg-packages-section .config-cell label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#tbg-packages-section .config-cell input,
+#tbg-packages-section .config-cell select {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #c8b882;
+    color: #2a1f0e;
+    border: 1px solid #8a7a50;
+}
+
+/* Checkbox na mesma linha do label */
+#tbg-packages-section .package-options-section .row .col:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#tbg-packages-section .item-type-list .item-type {
+    opacity: 0.25;
+    position: relative;
+}
+#tbg-packages-section .item-type-list .item-type.active {
+    opacity: 1;
+}
+#tbg-packages-section .item-type-list .item-type.active::after {
+    content: '\2714';
+    position: absolute;
+    top: -6px;
+    right: -3px;
+    color: #4caf50;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 0 2px #000;
+    pointer-events: none;
+}
+/* Chip especificamente de qualidade (bolinhas redondas) */
+#tbg-packages-section .item-type.with-quality {
+    border-radius: 50%;
+    border: 1px solid var(--tbg-border,#555);
+}
+#tbg-packages-section .item-type.with-quality.active {
+    border-color: #4caf50;
+}
+#tbg-packages-section .item-type.with-quality .quality {
+    border-radius: 50%;
+    display: block;
+    width: 22px;
+    height: 22px;
+}
+
+/* Container dos botões de ação */
+#tbg-packages-actions {
+    min-height: 110px;
+    padding: 5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Largura dos botões de ação (controlada via JS — 30% cada) */
+#tbg-packages-actions .tbg-wb-btn {
+    min-width: auto;
+    max-width: none;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ─────────────── TBG Merchants Panel ─────────────── */
+.tbg-section {
+    margin: 8px 0;
+    padding: 8px;
+    border: 1px solid #8a7a50;
+    border-radius: 4px;
+    position: static;
+    z-index: auto;
+}
+
+/* Forçar tooltip nativo do jogo acima de tudo */
+.tooltips {
+    z-index: 999999 !important;
+}
+
+.tbg-section-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    font-weight: bold;
+    color: #c9a227;
+    font-size: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tbg-section-caret {
+    color: #c9a227;
+    font-size: 9px;
+    transition: transform 0.15s ease;
+}
+
+.tbg-section-body {
+    padding: 8px 0;
+}
+
+.tbg-section-header:hover {
+    color: #e8c252;
+}
+
+.tbg-section-header:hover .tbg-section-caret {
+    color: #e8c252;
+}
+
+/* Botões Merchants - estilo quick-offer do Mercado da Aliança */
+.tbg-merchant-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 4px;
+    border: 2px solid var(--tbg-border,#2b6cb0);
+    background: var(--tbg-surface,#1e2d45);
+    color: var(--tbg-text-primary,#a8c8f0);
+    transition: background 0.15s, border-color 0.15s;
+    cursor: pointer;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.tbg-merchant-btn:hover {
+    background: var(--tbg-bg-hover,#2a3a52);
+    border-color: var(--tbg-primary,#4a95e0);
+    color: #fff;
+}
+
+.tbg-merchant-btn:active {
+    background: var(--tbg-border,#2b6cb0);
+}
+
+.tbg-merchant-btn:disabled,
+.tbg-merchant-btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.tbg-error-message {
+    color: var(--tbg-color-error, #b71c1c);
+    font-size: 12px;
+    margin-left: 8px;
+    min-height: 1em;
+}
+
+/* ── Soulbound confirm modal animation ── */
+@keyframes tbg-modal-in {
+    from { opacity: 0; transform: scale(0.85) translateY(-10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Packages: Pop-over bag on scroll ── */
+.tbg-bag-pop-over {
+    position: fixed;
+    z-index: 501;
+    background: rgba(20,20,20,0.95);
+    border: 1px solid #8a7a50;
+    border-radius: 6px;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.tbg-bag-pop-over-move-btn {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: move;
+    font-size: 16px;
+    color: #8a7a50;
+    background: rgba(20,20,20,0.9);
+    border: 1px solid #8a7a50;
+    border-radius: 3px;
+    padding: 0 6px;
+    line-height: 16px;
+    user-select: none;
+    z-index: 9991;
+    /* Oculto por padrão — só aparece quando a bag está flutuando */
+    display: none;
+}
+/* Exibe o botão apenas quando a bag está no modo pop-over (flutuando) */
+.tbg-bag-pop-over .tbg-bag-pop-over-move-btn {
+    display: block;
+}
+
+/* ============================================================
+   ETAPA 22 — CSS do módulo Atalhos (shortcuts_bar)
+   Âncora GCA: style_gca.css — métricas preservadas (REGRA 25).
+   REGRA 11: classes/IDs novos com prefixo tbg-; âncoras GCA
+   preservadas sem prefixo (event_bar_moved, glfix,
+   online_guild_friends, etc.).
+   ============================================================ */
+
+/* ── #tbg-shortcuts-bar — barra de atalhos ─────────────────── */
+/* Estilo idêntico à barra de pacotes (tbg-packages-shortcuts):
+   fundo #050505, borda azul #004080, botões 28x28, hover azul. */
+#tbg-shortcuts-bar {
+    position: absolute;
+    z-index: 500;
+    top: 108px;
+    left: 520px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    background: var(--tbg-menu-bg-primary,#050505);
+    border: 1px solid var(--tbg-menu-border-color,#004080);
+    border-radius: 4px;
+    overflow: visible;
+    padding: 1px 2px;
+    gap: 1px;
+}
+/* Cada wrapper de botão */
+#tbg-shortcuts-bar .icon-out {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+}
+/* O <a> com o emoji — igual às awesome-tabs de pacotes */
+#tbg-shortcuts-bar .icon {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 16px !important;
+    line-height: 28px !important;
+    text-align: center !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none !important;
+    color: var(--tbg-text-primary,#e5e7eb) !important;
+    background-color: var(--tbg-menu-bg-primary,#050505) !important;
+    border: none !important;
+    border-right: 1px solid var(--tbg-menu-border-color,#004080) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 150ms;
+}
+#tbg-shortcuts-bar .icon-out:last-child .icon {
+    border-right: none !important;
+}
+#tbg-shortcuts-bar .icon:hover {
+    background-color: rgba(178, 34, 34, 0.5) !important;
+    border-right-color: #b22222 !important;
+}
+
+/* .instant — sub-UIs ocultas por padrão (hover boxes).
+   FIDELIDADE GCA: hover boxes são FILHOS do .icon-out (position:relative),
+   posicionados com top:100% (abaixo do ícone). */
+#tbg-shortcuts-bar .icon-out .instant {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    z-index: 502;
+}
+
+/* hover boxes (mensagem aliança / doar ouro) */
+#tbg-shortcuts-bar .tbg-hover-box {
+    background: var(--tbg-surface,#0a1a2e);
+    border: 1px solid var(--tbg-menu-border-color,#004080);
+    padding: 8px;
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.8);
+    min-width: 160px;
+    white-space: nowrap;
+}
+
+/* textarea de mensagem */
+#tbg-instant-message textarea {
+    display: block;
+    height: 70px;
+    width: 280px;
+    background: var(--tbg-surface,#0d1b2a);
+    color: var(--tbg-text-primary,#c8d8e8);
+    border: 1px solid var(--tbg-menu-border-color,#004080);
+    padding: 4px;
+    margin-top: 4px;
+    resize: vertical;
+}
+#tbg-instant-message label {
+    color: var(--tbg-text-primary,#a8c8f0);
+    font-size: 12px;
+}
+#tbg-instant-message .tbg-loading {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: none;
+}
+
+/* botão Send — cor TBG (não a cor do jogo) */
+#tbg-instant-message .button1 {
+    display: block;
+    margin-top: 6px;
+    margin-right: 8px;
+    cursor: pointer;
+    background: var(--tbg-menu-bg-primary,#002040) !important;
+    color: var(--tbg-text-primary,#a8c8f0) !important;
+    border: 1px solid var(--tbg-menu-border-color,#004080) !important;
+    padding: 4px 12px !important;
+    border-radius: 3px;
+    font-size: 12px;
+}
+#tbg-instant-message .button1:hover {
+    background: var(--tbg-bg-hover,#003060) !important;
+    border-color: var(--tbg-primary,#00bfff) !important;
+}
+
+
+/* botão doar ouro — cor TBG */
+#tbg-instant-donate .button1 {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    background: var(--tbg-menu-bg-primary,#002040) !important;
+    color: var(--tbg-text-primary,#a8c8f0) !important;
+    border: 1px solid var(--tbg-menu-border-color,#004080) !important;
+    padding: 6px 12px !important;
+    border-radius: 3px;
+    font-size: 12px;
+}
+#tbg-instant-donate .button1:hover {
+    background: var(--tbg-bg-hover,#003060) !important;
+    border-color: var(--tbg-primary,#00bfff) !important;
+}
+
+/* ── Notificações flutuantes (Etapa 28) ────────────────────── */
+/* FIDELIDADE GCA: gca.notifications.js + style_gca.css linha 685.
+   Container fixo no topo esquerdo, z-index alto, caixas coloridas
+   com fade automático em 6s. */
+#tbg-notification-area {
+    position: fixed;
+    z-index: 9999;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: century gothic, sans-serif;
+}
+.tbg-notification-box {
+    cursor: pointer;
+    box-shadow: 0 0 12px #000;
+    color: #fff;
+    margin: 0 0 6px;
+    opacity: 0.9;
+    padding: 8px 12px;
+    width: 220px;
+    white-space: pre-wrap;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: opacity 0.3s;
+}
+.tbg-notification-success { background-color: #2F96B4; border: 7px solid #164C5E; }
+.tbg-notification-error   { background-color: #F89406; border: 7px solid #8F4A04; }
+.tbg-notification-warning { background-color: #F89406; border: 1px solid #c27507; }
+.tbg-notification-info    { background-color: #2F96B4; border: 1px solid #267890; }
+
+/* ── Inventory Options Group — engrenagem que agrupa opções ── */
+/* Âncora GCA: style_gca.css linhas 810-815 (inventory_options_group) */
+/* Sempre ativo (sem toggle) — aplicado via JS no packages.js */
+.tbg-inv-group-options-button {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    cursor: pointer;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    text-decoration: none;
+    background: #9f835c url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%23f0e6c8"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84a.484.484 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>') no-repeat center;
+    border: 1px solid #6b5230;
+    border-radius: 3px;
+}
+.tbg-inv-group-options-button:hover {
+    background-color: #6b5230;
+    border-color: #4a3615;
+}
+.tbg-inv-group-options-box {
+    display: none;
+    margin: 0px 22px 5px;
+    border: 1px solid #9f835c;
+}
+
+/* ── TBG More Player Info — card segue tema TBG ── */
+#tbg-more-player-info {
+    clear: both !important;
+    margin: 20px !important;
+    max-width: 490px !important;
+    background: var(--tbg-surface,#0a0f1a) !important;
+    border: 3px solid var(--tbg-accent,#d4a85a) !important;
+    border-radius: 4px !important;
+    padding: 12px 16px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6) !important;
+    text-align: center !important;
+}
+#tbg-more-player-info .tbg-more-player-info-title {
+    margin: 0 0 10px 0 !important;
+    font-weight: bold !important;
+    font-size: 13px !important;
+    color: var(--tbg-accent,#d4a85a) !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+}
+#tbg-more-player-info p {
+    margin: 0 0 8px 0 !important;
+    color: var(--tbg-text-primary,#c8d8e8) !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 14px !important;
+}
+#tbg-more-player-info p.tbg-pact-note {
+    margin-top: 10px !important;
+    color: var(--tbg-accent,#FF6A00) !important;
+    font-style: italic !important;
+    font-size: 11px !important;
+}
+#tbg-more-player-info ul {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+#tbg-more-player-info ul li {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 3px 0 !important;
+    background: transparent !important;
+    color: var(--tbg-text-primary,#c8d8e8) !important;
+    font-size: 14px !important;
+    border-bottom: 1px solid var(--tbg-border,#1a3a5c) !important;
+}
+#tbg-more-player-info ul li:last-child {
+    border-bottom: none !important;
+}
+#tbg-more-player-info ul li span.tbg-info-value {
+    color: var(--tbg-accent,#ffd700) !important;
+    font-weight: bold !important;
+    font-size: 13px !important;
+}
+
+/* ============================================================
+   GUILD MARKET — Header TBG + Configurar Valores + Price Chips
+   ============================================================ */
+
+/* Box de configuração inline no header (input + +) */
+.tbg-market-config-inline {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: var(--tbg-surface,#1a1a1a);
+    border: 1px solid #9f835c;
+    border-radius: 3px;
+    padding: 3px 6px;
+    font-size: 12px;
+}
+.tbg-market-config-inline input[type="text"] {
+    background: #2a1d10;
+    border: 1px solid #9f835c;
+    color: #f0e6c8;
+    padding: 2px 6px;
+    font-size: 12px;
+    width: 110px;
+}
+
+/* Header TBG do mercado (dentro do inventoryBox — estica com o fundo do inventário) */
+.tbg-market-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 10px;
+    margin-top: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.tbg-market-header .tbg-market-divider { color: #9f835c; }
+/* Resetar #tbg-guildmarket-1gold quando dentro do header (não mais display:block) */
+.tbg-market-header #tbg-guildmarket-1gold {
+    display: inline-block;
+    margin: 0;
+}
+
+/* Chips de preços personalizados */
+.tbg-price-chips {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding: 4px 0;
+}
+.tbg-price-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--tbg-primary,#1a6b7a);
+    border: 1px solid var(--tbg-primary,#4a95e0);
+    color: #fff;
+    padding: 2px 8px;
+    font-size: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.tbg-price-chip:hover { background: var(--tbg-primary,#2b8ca0); }
+.tbg-price-chip .chip-x {
+    font-weight: bold;
+    font-size: 13px;
+    line-height: 1;
+    margin-left: 2px;
+}
+.tbg-price-chip .chip-x:hover { color: #ff6666; }
+
+/* ── Package Side Filters — filtros e inventário lado a lado ── */
+/* Âncora GCA: style_gca.css linhas 1125-1142 (gca_packages_filters_layout) */
+/* Sempre ativo (sem toggle) — aplicado via JS no packages.js */
+.package_side_bag { float: right !important; }
+.package_side_filters {
+    width: 190px;
+    margin-top: 25px;
+    height: 184px;
+    background-color: #E7DEB8;
+    border: 1px solid #B9A66D;
+    border-top: 0px;
+    clear: none;
+    background-image: none;
+}
+.side_menu {
+    margin: -30px -1px 0px -1px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
+.side_tab {
+    cursor: pointer;
+    width: 84px;
+    border: 1px solid #B9A66D;
+    border-bottom: 1px solid #B9A66D;
+    background-color: #D8C8A0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-decoration: none;
+    font-weight: normal;
+}
+.side_tab.active {
+    border-bottom: 0px;
+    background-color: #E7DEB8;
+}
+.side_tab:hover {
+    text-shadow: 0px 0px 4px #AB9965;
+    color: black;
+}
+.side_container { clear: both; }
+.side_container legend { margin-bottom: -4px; }
+.side_container select { width: 164px; margin-bottom: 5px; }
+.side_container input[type="text"] { width: 160px; margin-bottom: 5px; }
+.side_container input[type="submit"] { float: left; margin-top: 5px; }
+.side_container .actions_container select { width: 80px; }
+.side_container .actions_container input[type="text"] { width: 80px; }
+.side_container .actions_container input[type="submit"] { float: right; }
+
+/* ── packages_shortcuts — barra TBG com identidade visual ─── */
+/* Oculta a aba original "Pacotes" do jogo — substituida pela barra
+   TBG. So se aplica quando packages_shortcuts esta ativo no <html>. */
+.packages_shortcuts #mainnav tr:first-child td > a.awesome-tabs {
+    display: none !important;
+}
+/* Oculta o <td> da primeira <tr> se ficar vazio */
+.packages_shortcuts #mainnav tr:first-child td {
+    padding: 0 !important;
+}
+/* DIVERGENCIA DELIBERADA do GCA: barra com header "Atalhos TBG",
+   cores TBG (#002040/#00bfff), icone i, divisorias entre tabs.
+   Decisao do usuario. */
+
+/* Container <td> */
+#tbg-packages-shortcuts {
+    padding: 0 !important;
+    vertical-align: middle;
+    border: 1px solid var(--tbg-menu-border-color,#004080) !important;
+    border-radius: 4px;
+    overflow: hidden;
+    background: transparent !important;
+}
+
+/* Header "Atalhos TBG" */
+.tbg-packages-shortcuts-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--tbg-menu-bg-primary,#002040);
+    border-bottom: 1px solid var(--tbg-menu-border-color,#004080);
+    padding: 3px 8px;
+}
+.tbg-packages-shortcuts-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--tbg-text-primary,#a8c8f0);
+    letter-spacing: 0.5px;
+    user-select: none;
+}
+
+/* Linha de atalhos */
+.tbg-packages-shortcuts-row {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    background: transparent;
+    padding: 2px !important;
+    gap: 0;
+}
+
+/* Cada tab */
+#tbg-packages-shortcuts .awesome-tabs {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 16px !important;
+    line-height: 28px !important;
+    text-align: center !important;
+    display: inline-block !important;
+    float: none !important;
+    overflow: visible !important;
+    text-indent: 0 !important;
+    color: var(--tbg-text-primary,#e5e7eb) !important;
+    background-image: none !important;
+    background-color: var(--tbg-menu-bg-primary,#050505) !important;
+    border: none !important;
+    border-right: 1px solid var(--tbg-menu-border-color,#004080) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    vertical-align: middle;
+    text-decoration: none !important;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: background 150ms;
+}
+/* Ultimo item: sem borda direita */
+#tbg-packages-shortcuts .awesome-tabs:last-child {
+    border-right: none !important;
+}
+/* Tab ativa */
+#tbg-packages-shortcuts .awesome-tabs.current {
+    background-color: var(--tbg-menu-bg-primary,#002040) !important;
+    box-shadow: inset 0 0 0 1px var(--tbg-primary,#00bfff);
+}
+/* Hover */
+#tbg-packages-shortcuts .awesome-tabs:hover {
+    background-color: rgba(178, 34, 34, 0.5) !important;
+    border-right-color: #b22222 !important;
+}
+
+/* ── event_bar_moved / glfix — classes âncora GCA ──────────── */
+/* fidelidade GCA (linha 38-43): event_bar_moved reposiciona
+   #mainnav, #content, #banner_top, #banner_event. */
+.event_bar_moved #mainnav { bottom: -25px !important; }
+.event_bar_moved #content { margin-top: 25px !important; }
+.event_bar_moved #content_2nd { margin-top: 25px !important; }
+.event_bar_moved #banner_top {
+    top: 152px !important;
+    z-index: 299 !important;
+}
+.event_bar_moved #banner_event {
+    top: 155px !important;
+    z-index: 299 !important;
+}
+/* Opção A: quando o banner de evento está ativo, empurra os atalhos
+   de pacotes para baixo para não ficar coberto pelo #banner_event
+   (z-index 299, top 155px). padding-top porque #tbg-packages-shortcuts
+   é uma <td> (célula de tabela) — margin-top não funciona em td. */
+.event_bar_moved #tbg-packages-shortcuts {
+    padding-top: 25px !important;
+}
+/* Quando tem evento E estamos em pacotes, o #content precisa de espaço
+   extra (25px do reflow + 25px dos atalhos) para os atalhos não
+   cobrirem o inventário/opções. Combina as 2 classes no <html>. */
+.event_bar_moved.packages_shortcuts #content {
+    margin-top: 50px !important;
+}
+/* tbg-long-tabs — tabs longas (REGRA 11: sem gca_ prefix) */
+.tbg-long-tabs .awesome-tabs {
+    width: auto !important;
+    padding: 2px 19px !important;
+    min-width: 50px;
+}
+.tbg-long-tabs .awesome-tabs .navBG {
+    width: 100%;
+    padding-right: 10px;
+}
+
+/* ── Reports loot — borda colorida por qualidade do item ──── */
+/* Âncora GCA: style_gca.css linhas 823-828 (icon_itemreward.reward-*) */
+/* Prefixo TBG aplicado sobre a classe nativa icon_itemreward.
+   Borda 2px + box-shadow para maior visibilidade (estilo GCA). */
+.icon_itemreward.tbg-reward-white  { border: 2px solid rgb(255,255,255); border-radius: 5px; margin: -2px; box-shadow: 0 0 4px rgb(255,255,255); }
+.icon_itemreward.tbg-reward-green  { border: 2px solid rgb(0,255,0);     border-radius: 5px; margin: -2px; box-shadow: 0 0 4px rgb(0,255,0); }
+.icon_itemreward.tbg-reward-blue   { border: 2px solid rgb(81,89,247);   border-radius: 5px; margin: -2px; box-shadow: 0 0 4px rgb(81,89,247); }
+.icon_itemreward.tbg-reward-purple { border: 2px solid rgb(227,3,224);    border-radius: 5px; margin: -2px; box-shadow: 0 0 4px rgb(227,3,224); }
+.icon_itemreward.tbg-reward-orange { border: 2px solid rgb(255,106,0);    border-radius: 5px; margin: -2px; box-shadow: 0 0 4px rgb(255,106,0); }
+.icon_itemreward.tbg-reward-red    { border: 2px solid rgb(255,0,0);      border-radius: 5px; margin: -2px; box-shadow: 0 0 4px rgb(255,0,0); }
+
+/* Compact items layout — Etapa 10 (âncora GCA packages.js compactPackets) */
+/* Âncora GCA: style_gca.css L1070-1078 (gca_packages_compact_items_layout) */
+/* Prefixo TBG aplicado sobre #content. RTL ignorado (TBG não usa RTL). */
+#content.tbg_packages_compact_items_layout #packages_wrapper {
+  padding: 4px 0 2px 4px;
+}
+#content.tbg_packages_compact_items_layout #packages_wrapper .packageItem {
+  padding: 0;
+  margin: 0 2px 2px 0;
+  width: 78px;
+  height: 142px;
+}
+#content.tbg_packages_compact_items_layout #packages_wrapper .packageItem > div:nth-child(2) {
+  text-align: center;
+  margin: 0 !important;
+  width: 78px !important;
+}
+#content.tbg_packages_compact_items_layout #packages_wrapper .packageItem > div:nth-child(3) {
+  margin: 0 auto;
+}
+#content.tbg_packages_compact_items_layout #packages_wrapper .packageItem > div:nth-child(4) {
+  line-height: 12px;
+  margin: 2px 0;
+  font-size: 10px;
+  height: 24px;
+}
+#content.tbg_packages_compact_items_layout #packages_wrapper .packageItem > div:nth-child(5) span {
+  font-size: 12px;
+  font-style: italic;
+}
+#content.tbg_packages_compact_items_layout .pagination > .section-header {
+  margin-top: 0 !important;
+}
+
+/* Ruby flag on shop items — Etapa 12 (âncora GCA merchants.js iconForItemsForRubies L47743-47780) */
+/* No GCA o efeito visual está COMENTADO — TBG faz efeito visual REAL. */
+/* Usa o ícone nativo do jogo (icon_rubies) em vez de bolinha customizada. */
+#shop .ui-draggable.tbg-ruby-item {
+  box-shadow: inset 0 0 8px rgba(149, 9, 9, 0.55);
+}
+#shop .ui-draggable .tbg-ruby-flag {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Botões Cancel All / Cancel Selected — estilo TBG (Etapa 14a) */
+/* Mesmo padrão do #tbg-instant-donate .button1 (azul TBG). */
+.tbg-market-cancel-btn {
+  cursor: pointer;
+  background: var(--tbg-menu-bg-primary,#002040) !important;
+  color: var(--tbg-text-primary,#a8c8f0) !important;
+  border: 1px solid var(--tbg-menu-border-color,#004080) !important;
+  padding: 4px 12px !important;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.tbg-market-cancel-btn:hover {
+  background: var(--tbg-bg-hover,#003060) !important;
+  border-color: var(--tbg-primary,#00bfff) !important;
+  color: #fff !important;
+}
+.tbg-market-cancel-btn:disabled,
+.tbg-market-cancel-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Quests Layout — Etapa 16 (âncora GCA style_gca.css L1205-1218) */
+/* Reduz altura do header de categoria (contentboard_header_long é grande no jogo) */
+.quest_category_title {
+  background-position: left bottom;
+  height: 17px !important;
+}
+.quest_category_icon {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  z-index: 1;
+  margin-left: -20px;
+  margin-top: -5px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0px 0px 2px rgba(0,0,0,1));
+}
+
+/* Glow dourado de alerta — marca itens que o TBG sinaliza:
+   pergaminhos não aprendidos (scrolls.js markLearnedScrolls)
+   e itens consumíveis vinculados à alma de outro jogador —
+   comida/curas (7-*) e alças/melhorias de boost (11-*, 12-*)
+   (scrolls.js markSoulboundItems — só pacotes e inventário).
+   Apenas marcados recebem sombra amarela. */
+/* !important + animation:none pra sobrescrever o highlighting de qualidade nos itens */
+.tbg-scroll-unknown {
+    animation: none !important;
+    filter: drop-shadow(3px 3px 2px rgba(255, 215, 0, 0.8))
+            drop-shadow(3px -3px 2px rgba(255, 215, 0, 0.8))
+            drop-shadow(-3px -3px 2px rgba(255, 215, 0, 0.8))
+            drop-shadow(-3px 3px 2px rgba(255, 215, 0, 0.8)) !important;
+}
+
+/* Horreum — cores por qualidade com fundo semi-transparente (baseado no GCA style_gca.css L1414-1421) */
+#resource-list td[data-quality="-1"]{color: white; text-shadow: 0px 0px 2px rgba(0,0,0,0.6), -1px 1px 2px rgba(0,0,0,0.6), -1px -1px 2px rgba(0,0,0,0.6), 1px -1px 2px rgba(0,0,0,0.6);}
+#resource-list td[data-quality="0"]{color: #009e00; background: rgba(0,158,0,0.12);}
+#resource-list td[data-quality="1"]{color: #5159F7; background: rgba(81,89,247,0.12);}
+#resource-list td[data-quality="2"]{color: #E303E0; background: rgba(227,3,224,0.12);}
+#resource-list td[data-quality="3"]{color: #FF6A00; background: rgba(255,106,0,0.12);}
+#resource-list td[data-quality="4"]{color: #FF0000; background: rgba(255,0,0,0.12);}
+#resource-list td[data-quality="-1"], #resource-list td[data-quality="0"], #resource-list td[data-quality="1"], #resource-list td[data-quality="2"], #resource-list td[data-quality="3"], #resource-list td[data-quality="4"] {font-weight: bold;}
+
+/* Horreum — centralizar setas de upgrade (baseado no GCA style_gca.css L1423) */
+.upgrade.q0, .upgrade.q1, .upgrade.q2, .upgrade.q3, .upgrade.q4 {margin-left: 10px;margin-right: -8px;}
+
+/* Horreum — mostrar nomes dos recursos (baseado no GCA style_gca.css L1432-1436) */
+#resource-list.show-resource-names td:first-child {line-height: 32px;text-align: left;}
+#resource-list.show-resource-names td:first-child div {float: left;}
+
+/* Horreum — clicar para selecionar material (baseado no GCA style_gca.css L1437-1444) */
+#resource-list.resource-click-to-select td:first-child,
+#resource-list.resource-click-to-select td[data-quality="-1"],
+#resource-list.resource-click-to-select td[data-quality="0"],
+#resource-list.resource-click-to-select td[data-quality="1"],
+#resource-list.resource-click-to-select td[data-quality="2"],
+#resource-list.resource-click-to-select td[data-quality="3"],
+#resource-list.resource-click-to-select td[data-quality="4"] {cursor: pointer;}
+
+/* Horreum — botões expandir/fechar categorias (mesmo estilo do overview) */
+#content article .awesome-button.put-down,
+#content article .awesome-button.put-up {
+    position: absolute;
+    right: 61px;
+    padding: 0;
+    font-size: 17px;
+    line-height: 1;
+    width: 26px;
+    height: 24px;
+    border: 2px solid var(--tbg-border,#2b6cb0);
+    border-radius: 4px;
+    background: var(--tbg-surface,#1e2d45);
+    background-image: none;
+    filter: none;
+    box-shadow: none;
+    color: var(--tbg-text-primary,#a8c8f0);
+    font-weight: bold;
+    transition: background 0.15s, border-color 0.15s;
+}
+#content article .awesome-button.put-down { margin-top: 16px; }
+#content article .awesome-button.put-up { margin-top: 40px; }
+#content article .awesome-button.put-down:hover,
+#content article .awesome-button.put-up:hover {
+    background: var(--tbg-bg-hover,#2a3a52);
+    background-image: none;
+    filter: none;
+    border-color: var(--tbg-primary,#4a95e0);
+}
+#content article .awesome-button.put-down:active,
+#content article .awesome-button.put-up:active {
+    background: var(--tbg-border,#2b6cb0);
+}
+
+/* Setas CSS (usadas em training_page e horreum) */
+.tbg-arrow {width: 0;height: 0;cursor: pointer;opacity: 0.85;transition: opacity 0.1s;display: inline-block;}
+.tbg-arrow:hover {opacity: 1;}
+.tbg-arrow-up {border-left: 6px solid transparent;border-right: 6px solid transparent;border-bottom: 8px solid #3ddc84;}
+.tbg-arrow-down {border-left: 6px solid transparent;border-right: 6px solid transparent;border-top: 8px solid #e05555;}
+
+/* Sem licença (treino): o painel TBG fica visível mas inerte (a proteção da
+   engine já aplica opacity/pointer-events) e o painel nativo do jogo volta
+   — o !important vence o display:none inline aplicado na injeção */
+body.tbg-no-license #training_box { display: block !important; }
+
