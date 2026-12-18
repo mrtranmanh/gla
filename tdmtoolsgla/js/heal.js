@@ -14,6 +14,7 @@ function heal() {
     }
 
     const enableHeal = localStorage.getItem('healEnabled') === null ? true : localStorage.getItem('healEnabled') === "true";
+    const enablePackagesRefill = localStorage.getItem('tdmHealPackagesRefillEnabled') === null ? true : localStorage.getItem('tdmHealPackagesRefillEnabled') === "true";
     const enableMarketFoodBuy = localStorage.getItem('tdmHealMarketBuyEnabled') === null ? true : localStorage.getItem('tdmHealMarketBuyEnabled') === "true";
     const savedUnderHP = Number(localStorage.getItem('healUnderHP'));
     const underHP = Number.isNaN(savedUnderHP) || savedUnderHP < 1 ? 40 : Math.min(100, savedUnderHP);
@@ -42,115 +43,149 @@ function heal() {
     
     if (enableHeal && !window.location.href.includes("mod=auction") && !window.location.href.includes("mod=training")) {
         console.log('Heal đã được bật tại HP dưới: ' + underHP + ', tabs: ' + healTabs.join(', '));
-    
-        if (player.hp < underHP && !window.location.href.includes("mod=overview")) {
-            mainMenu.overview?.click();
-        } else if (player.hp < underHP && window.location.href.includes("mod=overview")) {
 
-            const mainDoll1Active = document.querySelector('.charmercsel.active .charmercpic.doll1');
-            const mainDoll1 = document.querySelector('.charmercsel .charmercpic.doll1');
-
-            if (!mainDoll1Active) {
-                mainDoll1.click();
-            }
-
-            if (avatar) {
-                function Ka() {
-                    const tabs = document.querySelectorAll('#inventory_nav .awesome-tabs');
-                    const selectedTabs = healTabs
-                        .map(function (tab) {
-                            return {
-                                number: tab,
-                                element: tabs[tab - 1]
-                            };
-                        })
-                        .filter(function (tab) {
-                            return tab.element && tab.element.getAttribute('data-available') !== 'false';
-                        });
-
-                    const A = avatar.getBoundingClientRect();
-                    const x = A.left;
-                    const y = A.top;
-
-                    if (!selectedTabs.length) {
-                        console.log('❌ Chưa chọn tab inventory để heal hoặc tất cả tab đều unavailable.');
-                        return;
-                    }
-
-                    tryHealFromTab(0, selectedTabs, x, y);
-                }
-
-                function tryHealFromTab(index, selectedTabs, x, y) {
-                    const selectedTab = selectedTabs[index];
-
-                    if (!selectedTab) {
-                        console.log('❌ Không có item ở các tab đã chọn. Thử lấy food từ packages vào tab 1.');
-                        refillFoodFromPackages();
-                        return;
-                    }
-
-                    if (selectedTab.element.getAttribute('data-available') === 'false') {
-                        console.log(`⚠️ Tab ${selectedTab.number} đang unavailable trên thanh điều hướng, bỏ qua.`);
-                        tryHealFromTab(index + 1, selectedTabs, x, y);
-                        return;
-                    }
-
-                    selectedTab.element.click();
-
-                    setTimeout(() => {
-                        const invBox = document.getElementById('inv');
-                        if (invBox && invBox.classList.contains('unavailable')) {
-                            console.log(`⚠️ Tab ${selectedTab.number} bị unavailable (<div id="inv" class="... unavailable">), chuyển tab tiếp theo.`);
-                            tryHealFromTab(index + 1, selectedTabs, x, y);
-                            return;
-                        }
-
-                        let item = findHealItemInInventory();
-
-                        if (item) {
-                            dragItemToAvatar(item, x, y);
-                            return;
-                        }
-
-                        console.log('❌ Không có item ở tab ' + selectedTab.number + ', chuyển tab tiếp theo');
-                        tryHealFromTab(index + 1, selectedTabs, x, y);
-                    }, 300);
-                }
-
-                function dragItemToAvatar(item, x, y) {
-                    const mousedown = new MouseEvent('mousedown', {
-                        bubbles: true,
-                        cancelable: true,
-                        view: window
-                    });
-                    item.dispatchEvent(mousedown);
-
-                    const mousemove = new MouseEvent('mousemove', {
-                        bubbles: true,
-                        cancelable: true,
-                        view: window,
-                        clientX: x + 10,
-                        clientY: y + 10
-                    });
-                    document.dispatchEvent(mousemove);
-
-                    const mouseup = new MouseEvent('mouseup', {
-                        bubbles: true,
-                        cancelable: true,
-                        view: window,
-                        clientX: x + 10,
-                        clientY: y + 10
-                    });
-                    document.dispatchEvent(mouseup);
-
-                    console.log('✅ Đã kéo item tới avatar tại tọa độ:', x, y);
-                }
-
-                Ka();
-            }
+        if (player.hp < underHP) {
+            autoHealViaAjax().catch(function (error) {
+                console.warn('TDM Heal: Lỗi hồi máu qua ajax.php:', error);
+            });
         }
     } else {
         console.log('Heal đang tắt');
+    }
+
+    function delay(ms) {
+        return new Promise(function (resolve) {
+            setTimeout(resolve, ms);
+        });
+    }
+
+    function getBagNumberForTab(tabNumber) {
+        const tabs = document.querySelectorAll('#inventory_nav .awesome-tabs[data-bag-number], #inventory_nav [data-bag-number]');
+        const tabEl = tabs[tabNumber - 1];
+        if (tabEl) {
+            if (tabEl.getAttribute('data-available') === 'false') {
+                return null;
+            }
+            const bag = parseInt(tabEl.getAttribute('data-bag-number'), 10);
+            if (!Number.isNaN(bag) && bag > 0) {
+                return bag;
+            }
+        }
+        return 511 + tabNumber;
+    }
+
+    function updateHpFromAjaxHeader(result) {
+        const health = result && result.header && result.header.health;
+        if (!health) {
+            return;
+        }
+        let nextPercent = null;
+        if (health.percent !== undefined && health.percent !== null) {
+            nextPercent = parseInt(String(health.percent).replace(/[^0-9]/g, ''), 10);
+        } else if (health.value !== undefined && health.maxValue) {
+            nextPercent = Math.floor((Number(health.value) / Number(health.maxValue)) * 100);
+        }
+        if (nextPercent !== null && !Number.isNaN(nextPercent)) {
+            player.hp = nextPercent;
+            const hpNode = document.getElementById('header_values_hp_percent');
+            if (hpNode) {
+                hpNode.textContent = nextPercent + '%';
+            }
+        }
+    }
+
+    async function eatFoodViaAjax(bag, itemEl) {
+        const fromX = itemEl.dataset.positionX || String(Math.floor(parseInt(itemEl.style.left || '0', 10) / 32) + 1);
+        const fromY = itemEl.dataset.positionY || String(Math.floor(parseInt(itemEl.style.top || '0', 10) / 32) + 1);
+        const result = await gameMove({
+            mod: 'inventory',
+            submod: 'move',
+            from: bag,
+            fromX,
+            fromY,
+            to: 8,
+            toX: 1,
+            toY: 1,
+            amount: 1,
+            doll: 1,
+        });
+
+        if (!result || result.error) {
+            return false;
+        }
+
+        updateHpFromAjaxHeader(result);
+        console.log('✅ Đã ăn food qua ajax.php từ túi ' + bag + ', HP hiện tại: ' + player.hp + '%');
+        return true;
+    }
+
+    async function tryEatFromBags(bags) {
+        let ateCount = 0;
+
+        for (const bag of bags) {
+            if (!bag || player.hp >= underHP || ateCount >= 5) {
+                break;
+            }
+
+            let bagState = await loadInventoryBag(bag);
+            while (bagState && !bagState.isUnavailable && player.hp < underHP && ateCount < 5) {
+                const foodEl = bagState.elements.find(isHealInventoryItem);
+                if (!foodEl) {
+                    break;
+                }
+
+                const ok = await eatFoodViaAjax(bag, foodEl);
+                if (!ok) {
+                    break;
+                }
+
+                ateCount += 1;
+                if (player.hp >= underHP || ateCount >= 5) {
+                    break;
+                }
+
+                await delay(250);
+                bagState = await loadInventoryBag(bag);
+            }
+        }
+
+        return ateCount;
+    }
+
+    async function autoHealViaAjax() {
+        if (window.tdmHealRunning) {
+            return;
+        }
+        window.tdmHealRunning = true;
+
+        try {
+            const bags = healTabs
+                .map(getBagNumberForTab)
+                .filter(Boolean);
+
+            let ate = bags.length ? await tryEatFromBags(bags) : 0;
+
+            if (ate === 0 && player.hp < underHP) {
+                if (!enablePackagesRefill) {
+                    console.log('TDM Heal: Tự lấy thức ăn từ Packages đang tắt.');
+                    return;
+                }
+                console.log('❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.');
+                const refilled = await refillFoodFromPackages();
+                if (refilled) {
+                    await delay(250);
+                    ate += await tryEatFromBags([getTab1BagNumber()]);
+                }
+            }
+
+            if (ate > 0 && window.location.href.includes('mod=overview')) {
+                setTimeout(function () {
+                    window.location.reload();
+                }, 400);
+            }
+        } finally {
+            window.tdmHealRunning = false;
+        }
     }
 
     function getHealTabs() {
@@ -412,11 +447,13 @@ function heal() {
         const isUnavailable = container.classList.contains('unavailable');
         const size = getGridSize(container, INVENTORY_SIZE);
         const items = isUnavailable ? [] : getGridItems(container);
+        const elements = isUnavailable ? [] : Array.from(container.querySelectorAll('.ui-draggable'));
 
         return {
             bag,
             size,
             isUnavailable,
+            elements,
             grid: createGrid(size.width, size.height, items),
         };
     }
@@ -587,12 +624,11 @@ function heal() {
             }
 
             sessionStorage.removeItem(REFILL_CHECKED_AT_KEY);
-            console.log('TDM Heal: Đã lấy food từ packages vào tab 1. Reload Overview để heal tiếp.');
-            setTimeout(function () {
-                window.location.reload();
-            }, 800);
+            console.log('TDM Heal: Đã lấy food từ packages vào tab 1.');
+            return true;
         } catch (error) {
             console.warn('TDM Heal: Lỗi refill food từ packages:', error);
+            return false;
         }
     }
 

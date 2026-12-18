@@ -163,6 +163,10 @@
     if (localStorage.getItem('tdmHealMarketBuyEnabled')) {
         healMarketBuyEnabled = localStorage.getItem('tdmHealMarketBuyEnabled') === "true" ? true : false;
     };
+    let healPackagesRefillEnabled = true;
+    if (localStorage.getItem('tdmHealPackagesRefillEnabled')) {
+        healPackagesRefillEnabled = localStorage.getItem('tdmHealPackagesRefillEnabled') === "true" ? true : false;
+    };
 
     let healMarketBuyIntervalMinutes = 10;
     if (localStorage.getItem('tdmHealMarketScanIntervalMinutes')) {
@@ -352,6 +356,7 @@
         expedition: 'Expedition',
         heal: 'Auto Heal',
         healMarketBuy: 'Auto buy market food',
+        healPackagesRefill: 'Get food from packages',
         healMarketBuyInterval: 'Market scan interval (minutes)',
         healMarketBuyPriceMultiplier: 'Max price multiplier',
         healHp: 'Use food under HP',
@@ -404,6 +409,7 @@
         expedition: 'Wyprawa',
         heal: 'Auto Heal',
         healMarketBuy: 'Auto kupowanie jedzenia',
+        healPackagesRefill: 'Get food from packages',
         healMarketBuyInterval: 'Interwał marketu (minuty)',
         healMarketBuyPriceMultiplier: 'Mnożnik maks. ceny',
         healHp: 'Użyj jedzenia poniżej HP',
@@ -456,6 +462,7 @@
         expedition: 'Expedición',
         heal: 'Auto Heal',
         healMarketBuy: 'Auto comprar comida',
+        healPackagesRefill: 'Get food from packages',
         healMarketBuyInterval: 'Intervalo de mercado (minutos)',
         healMarketBuyPriceMultiplier: 'Multiplicador de precio máximo',
         healHp: 'Usar comida bajo HP',
@@ -508,6 +515,7 @@
         expedition: 'Thám hiểm',
         heal: 'Tự động hồi máu',
         healMarketBuy: 'Tự động mua thức ăn',
+        healPackagesRefill: 'Lấy thức ăn từ Packages',
         healMarketBuyInterval: 'Thời gian quét chợ (phút)',
         healMarketBuyPriceMultiplier: 'Hệ số giá tối đa',
         healHp: 'Dùng thức ăn khi HP dưới',
@@ -747,6 +755,11 @@
                         <div class="settingsSubcontent">
                             <div id="do_heal_true" class="settingsButton">${content.yes}</div>
                             <div id="do_heal_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.healPackagesRefill}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_heal_packages_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_heal_packages_false" class="settingsButton">${content.no}</div>
                         </div>
                         <div class="settingsHeaderSmall">${content.healMarketBuy}</div>
                         <div class="settingsSubcontent">
@@ -1067,6 +1080,15 @@
         $("#do_heal_market_buy_true").click(function () { setHealMarketBuyEnabled(true) });
         $("#do_heal_market_buy_false").click(function () { setHealMarketBuyEnabled(false) });
 
+        function setHealPackagesRefillEnabled(bool) {
+            healPackagesRefillEnabled = bool;
+            localStorage.setItem('tdmHealPackagesRefillEnabled', bool);
+            reloadSettings();
+        };
+
+        $("#do_heal_packages_true").click(function () { setHealPackagesRefillEnabled(true) });
+        $("#do_heal_packages_false").click(function () { setHealPackagesRefillEnabled(false) });
+
         function setHealMarketBuyIntervalMinutes(value) {
             const nextValue = Math.max(1, Number(value) || 10);
             healMarketBuyIntervalMinutes = nextValue;
@@ -1347,6 +1369,7 @@
             $('#heal_settings').addClass((healEnabled || healMarketBuyEnabled) ? 'active' : 'inactive');
             $(`#do_heal_${healEnabled}`).addClass('active');
             $(`#do_heal_market_buy_${healMarketBuyEnabled}`).addClass('active');
+            $(`#do_heal_packages_${healPackagesRefillEnabled}`).addClass('active');
             healTabs.forEach(function (tab) {
                 $(`#set_heal_tab_${tab}`).addClass('active');
             });
