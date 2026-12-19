@@ -392,6 +392,7 @@
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
         packageRotation: 'Package Rotation',
+        underworld: 'Underworld',
         packageRotationDays: 'Expire under (days)',
         packageRotationInterval: 'Check interval (minutes)',
         shortcuts: 'Shortcuts',
@@ -449,6 +450,7 @@
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
         packageRotation: 'Package Rotation',
+        underworld: 'Underworld',
         packageRotationDays: 'Expire under (days)',
         packageRotationInterval: 'Check interval (minutes)',
         shortcuts: 'Shortcuts',
@@ -506,6 +508,7 @@
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
         packageRotation: 'Package Rotation',
+        underworld: 'Underworld',
         packageRotationDays: 'Expire under (days)',
         packageRotationInterval: 'Check interval (minutes)',
         shortcuts: 'Shortcuts',
@@ -564,6 +567,7 @@
         smelterQualities: 'Phẩm chất đồ nấu',
         smelterStoreHorreum: 'Tự cất nguyên liệu vào Horreum',
         packageRotation: 'Làm mới Package',
+        underworld: 'Underworld',
         packageRotationDays: 'Hết hạn dưới (ngày)',
         packageRotationInterval: 'Chu kỳ kiểm tra (phút)',
         shortcuts: 'Phím tắt',
@@ -929,6 +933,17 @@
                         <div class="settingsSubcontent">
                             <div id="do_smelter_horreum_true" class="settingsButton">${content.yes}</div>
                             <div id="do_smelter_horreum_false" class="settingsButton">${content.no}</div>
+                        </div>
+                    </div>
+
+                    <div
+                        id="underworld_settings"
+                        class="settings_box"
+                    >
+                        <div class="settingsHeaderBig">${content.underworld}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_underworld_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_underworld_false" class="settingsButton">${content.no}</div>
                         </div>
                     </div>
 
@@ -1475,6 +1490,10 @@
 
             $('#package_rotation_settings').addClass(packageRotationEnabled ? 'active' : 'inactive');
             $(`#do_package_rotation_${packageRotationEnabled}`).addClass('active');
+
+            const underworldEnabled = localStorage.getItem('tdmUnderworldEnabled') === 'true';
+            $('#underworld_settings').addClass(underworldEnabled ? 'active' : 'inactive');
+            $(`#do_underworld_${underworldEnabled}`).addClass('active');
         };
 
         $('#do_package_rotation_true').click(function () {
@@ -1485,6 +1504,14 @@
         $('#do_package_rotation_false').click(function () {
             packageRotationEnabled = false;
             localStorage.setItem('tdmPackageRotationEnabled', 'false');
+            reloadSettings();
+        });
+        $('#do_underworld_true').click(function () {
+            localStorage.setItem('tdmUnderworldEnabled', 'true');
+            reloadSettings();
+        });
+        $('#do_underworld_false').click(function () {
+            localStorage.setItem('tdmUnderworldEnabled', 'false');
             reloadSettings();
         });
         $('#set_package_rotation_days').on('change', function () {
@@ -1751,6 +1778,10 @@
 
         const currentTime = new Date().getTime();
         const clickDelay = getRandomInt(900, 2400);
+
+        if (localStorage.getItem('tdmUnderworldEnabled') === 'true' && (window.location.href.includes('mod=underworld') || document.body.classList.contains('underworld') || document.querySelector('#submenu2 a[href*="mod=underworld"]'))) {
+            return;
+        }
 
         if (window.tdmHealRunning || window.tdmHealScanRunning) {
             setTimeout(autoGo, 500);

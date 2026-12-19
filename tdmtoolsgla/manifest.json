@@ -48,6 +48,7 @@
                 "js/guild-market.js",
                 "js/smelter.js",
                 "js/package_rotation.js",
+                "js/underworld.js",
                 "js/forge-equipment-stats.js"
             ],
             "matches": [

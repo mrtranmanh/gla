@@ -1028,7 +1028,7 @@ function heal() {
         window.tdmHealScanRunning = true;
         buyFoodFromMarket()
             .catch(function (error) {
-                console.warn('TDM Heal: Lỗi quét market mua food:', error);
+                console.log('TDM Heal: Lỗi quét market mua food:', error);
             })
             .finally(function () {
                 window.tdmHealScanRunning = false;
@@ -1040,7 +1040,7 @@ function heal() {
         window.tdmHealScanRunning = true;
         buyFoodFromShop(false)
             .catch(function (error) {
-                console.warn('TDM Heal: Lỗi quét shop mua food:', error);
+                console.log('TDM Heal: Lỗi quét shop mua food:', error);
             })
             .finally(function () {
                 window.tdmHealScanRunning = false;

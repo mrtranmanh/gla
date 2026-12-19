@@ -609,7 +609,7 @@
                 }, 1200);
             }
         } catch (error) {
-            console.warn('[TDM Smelter] Loi:', error);
+            console.log('[TDM Smelter] Loi:', error);
             setNextTry(60000);
         } finally {
             isRunning = false;

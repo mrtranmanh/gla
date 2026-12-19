@@ -12,8 +12,8 @@ if (sessionStorage.getItem('autoGoActive') !== 'true') {
         thorough: document.querySelector('#blackoutDialog .action_buttons #back_to_safety + button + button'),
     };
 
-    if (searchType.thorough) {
-        searchType.thorough.click();
+    if (searchType.back) {
+        searchType.back.click();
     }
 } else {
     console.log('SearchItem khong hoat dong');
