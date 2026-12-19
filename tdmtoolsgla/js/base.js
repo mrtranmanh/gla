@@ -370,7 +370,8 @@
         healShopBuy: 'Auto buy shop food',
         healPackagesRefill: 'Get food from packages',
         healMarketBuyInterval: 'Market scan interval (minutes)',
-        healMarketBuyPriceMultiplier: 'Max price multiplier',
+        healMarketBuyPriceMultiplier: 'Max price multiplier (0 = off)',
+        healMarketMaxGoldPerHp: 'Max gold per HP (0 = off)',
         healHp: 'Use food under HP',
         healTabs: 'Inventory Tabs',
         highest: 'Highest',
@@ -541,7 +542,8 @@
         healShopBuy: 'Tự mua thức ăn cửa hàng',
         healPackagesRefill: 'Lấy thức ăn từ Packages',
         healMarketBuyInterval: 'Thời gian quét chợ (phút)',
-        healMarketBuyPriceMultiplier: 'Hệ số giá tối đa',
+        healMarketBuyPriceMultiplier: 'Hệ số giá tối đa (0 = tắt)',
+        healMarketMaxGoldPerHp: 'Vàng tối đa / 1 HP (0 = tắt)',
         healHp: 'Dùng thức ăn khi HP dưới',
         healTabs: 'Tab túi đồ',
         highest: 'Cao nhất',
@@ -804,7 +806,11 @@
                         </div>
                         <div class="settingsHeaderSmall">${content.healMarketBuyPriceMultiplier}</div>
                         <div class="settingsSubcontent">
-                            <input id="set_heal_market_buy_price_multiplier" class="settingsInput" type="number" min="0.1" step="0.1" value="${healMarketFoodPriceMultiplier}">
+                            <input id="set_heal_market_buy_price_multiplier" class="settingsInput" type="number" min="0" step="0.1" value="${healMarketFoodPriceMultiplier}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.healMarketMaxGoldPerHp}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_heal_market_max_gold_per_hp" class="settingsInput" type="number" min="0" step="0.1" value="${localStorage.getItem('tdmHealMarketMaxGoldPerHp') !== null ? localStorage.getItem('tdmHealMarketMaxGoldPerHp') : '0.5'}">
                         </div>
                         <div class="settingsHeaderSmall">${content.healHp}</div>
                         <div class="settingsSubcontent">
@@ -1141,6 +1147,12 @@
             localStorage.setItem('tdmHealShopBuyEnabled', 'false');
             reloadSettings();
         });
+        $("#set_heal_market_max_gold_per_hp").on("change", function () {
+            const val = Number($(this).val());
+            const nextVal = !Number.isNaN(val) && val >= 0 ? val : 0.5;
+            $(this).val(nextVal);
+            localStorage.setItem('tdmHealMarketMaxGoldPerHp', String(nextVal));
+        });
 
         function setHealPackagesRefillEnabled(bool) {
             healPackagesRefillEnabled = bool;
@@ -1161,7 +1173,8 @@
         $("#set_heal_market_buy_interval").change(function () { setHealMarketBuyIntervalMinutes(this.value) });
 
         function setHealMarketFoodPriceMultiplier(value) {
-            const nextValue = Math.max(0.1, Number(value) || 1.2);
+            const parsed = Number(value);
+            const nextValue = !Number.isNaN(parsed) && parsed >= 0 ? parsed : 1.2;
             healMarketFoodPriceMultiplier = nextValue;
             localStorage.setItem('tdmHealMarketFoodPriceMultiplier', nextValue);
             reloadSettings();
