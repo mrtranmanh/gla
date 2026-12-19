@@ -26,6 +26,9 @@
     });
 
     function isSafeToReload() {
+        if (window.tdmHealRunning || window.tdmHealScanRunning) {
+            return false;
+        }
         // Neu nguoi dung vua thao tac tay trong vong 20 giay: tam hoan reload
         if (Date.now() - lastUserActionTime < 20 * 1000) {
             return false;

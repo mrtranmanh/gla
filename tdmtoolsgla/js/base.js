@@ -1752,6 +1752,11 @@
         const currentTime = new Date().getTime();
         const clickDelay = getRandomInt(900, 2400);
 
+        if (window.tdmHealRunning || window.tdmHealScanRunning) {
+            setTimeout(autoGo, 500);
+            return;
+        }
+
         if (shouldPauseForGuildMarket()) {
             return;
         }
@@ -2331,7 +2336,8 @@
                         <span style="color: #fff;">${content.nextAction}: </span>
                         <span>${content[nextAction.name]}</span></br>
                         <span style="color: #fff;">${content.in}: </span>
-                        <span>${formatTime(nextAction.time)}</span>`;
+                        <span>${formatTime(nextAction.time)}</span>`
+                        + ((window.tdmHealRunning || window.tdmHealScanRunning) ? `</br><span style="color: #ffd700; font-size: 12px;">Running: Auto Heal...</span>` : '');
                     document.getElementById("header_game").insertBefore(nextActionWindow, document.getElementById("header_game").children[0]);
                 };
                 showNextActionWindow();
@@ -2345,7 +2351,8 @@
                         <span style="color: #fff;">${content.nextAction}: </span>
                         <span>${content[nextAction.name]}</span></br>
                         <span style="color: #fff;">${content.in}: </span>
-                        <span>${formatTime(nextAction.time)}</span>`;
+                        <span>${formatTime(nextAction.time)}</span>`
+                        + ((window.tdmHealRunning || window.tdmHealScanRunning) ? `</br><span style="color: #ffd700; font-size: 12px;">Running: Auto Heal...</span>` : '');
 
                     if (nextAction.time <= 0) {
                         clearInterval(nextActionCounter);

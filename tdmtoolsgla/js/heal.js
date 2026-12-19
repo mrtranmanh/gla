@@ -1,7 +1,7 @@
 function heal() {
     const INVENTORY_SIZE = { width: 8, height: 5 };
     const DEFAULT_TAB_1_BAG = 512;
-    const REFILL_COOLDOWN_MS = 10 * 60 * 1000;
+    const REFILL_COOLDOWN_MS = 60 * 1000;
     const REFILL_CHECKED_AT_KEY = 'tdmHealFoodRefillCheckedAt';
     const MARKET_SCAN_CHECKED_AT_KEY = 'tdmHealFoodMarketScanCheckedAt';
     const MARKET_FOOD_PRICE_MULTIPLIER = getMarketFoodPriceMultiplier();
@@ -1024,15 +1024,27 @@ function heal() {
     }
 
     function runMarketFoodScan() {
-        buyFoodFromMarket().catch(function (error) {
-            console.warn('TDM Heal: Lỗi quét market mua food:', error);
-        });
+        if (window.tdmHealScanRunning) return;
+        window.tdmHealScanRunning = true;
+        buyFoodFromMarket()
+            .catch(function (error) {
+                console.warn('TDM Heal: Lỗi quét market mua food:', error);
+            })
+            .finally(function () {
+                window.tdmHealScanRunning = false;
+            });
     }
 
     function runShopFoodScan() {
-        buyFoodFromShop(false).catch(function (error) {
-            console.warn('TDM Heal: Lỗi quét shop mua food:', error);
-        });
+        if (window.tdmHealScanRunning) return;
+        window.tdmHealScanRunning = true;
+        buyFoodFromShop(false)
+            .catch(function (error) {
+                console.warn('TDM Heal: Lỗi quét shop mua food:', error);
+            })
+            .finally(function () {
+                window.tdmHealScanRunning = false;
+            });
     }
 }
 heal();
