@@ -15,6 +15,7 @@ function heal() {
 
     const enableHeal = localStorage.getItem('healEnabled') === null ? true : localStorage.getItem('healEnabled') === "true";
     const enablePackagesRefill = localStorage.getItem('tdmHealPackagesRefillEnabled') === null ? true : localStorage.getItem('tdmHealPackagesRefillEnabled') === "true";
+    const enableShopBuy = localStorage.getItem('tdmHealShopBuyEnabled') === 'true';
     const enableMarketFoodBuy = localStorage.getItem('tdmHealMarketBuyEnabled') === null ? true : localStorage.getItem('tdmHealMarketBuyEnabled') === "true";
     const savedUnderHP = Number(localStorage.getItem('healUnderHP'));
     const underHP = Number.isNaN(savedUnderHP) || savedUnderHP < 1 ? 40 : Math.min(100, savedUnderHP);
@@ -38,6 +39,14 @@ function heal() {
 
         if (!window.tdmHealMarketScanTimer) {
             window.tdmHealMarketScanTimer = setInterval(runMarketFoodScan, MARKET_SCAN_INTERVAL_MS);
+        }
+    }
+
+    if (enableShopBuy) {
+        runShopFoodScan();
+
+        if (!window.tdmHealShopScanTimer) {
+            window.tdmHealShopScanTimer = setInterval(runShopFoodScan, MARKET_SCAN_INTERVAL_MS);
         }
     }
     
@@ -166,15 +175,24 @@ function heal() {
             let ate = bags.length ? await tryEatFromBags(bags) : 0;
 
             if (ate === 0 && player.hp < underHP) {
-                if (!enablePackagesRefill) {
+                if (enablePackagesRefill) {
+                    console.log('❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.');
+                    const refilled = await refillFoodFromPackages();
+                    if (refilled) {
+                        await delay(250);
+                        ate += await tryEatFromBags([getTab1BagNumber()]);
+                    }
+                } else {
                     console.log('TDM Heal: Tự lấy thức ăn từ Packages đang tắt.');
-                    return;
                 }
-                console.log('❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.');
-                const refilled = await refillFoodFromPackages();
-                if (refilled) {
-                    await delay(250);
-                    ate += await tryEatFromBags([getTab1BagNumber()]);
+
+                if (ate === 0 && player.hp < underHP && enableShopBuy) {
+                    console.log('TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.');
+                    const bought = await buyFoodFromShop(true);
+                    if (bought) {
+                        await delay(250);
+                        ate += await tryEatFromBags([getTab1BagNumber()]);
+                    }
                 }
             }
 
@@ -882,9 +900,106 @@ function heal() {
         return text;
     }
 
+    async function buyFoodFromShop(forceImmediate = false) {
+        if (!forceImmediate) {
+            const lastShopScanAt = Number(localStorage.getItem('tdmHealShopScanCheckedAt') || '0');
+            if (Date.now() - lastShopScanAt < MARKET_SCAN_INTERVAL_MS) {
+                return false;
+            }
+        }
+        localStorage.setItem('tdmHealShopScanCheckedAt', String(Date.now()));
+
+        const sh = new URLSearchParams(window.location.search).get('sh') || '';
+        const targetBag = getTab1BagNumber();
+        const bagState = await loadInventoryBag(targetBag);
+        if (!bagState || bagState.isUnavailable) {
+            return false;
+        }
+
+        // Tim o trong 1x1 dau tien trong tab 1
+        const grid = Array.from({ length: 8 }, function () { return Array(5).fill(false); });
+        bagState.elements.forEach(function (el) {
+            const x = parseInt(el.getAttribute('data-position-x') || '0', 10);
+            const y = parseInt(el.getAttribute('data-position-y') || '0', 10);
+            const w = parseInt(el.getAttribute('data-measurement-x') || '1', 10);
+            const h = parseInt(el.getAttribute('data-measurement-y') || '1', 10);
+            for (let dx = 0; dx < w; dx++) {
+                for (let dy = 0; dy < h; dy++) {
+                    if (x + dx >= 1 && x + dx <= 8 && y + dy >= 1 && y + dy <= 5) {
+                        grid[x + dx - 1][y + dy - 1] = true;
+                    }
+                }
+            }
+        });
+
+        let emptySpot = null;
+        for (let y = 0; y < 5 && !emptySpot; y++) {
+            for (let x = 0; x < 8 && !emptySpot; x++) {
+                if (!grid[x][y]) {
+                    emptySpot = { x: x + 1, y: y + 1 };
+                }
+            }
+        }
+        if (!emptySpot) {
+            return false;
+        }
+
+        const subsubs = ['1', '2'];
+        for (const subsub of subsubs) {
+            const shopUrl = `${window.location.origin}/game/index.php?mod=inventory&sub=3&subsub=${subsub}&sh=${encodeURIComponent(sh)}`;
+            const res = await fetch(shopUrl, { credentials: 'same-origin' });
+            if (!res.ok) continue;
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const shopContainer = doc.querySelector('#shop');
+            if (!shopContainer) continue;
+
+            const foodEl = Array.from(shopContainer.querySelectorAll('[data-content-type="64"]')).find(function (el) {
+                const rubies = parseInt(el.getAttribute('data-price-rubies') || '0', 10);
+                if (rubies > 0) return false;
+                return el.getAttribute('data-heal') || el.getAttribute('data-vitality');
+            });
+            if (!foodEl) continue;
+
+            const fromBag = foodEl.closest('[data-container-number]')?.getAttribute('data-container-number') || (subsub === '1' ? '274' : '275');
+            const fromX = foodEl.getAttribute('data-position-x') || '1';
+            const fromY = foodEl.getAttribute('data-position-y') || '1';
+            const amount = foodEl.getAttribute('data-amount') || '1';
+
+            const moveUrl = `${window.location.origin}/game/ajax.php?mod=inventory&submod=move&sh=${encodeURIComponent(sh)}`;
+            const body = new URLSearchParams({
+                from: String(fromBag),
+                fromX: String(fromX),
+                fromY: String(fromY),
+                to: String(targetBag),
+                toX: String(emptySpot.x),
+                toY: String(emptySpot.y),
+                amount: String(amount)
+            });
+
+            const moveRes = await fetch(moveUrl, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                body: body.toString()
+            });
+            if (moveRes.ok) {
+                console.log('✅ Đã mua thức ăn từ cửa hàng General goods vào tab 1.');
+                return true;
+            }
+        }
+        return false;
+    }
+
     function runMarketFoodScan() {
         buyFoodFromMarket().catch(function (error) {
             console.warn('TDM Heal: Lỗi quét market mua food:', error);
+        });
+    }
+
+    function runShopFoodScan() {
+        buyFoodFromShop(false).catch(function (error) {
+            console.warn('TDM Heal: Lỗi quét shop mua food:', error);
         });
     }
 }

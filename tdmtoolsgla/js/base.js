@@ -162,7 +162,8 @@
     let healMarketBuyEnabled = true;
     if (localStorage.getItem('tdmHealMarketBuyEnabled')) {
         healMarketBuyEnabled = localStorage.getItem('tdmHealMarketBuyEnabled') === "true" ? true : false;
-    };
+    }
+    let healShopBuyEnabled = localStorage.getItem('tdmHealShopBuyEnabled') === 'true';;
     let healPackagesRefillEnabled = true;
     if (localStorage.getItem('tdmHealPackagesRefillEnabled')) {
         healPackagesRefillEnabled = localStorage.getItem('tdmHealPackagesRefillEnabled') === "true" ? true : false;
@@ -366,6 +367,7 @@
         expedition: 'Expedition',
         heal: 'Auto Heal',
         healMarketBuy: 'Auto buy market food',
+        healShopBuy: 'Auto buy shop food',
         healPackagesRefill: 'Get food from packages',
         healMarketBuyInterval: 'Market scan interval (minutes)',
         healMarketBuyPriceMultiplier: 'Max price multiplier',
@@ -422,6 +424,7 @@
         expedition: 'Wyprawa',
         heal: 'Auto Heal',
         healMarketBuy: 'Auto kupowanie jedzenia',
+        healShopBuy: 'Auto kupowanie ze sklepu',
         healPackagesRefill: 'Get food from packages',
         healMarketBuyInterval: 'Interwał marketu (minuty)',
         healMarketBuyPriceMultiplier: 'Mnożnik maks. ceny',
@@ -478,6 +481,7 @@
         expedition: 'Expedición',
         heal: 'Auto Heal',
         healMarketBuy: 'Auto comprar comida',
+        healShopBuy: 'Auto comprar en tienda',
         healPackagesRefill: 'Get food from packages',
         healMarketBuyInterval: 'Intervalo de mercado (minutos)',
         healMarketBuyPriceMultiplier: 'Multiplicador de precio máximo',
@@ -534,6 +538,7 @@
         expedition: 'Thám hiểm',
         heal: 'Tự động hồi máu',
         healMarketBuy: 'Tự động mua thức ăn',
+        healShopBuy: 'Tự mua thức ăn cửa hàng',
         healPackagesRefill: 'Lấy thức ăn từ Packages',
         healMarketBuyInterval: 'Thời gian quét chợ (phút)',
         healMarketBuyPriceMultiplier: 'Hệ số giá tối đa',
@@ -787,6 +792,11 @@
                         <div class="settingsSubcontent">
                             <div id="do_heal_market_buy_true" class="settingsButton">${content.yes}</div>
                             <div id="do_heal_market_buy_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.healShopBuy}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_heal_shop_buy_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_heal_shop_buy_false" class="settingsButton">${content.no}</div>
                         </div>
                         <div class="settingsHeaderSmall">${content.healMarketBuyInterval}</div>
                         <div class="settingsSubcontent">
@@ -1121,6 +1131,17 @@
         $("#do_heal_market_buy_true").click(function () { setHealMarketBuyEnabled(true) });
         $("#do_heal_market_buy_false").click(function () { setHealMarketBuyEnabled(false) });
 
+        $("#do_heal_shop_buy_true").click(function () {
+            healShopBuyEnabled = true;
+            localStorage.setItem('tdmHealShopBuyEnabled', 'true');
+            reloadSettings();
+        });
+        $("#do_heal_shop_buy_false").click(function () {
+            healShopBuyEnabled = false;
+            localStorage.setItem('tdmHealShopBuyEnabled', 'false');
+            reloadSettings();
+        });
+
         function setHealPackagesRefillEnabled(bool) {
             healPackagesRefillEnabled = bool;
             localStorage.setItem('tdmHealPackagesRefillEnabled', bool);
@@ -1407,9 +1428,10 @@
             $(`#do_event_expedition_${doEventExpedition}`).addClass('active');
             $(`#set_event_monster_id_${eventMonsterId}`).addClass('active');
 
-            $('#heal_settings').addClass((healEnabled || healMarketBuyEnabled) ? 'active' : 'inactive');
-            $(`#do_heal_${healEnabled}`).addClass('active');
-            $(`#do_heal_market_buy_${healMarketBuyEnabled}`).addClass('active');
+        $('#heal_settings').addClass((healEnabled || healMarketBuyEnabled || healShopBuyEnabled) ? 'active' : 'inactive');
+        $(`#do_heal_${healEnabled}`).addClass('active');
+        $(`#do_heal_market_buy_${healMarketBuyEnabled}`).addClass('active');
+        $(`#do_heal_shop_buy_${healShopBuyEnabled}`).addClass('active');
             $(`#do_heal_packages_${healPackagesRefillEnabled}`).addClass('active');
             healTabs.forEach(function (tab) {
                 $(`#set_heal_tab_${tab}`).addClass('active');
