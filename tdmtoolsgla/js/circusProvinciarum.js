@@ -22,7 +22,7 @@ if (sessionStorage.getItem('autoGoActive') === 'true' && window.location.href.in
                         console.log('Phần tử blackoutDialogbod đã xuất hiện và có display: block');
                         goBlackoutDialogbod.click();
                     } else {
-                        console.log('Phần tử blackoutDialogbod đã xuất hiện nhưng không có display: block');
+                        // log disabled
                     }
 
                     // Ngừng quan sát sau khi thực hiện hành động

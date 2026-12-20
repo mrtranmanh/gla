@@ -1,0 +1,46 @@
+(function () {
+    'use strict';
+
+    const MAX_LOGS = 500;
+    const STORAGE_KEY = 'tdmLogs';
+    const originalLog = console.log.bind(console);
+    let pendingLines = [];
+    let flushTimer = null;
+
+    function formatTime(date) {
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    }
+
+    function flushLogs() {
+        flushTimer = null;
+        if (!pendingLines.length || !chrome?.storage?.local) return;
+
+        const batch = pendingLines.slice();
+        pendingLines = [];
+
+        chrome.storage.local.get([STORAGE_KEY], function (res) {
+            const existing = Array.isArray(res && res[STORAGE_KEY]) ? res[STORAGE_KEY] : [];
+            const merged = existing.concat(batch);
+            const trimmed = merged.length > MAX_LOGS ? merged.slice(merged.length - MAX_LOGS) : merged;
+            chrome.storage.local.set({ [STORAGE_KEY]: trimmed });
+        });
+    }
+
+    console.log = function (...args) {
+        originalLog(...args);
+        try {
+            const text = args.map(function (a) {
+                if (typeof a === 'string') return a;
+                if (a instanceof Error) return a.message || String(a);
+                try { return JSON.stringify(a); } catch (e) { return String(a); }
+            }).join(' ');
+            pendingLines.push(`[${formatTime(new Date())}] ${text}`);
+            if (!flushTimer) {
+                flushTimer = setTimeout(flushLogs, 400);
+            }
+        } catch (e) {
+            // ignore
+        }
+    };
+})();

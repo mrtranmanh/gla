@@ -1,41 +1,65 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="vi">
 <head>
-  <link rel="stylesheet" href="css/styles.css">
-  <style>
-    body {
-      margin: 0;
-    }
-    .box-tdmtools-gla {
-      width: max-content;
-      padding: 5px;
-      background: #ded2ad;
-      font-size: 14px;
-      color: #612d04;
-      line-height: 28px;
-    }
-
-    .box-tdmtools-gla a {
-      text-decoration: none;
-      color: #612d04;
-    }
-
-    .box-tdmtools-gla .status-btn {
-      color:rgb(112, 106, 106);
-    }
-
-    .box-tdmtools-gla .status-btn.active {
-      color:rgb(18, 182, 100);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>TDM Tools Log</title>
+    <style>
+        body {
+            width: 520px;
+            margin: 0;
+            padding: 10px;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .title {
+            font-weight: bold;
+            color: #ffd700;
+            margin-right: auto;
+        }
+        button {
+            padding: 5px 10px;
+            border: 1px solid #555;
+            background: #333;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        button:hover {
+            background: #444;
+        }
+        #clearBtn {
+            border-color: #a44;
+            color: #ff9999;
+        }
+        #logBox {
+            height: 360px;
+            overflow-y: auto;
+            background: #111;
+            border: 1px solid #333;
+            padding: 8px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.45;
+        }
+    </style>
 </head>
-
 <body>
-  <div class='box-tdmtools-gla'>
-    <div class='status-btn'><b>-> Active</b></div>
-    <div><b><a href="#">-> About us</a></b></div>
-  </div>
+    <div class="toolbar">
+        <span class="title">TDM Tools Log (max 500)</span>
+        <button id="refreshBtn">Refresh</button>
+        <button id="downloadBtn">Download (.txt)</button>
+        <button id="clearBtn">Clear Log</button>
+    </div>
+    <div id="logBox">Đang tải log...</div>
+    <script src="popup.js"></script>
 </body>
-
 </html>

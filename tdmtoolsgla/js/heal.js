@@ -34,19 +34,11 @@ function heal() {
 
     const avatar = document.querySelector('#avatar .ui-droppable');
 
-    if (enableMarketFoodBuy) {
-        runMarketFoodScan();
+    if (enableShopBuy || enableMarketFoodBuy) {
+        runFoodBuySequence();
 
-        if (!window.tdmHealMarketScanTimer) {
-            window.tdmHealMarketScanTimer = setInterval(runMarketFoodScan, MARKET_SCAN_INTERVAL_MS);
-        }
-    }
-
-    if (enableShopBuy) {
-        runShopFoodScan();
-
-        if (!window.tdmHealShopScanTimer) {
-            window.tdmHealShopScanTimer = setInterval(runShopFoodScan, MARKET_SCAN_INTERVAL_MS);
+        if (!window.tdmHealScanTimer) {
+            window.tdmHealScanTimer = setInterval(runFoodBuySequence, MARKET_SCAN_INTERVAL_MS);
         }
     }
     
@@ -354,11 +346,11 @@ function heal() {
             a: Date.now(),
         }, params)), {
             credentials: 'same-origin',
-            redirect: 'manual',
+            redirect: 'follow',
         });
         const text = await response.text();
 
-        if (response.type === 'opaqueredirect' || response.status === 0) {
+        if (response.url && response.url.includes('lobby.gladiatus')) {
             throw new Error('Game redirect sang lobby. Hay reload trang roi thu lai.');
         }
 
@@ -704,13 +696,18 @@ function heal() {
         return pageNumbers;
     }
 
-    function getMarketItemData(form) {
-        const fallbackRow = form.nextElementSibling && form.nextElementSibling.matches('tr') ? form.nextElementSibling : null;
-        const item = form.querySelector('[data-content-type]') || (fallbackRow && fallbackRow.querySelector('[data-content-type]'));
-        const buyIdInput = form.querySelector('input[name="buyid"]');
-        const row = item && (item.closest('tr') || fallbackRow);
+    function getMarketItemData(row) {
+        if (!row) return null;
+        const prev = row.previousElementSibling;
+        const item = row.querySelector('[data-content-type]');
+        const buyIdInput = row.querySelector('input[name="buyid"]')
+            || (prev && prev.matches('input[name="buyid"]') ? prev : null);
+        const form = row.querySelector('form[name="buyForm"]')
+            || (prev && prev.matches('form[name="buyForm"]') ? prev : null)
+            || row;
 
-        if (!item || !buyIdInput || !row) {
+        const buyId = (buyIdInput && buyIdInput.value) || (item && item.dataset.itemId) || '';
+        if (!item || !buyId) {
             return null;
         }
 
@@ -721,10 +718,11 @@ function heal() {
         const price = cells.length >= 3 ? parseGoldValue(cells[2].textContent) : 0;
         const healValue = parseHealValue(tooltip);
 
+        const buyIdVal = (buyIdInput && buyIdInput.value) || (item && item.dataset.itemId) || '';
         return {
             form,
-            buyId: buyIdInput.value,
-            fields: getMarketBuyFields(form, buyIdInput.value),
+            buyId: buyIdVal,
+            fields: getMarketBuyFields(form, buyIdVal),
             itemType,
             basis,
             tooltip,
@@ -751,6 +749,13 @@ function heal() {
         Array.from(form.querySelectorAll('input[name]')).forEach(function (input) {
             fields[input.name] = input.value || '';
         });
+        if (!fields.csrf_token) {
+            const csrfInput = (form.ownerDocument && form.ownerDocument.querySelector('input[name="csrf_token"]'))
+                || document.querySelector('input[name="csrf_token"]');
+            if (csrfInput && csrfInput.value) {
+                fields.csrf_token = csrfInput.value;
+            }
+        }
         fields.buyid = fields.buyid || buyId;
         fields.buy = fields.buy || 'Buy';
 
@@ -786,7 +791,7 @@ function heal() {
     }
 
     function getSortedMarketFoodItems(root) {
-        return Array.from(root.querySelectorAll('#market_table form[name="buyForm"], form[name="buyForm"]'))
+        return Array.from(root.querySelectorAll('#market_table tr'))
             .map(getMarketItemData)
             .filter(isMarketFoodItem)
             .sort(function (left, right) {
@@ -835,11 +840,15 @@ function heal() {
             p: 1,
         };
         const firstPageHtml = await gameGet('index.php', marketParams);
+        const csrfMatch = String(firstPageHtml).match(/name=["']csrf_token["'][^>]*value=["']([^"']+)["']/i)
+            || String(firstPageHtml).match(/value=["']([^"']+)["'][^>]*name=["']csrf_token["']/i);
+        const pageCsrfToken = csrfMatch ? csrfMatch[1] : '';
         const firstPageDoc = parseHtml(firstPageHtml);
         const pages = getMarketPageNumbers(firstPageDoc);
         let remainingGold = player.gold - MARKET_FOOD_MIN_GOLD_RESERVE;
         let bought = 0;
         let spent = 0;
+        let foundValidFood = false;
 
         for (const page of pages) {
             if (remainingGold <= 0) {
@@ -850,10 +859,15 @@ function heal() {
             const foods = getSortedMarketFoodItems(doc);
 
             if (!foods.length) {
-                console.log('TDM Heal: Page market ' + page + ' không có food hợp lệ.');
+                const rows = Array.from(doc.querySelectorAll('#market_table tr'));
+                const itemsCount = doc.querySelectorAll('#market_table [data-content-type]').length;
+                const firstRowWithItem = rows.find(r => r.querySelector('[data-content-type]'));
+                const sample = firstRowWithItem ? getMarketItemData(firstRowWithItem) : null;
+                console.log('TDM Heal: Page market ' + page + ' không có food hợp lệ (rows=' + rows.length + ', items=' + itemsCount + ', sample=' + (sample ? `type=${sample.itemType},price=${sample.price},heal=${sample.healValue}` : 'null') + ').');
                 continue;
             }
 
+            foundValidFood = true;
             console.log('TDM Heal: Đang xử lý page market ' + page + ', tìm thấy ' + foods.length + ' food hợp lệ.');
 
             for (const food of foods) {
@@ -861,6 +875,9 @@ function heal() {
                     continue;
                 }
 
+                if (!food.fields.csrf_token && pageCsrfToken) {
+                    food.fields.csrf_token = pageCsrfToken;
+                }
                 await buyMarketItem(food);
                 bought++;
                 spent += food.price;
@@ -876,7 +893,11 @@ function heal() {
         }
 
         if (!bought) {
-            console.log('TDM Heal: Có food market hợp lệ nhưng không đủ gold sau khi giữ lại ' + MARKET_FOOD_MIN_GOLD_RESERVE + '. Gold hiện tại: ' + player.gold + '.');
+            if (foundValidFood) {
+                console.log('TDM Heal: Có food market hợp lệ nhưng không đủ gold sau khi giữ lại ' + MARKET_FOOD_MIN_GOLD_RESERVE + '. Gold hiện tại: ' + player.gold + '.');
+            } else {
+                console.log('TDM Heal: Không có food market nào hợp lệ.');
+            }
             return false;
         }
 
@@ -890,7 +911,10 @@ function heal() {
             formData.set(key, item.fields[key]);
         });
 
-        const action = item.form.getAttribute('action') || buildGameUrl('index.php', { mod: 'market' });
+        const action = item.form.getAttribute('action')
+            || item.form.ownerDocument?.querySelector('form[name="buyForm"]')?.getAttribute('action')
+            || buildGameUrl('index.php', { mod: 'market' });
+        console.log('TDM Heal POST:', action, 'buyid=' + item.buyId, 'csrf=' + (item.fields.csrf_token ? 'yes' : 'no'));
         const response = await fetch(action, {
             method: 'POST',
             body: formData,
@@ -898,11 +922,11 @@ function heal() {
                 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
             },
             credentials: 'same-origin',
-            redirect: 'manual',
+            redirect: 'follow',
         });
         const text = await response.text();
 
-        if (response.type === 'opaqueredirect' || response.status === 0) {
+        if (response.url && response.url.includes('lobby.gladiatus')) {
             throw new Error('Game redirect sang lobby. Hay reload trang roi thu lai.');
         }
 
@@ -1023,28 +1047,21 @@ function heal() {
         return false;
     }
 
-    function runMarketFoodScan() {
+    async function runFoodBuySequence() {
         if (window.tdmHealScanRunning) return;
         window.tdmHealScanRunning = true;
-        buyFoodFromMarket()
-            .catch(function (error) {
-                console.log('TDM Heal: Lỗi quét market mua food:', error);
-            })
-            .finally(function () {
-                window.tdmHealScanRunning = false;
-            });
-    }
-
-    function runShopFoodScan() {
-        if (window.tdmHealScanRunning) return;
-        window.tdmHealScanRunning = true;
-        buyFoodFromShop(false)
-            .catch(function (error) {
-                console.log('TDM Heal: Lỗi quét shop mua food:', error);
-            })
-            .finally(function () {
-                window.tdmHealScanRunning = false;
-            });
+        try {
+            if (enableShopBuy) {
+                await buyFoodFromShop(false);
+            }
+            if (enableMarketFoodBuy) {
+                await buyFoodFromMarket();
+            }
+        } catch (error) {
+            console.log('TDM Heal: Lỗi quét mua food:', error);
+        } finally {
+            window.tdmHealScanRunning = false;
+        }
     }
 }
 heal();

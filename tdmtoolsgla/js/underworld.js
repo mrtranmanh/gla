@@ -47,11 +47,9 @@
 
     function runUnderworld() {
         if (!isUnderworldEnabled()) {
-            console.log('[TDM Underworld] skip: chua bat Underworld hoac Auto GO');
             return;
         }
         if (!isInUnderworld()) {
-            console.log('[TDM Underworld] skip: khong o trong Underworld');
             return;
         }
         if (window.tdmHealRunning || window.tdmHealScanRunning) {

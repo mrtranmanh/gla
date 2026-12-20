@@ -33,6 +33,7 @@
                 "*://lobby.gladiatus.gameforge.com/*"
             ],
             "js": [
+                "js/logger.js",
                 "js/vendor/jquery.min.js",
                 "js/dungeon.js",
                 "js/base.js",

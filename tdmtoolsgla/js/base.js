@@ -181,7 +181,7 @@
     if (localStorage.getItem('tdmHealMarketFoodPriceMultiplier')) {
         const savedHealMarketFoodPriceMultiplier = Number(localStorage.getItem('tdmHealMarketFoodPriceMultiplier'));
         if (!Number.isNaN(savedHealMarketFoodPriceMultiplier)) {
-            healMarketFoodPriceMultiplier = Math.max(0.1, savedHealMarketFoodPriceMultiplier);
+            healMarketFoodPriceMultiplier = Math.max(0, savedHealMarketFoodPriceMultiplier);
         }
     };
 
