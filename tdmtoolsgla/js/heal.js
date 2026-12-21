@@ -1,4 +1,8 @@
 function heal() {
+    if (window.tdmScheduler && !window.tdmScheduler.isTopFrame()) {
+        return;
+    }
+
     const INVENTORY_SIZE = { width: 8, height: 5 };
     const DEFAULT_TAB_1_BAG = 512;
     const REFILL_COOLDOWN_MS = 60 * 1000;
@@ -34,25 +38,31 @@ function heal() {
 
     const avatar = document.querySelector('#avatar .ui-droppable');
 
-    if (enableShopBuy || enableMarketFoodBuy) {
-        runFoodBuySequence();
+    async function startHealAndScan() {
+        if (enableHeal && !window.location.href.includes("mod=auction") && !window.location.href.includes("mod=training")) {
+            console.log('Heal đã được bật tại HP dưới: ' + underHP + ', tabs: ' + healTabs.join(', '));
 
-        if (!window.tdmHealScanTimer) {
-            window.tdmHealScanTimer = setInterval(runFoodBuySequence, MARKET_SCAN_INTERVAL_MS);
+            if (player.hp < underHP) {
+                try {
+                    await autoHealViaAjax();
+                } catch (error) {
+                    console.warn('TDM Heal: Lỗi hồi máu qua ajax.php:', error);
+                }
+            }
+        } else {
+            console.log('Heal đang tắt');
+        }
+
+        if (enableShopBuy || enableMarketFoodBuy) {
+            runFoodBuySequence();
+
+            if (!window.tdmHealScanTimer) {
+                window.tdmHealScanTimer = setInterval(runFoodBuySequence, MARKET_SCAN_INTERVAL_MS);
+            }
         }
     }
-    
-    if (enableHeal && !window.location.href.includes("mod=auction") && !window.location.href.includes("mod=training")) {
-        console.log('Heal đã được bật tại HP dưới: ' + underHP + ', tabs: ' + healTabs.join(', '));
 
-        if (player.hp < underHP) {
-            autoHealViaAjax().catch(function (error) {
-                console.warn('TDM Heal: Lỗi hồi máu qua ajax.php:', error);
-            });
-        }
-    } else {
-        console.log('Heal đang tắt');
-    }
+    startHealAndScan();
 
     function delay(ms) {
         return new Promise(function (resolve) {
@@ -157,6 +167,16 @@ function heal() {
         if (window.tdmHealRunning) {
             return;
         }
+        if (window.tdmScheduler) {
+            const waitDeadline = Date.now() + 15000;
+            while (!window.tdmScheduler.acquire('heal', 60000)) {
+                if (Date.now() >= waitDeadline) {
+                    console.log('TDM Heal: Het thoi gian cho tac vu khac (' + (window.tdmScheduler.getActiveTask() || 'busy') + '), bo qua luot heal nay.');
+                    return;
+                }
+                await delay(300);
+            }
+        }
         window.tdmHealRunning = true;
 
         try {
@@ -195,6 +215,9 @@ function heal() {
             }
         } finally {
             window.tdmHealRunning = false;
+            if (window.tdmScheduler) {
+                window.tdmScheduler.release('heal');
+            }
         }
     }
 
@@ -1049,6 +1072,9 @@ function heal() {
 
     async function runFoodBuySequence() {
         if (window.tdmHealScanRunning) return;
+        if (window.tdmScheduler && !window.tdmScheduler.acquire('healScan', 60000)) {
+            return;
+        }
         window.tdmHealScanRunning = true;
         try {
             if (enableShopBuy) {
@@ -1061,6 +1087,9 @@ function heal() {
             console.log('TDM Heal: Lỗi quét mua food:', error);
         } finally {
             window.tdmHealScanRunning = false;
+            if (window.tdmScheduler) {
+                window.tdmScheduler.release('healScan');
+            }
         }
     }
 }

@@ -1,6 +1,10 @@
 (function () {
     'use strict';
 
+    if (window.tdmScheduler && !window.tdmScheduler.isTopFrame()) {
+        return;
+    }
+
     const NEXT_RUN_KEY = 'tdmPackageRotationNextRunAt';
     const DEFAULT_DAYS = 1;
     const DEFAULT_INTERVAL_MIN = 30;
@@ -425,6 +429,11 @@
             return;
         }
 
+        if (window.tdmScheduler && !window.tdmScheduler.acquire('packageRotation', MAX_RUN_MS + 15000)) {
+            console.log('[TDM PackageRotation] Dang cho tac vu khac (' + (window.tdmScheduler.getActiveTask() || 'busy') + ') hoan tat.');
+            return;
+        }
+
         isRunning = true;
         window.tdmPackageRotationRunning = true;
         localStorage.setItem(NEXT_RUN_KEY, String(Date.now() + intervalMs));
@@ -492,6 +501,9 @@
             localStorage.setItem(NEXT_RUN_KEY, String(Date.now() + getIntervalMs()));
             window.tdmPackageRotationRunning = false;
             isRunning = false;
+            if (window.tdmScheduler) {
+                window.tdmScheduler.release('packageRotation');
+            }
         }
     }
 

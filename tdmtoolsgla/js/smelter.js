@@ -1,6 +1,10 @@
 (function () {
     'use strict';
 
+    if (window.tdmScheduler && !window.tdmScheduler.isTopFrame()) {
+        return;
+    }
+
     const INVENTORY_SIZE = { width: 8, height: 5 };
     const FALLBACK_INVENTORY_BAGS = [512, 513, 514, 515];
     const PACKAGE_PAGE_LIMIT = 15;
@@ -527,6 +531,9 @@
         if (isRunning || !isSmelterEnabled() || shouldSkipBySchedule()) {
             return;
         }
+        if (window.tdmScheduler && !window.tdmScheduler.acquire('smelter', 90000)) {
+            return;
+        }
 
         isRunning = true;
         sessionStorage.setItem(LAST_ACTION_KEY, String(Date.now()));
@@ -613,6 +620,9 @@
             setNextTry(60000);
         } finally {
             isRunning = false;
+            if (window.tdmScheduler) {
+                window.tdmScheduler.release('smelter');
+            }
         }
     }
 

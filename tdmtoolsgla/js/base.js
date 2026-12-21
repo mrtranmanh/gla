@@ -1785,7 +1785,12 @@
             return;
         }
 
-        if (window.tdmHealRunning || window.tdmHealScanRunning) {
+        if (window.tdmHealRunning || window.tdmHealScanRunning || (window.tdmScheduler && window.tdmScheduler.isLocalBusy())) {
+            const now = Date.now();
+            if (!window._tdmAutoGoWaitLogAt || now - window._tdmAutoGoWaitLogAt > 5000) {
+                window._tdmAutoGoWaitLogAt = now;
+                console.log('[TDM AutoGo] Dang cho tac vu trong tab (' + (window.tdmScheduler?.getActiveTask() || 'heal') + ') hoan tat...');
+            }
             setTimeout(autoGo, 500);
             return;
         }
@@ -2347,6 +2352,16 @@
 
                 var nextActionWindow = document.createElement("div");
 
+                const getRunningTaskLabel = () => {
+                    const task = window.tdmScheduler ? window.tdmScheduler.getActiveTask() : null;
+                    if (task === 'heal' || window.tdmHealRunning) return 'Auto Heal';
+                    if (task === 'healScan' || window.tdmHealScanRunning) return 'Heal Scan';
+                    if (task === 'packageRotation' || window.tdmPackageRotationRunning) return 'Package Rotation';
+                    if (task === 'smelter') return 'Smelter';
+                    if (task === 'guildMarket') return 'Guild Market';
+                    return task || '';
+                };
+
                 function showNextActionWindow() {
                     nextActionWindow.setAttribute("id", "nextActionWindow")
                     nextActionWindow.setAttribute("style", `
@@ -2365,12 +2380,13 @@
                         border-right: 10px solid #58ffbb;
                         z-index: 999;
                     `);
+                    const runningLabel = getRunningTaskLabel();
                     nextActionWindow.innerHTML = `
                         <span style="color: #fff;">${content.nextAction}: </span>
                         <span>${content[nextAction.name]}</span></br>
                         <span style="color: #fff;">${content.in}: </span>
                         <span>${formatTime(nextAction.time)}</span>`
-                        + ((window.tdmHealRunning || window.tdmHealScanRunning) ? `</br><span style="color: #ffd700; font-size: 12px;">Running: Auto Heal...</span>` : '');
+                        + (runningLabel ? `</br><span style="color: #ffd700; font-size: 12px;">Running: ${runningLabel}...</span>` : '');
                     document.getElementById("header_game").insertBefore(nextActionWindow, document.getElementById("header_game").children[0]);
                 };
                 showNextActionWindow();
@@ -2380,12 +2396,13 @@
                 nextActionCounter = setInterval(function () {
                     nextAction.time = nextAction.time - 1000;
 
+                    const runningLabel = getRunningTaskLabel();
                     nextActionWindow.innerHTML = `
                         <span style="color: #fff;">${content.nextAction}: </span>
                         <span>${content[nextAction.name]}</span></br>
                         <span style="color: #fff;">${content.in}: </span>
                         <span>${formatTime(nextAction.time)}</span>`
-                        + ((window.tdmHealRunning || window.tdmHealScanRunning) ? `</br><span style="color: #ffd700; font-size: 12px;">Running: Auto Heal...</span>` : '');
+                        + (runningLabel ? `</br><span style="color: #ffd700; font-size: 12px;">Running: ${runningLabel}...</span>` : '');
 
                     if (nextAction.time <= 0) {
                         clearInterval(nextActionCounter);

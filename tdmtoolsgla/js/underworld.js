@@ -46,13 +46,16 @@
     }
 
     function runUnderworld() {
+        if (window.tdmScheduler && !window.tdmScheduler.isTopFrame()) {
+            return;
+        }
         if (!isUnderworldEnabled()) {
             return;
         }
         if (!isInUnderworld()) {
             return;
         }
-        if (window.tdmHealRunning || window.tdmHealScanRunning) {
+        if (window.tdmHealRunning || window.tdmHealScanRunning || (window.tdmScheduler && window.tdmScheduler.isLocalBusy())) {
             return;
         }
         if (getPlayerHpPercent() < 10) {

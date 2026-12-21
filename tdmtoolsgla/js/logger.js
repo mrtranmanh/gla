@@ -14,17 +14,26 @@
 
     function flushLogs() {
         flushTimer = null;
-        if (!pendingLines.length || !chrome?.storage?.local) return;
+        if (!pendingLines.length || !chrome?.runtime?.id || !chrome?.storage?.local) return;
 
         const batch = pendingLines.slice();
         pendingLines = [];
 
-        chrome.storage.local.get([STORAGE_KEY], function (res) {
-            const existing = Array.isArray(res && res[STORAGE_KEY]) ? res[STORAGE_KEY] : [];
-            const merged = existing.concat(batch);
-            const trimmed = merged.length > MAX_LOGS ? merged.slice(merged.length - MAX_LOGS) : merged;
-            chrome.storage.local.set({ [STORAGE_KEY]: trimmed });
-        });
+        try {
+            chrome.storage.local.get([STORAGE_KEY], function (res) {
+                if (!chrome?.runtime?.id || chrome.runtime.lastError) return;
+                const existing = Array.isArray(res && res[STORAGE_KEY]) ? res[STORAGE_KEY] : [];
+                const merged = existing.concat(batch);
+                const trimmed = merged.length > MAX_LOGS ? merged.slice(merged.length - MAX_LOGS) : merged;
+                try {
+                    chrome.storage.local.set({ [STORAGE_KEY]: trimmed });
+                } catch (e) {
+                    // ignore invalidated context
+                }
+            });
+        } catch (e) {
+            // ignore invalidated context
+        }
     }
 
     console.log = function (...args) {

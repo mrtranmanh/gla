@@ -1,6 +1,10 @@
 (function () {
     'use strict';
 
+    if (window.tdmScheduler && !window.tdmScheduler.isTopFrame()) {
+        return;
+    }
+
     const enableReloadpage = 1;
     if (enableReloadpage !== 1) {
         console.log('reloadpage khong hoat dong');
@@ -26,7 +30,7 @@
     });
 
     function isSafeToReload() {
-        if (window.tdmHealRunning || window.tdmHealScanRunning || window.tdmPackageRotationRunning) {
+        if (window.tdmHealRunning || window.tdmHealScanRunning || window.tdmPackageRotationRunning || (window.tdmScheduler && window.tdmScheduler.isLocalBusy())) {
             return false;
         }
         // Neu nguoi dung vua thao tac tay trong vong 20 giay: tam hoan reload

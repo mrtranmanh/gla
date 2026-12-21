@@ -1,6 +1,10 @@
 (function () {
     'use strict';
 
+    if (window.tdmScheduler && !window.tdmScheduler.isTopFrame()) {
+        return;
+    }
+
     const ENABLED_KEY = 'tdmGuildMarketAutoBuyEnabled';
     const MIN_PRICE_KEY = 'tdmGuildMarketAutoBuyMinPrice';
     const MAX_PRICE_KEY = 'tdmGuildMarketAutoBuyMaxPrice';
@@ -184,6 +188,9 @@
         const hasPending = getPendingPacks().length > 0;
         if (!hasPending && gold < minGold) {
             if (!silent) setStatus('Gold (' + formatGold(gold) + ') < Minimum gold (' + formatGold(minGold) + ').');
+            return false;
+        }
+        if (window.tdmScheduler && window.tdmScheduler.isBusy('guildMarket')) {
             return false;
         }
 
@@ -1285,7 +1292,14 @@
         }
 
         if (!isOldestSortPage()) {
+            if (window.tdmScheduler && window.tdmScheduler.isBusy('guildMarket')) {
+                return;
+            }
             window.location.href = buildGuildMarketUrl(1);
+            return;
+        }
+
+        if (window.tdmScheduler && !window.tdmScheduler.acquire('guildMarket', 120000)) {
             return;
         }
 
@@ -1402,6 +1416,9 @@
             }, 1000);
         } finally {
             isRunning = false;
+            if (window.tdmScheduler) {
+                window.tdmScheduler.release('guildMarket');
+            }
         }
     }
 
