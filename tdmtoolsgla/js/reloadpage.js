@@ -26,7 +26,7 @@
     });
 
     function isSafeToReload() {
-        if (window.tdmHealRunning || window.tdmHealScanRunning) {
+        if (window.tdmHealRunning || window.tdmHealScanRunning || window.tdmPackageRotationRunning) {
             return false;
         }
         // Neu nguoi dung vua thao tac tay trong vong 20 giay: tam hoan reload

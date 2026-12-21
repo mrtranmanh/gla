@@ -962,7 +962,7 @@
                         </div>
                         <div class="settingsHeaderSmall">${content.packageRotationInterval}</div>
                         <div class="settingsSubcontent">
-                            <input id="set_package_rotation_interval" class="settingsInput" type="number" min="5" step="1" value="${packageRotationInterval}">
+                            <input id="set_package_rotation_interval" class="settingsInput" type="number" min="1" step="1" value="${packageRotationInterval}">
                         </div>
                     </div>
                 </div>`;
@@ -1499,6 +1499,7 @@
         $('#do_package_rotation_true').click(function () {
             packageRotationEnabled = true;
             localStorage.setItem('tdmPackageRotationEnabled', 'true');
+            localStorage.removeItem('tdmPackageRotationNextRunAt');
             reloadSettings();
         });
         $('#do_package_rotation_false').click(function () {
@@ -1522,9 +1523,10 @@
         });
         $('#set_package_rotation_interval').on('change', function () {
             const val = parseInt($(this).val(), 10);
-            packageRotationInterval = !Number.isNaN(val) && val >= 5 ? String(val) : '30';
+            packageRotationInterval = !Number.isNaN(val) && val >= 1 ? String(val) : '30';
             $(this).val(packageRotationInterval);
             localStorage.setItem('tdmPackageRotationInterval', packageRotationInterval);
+            localStorage.removeItem('tdmPackageRotationNextRunAt');
         });
 
         setActiveButtons();
