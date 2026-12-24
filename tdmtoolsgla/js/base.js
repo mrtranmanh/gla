@@ -1781,6 +1781,14 @@
         const currentTime = new Date().getTime();
         const clickDelay = getRandomInt(900, 2400);
 
+        const liveHpRaw = ($("#header_values_hp_percent").first().text() || '').replace(/[^0-9]/gi, '');
+        if (liveHpRaw !== '') {
+            player.hp = Number(liveHpRaw);
+        }
+        if (player.hp >= healUnderHP) {
+            document.getElementById("lowHealth")?.remove();
+        }
+
         if (localStorage.getItem('tdmUnderworldEnabled') === 'true' && (window.location.href.includes('mod=underworld') || document.body.classList.contains('underworld') || document.querySelector('#submenu2 a[href*="mod=underworld"]'))) {
             return;
         }
@@ -1831,12 +1839,24 @@
         *   Use Food   *
         ***************/
 
-        if (player.hp < 10) {
+        if (player.hp < healUnderHP) {
+            const now = Date.now();
+            if (typeof window.tdmTriggerHeal === 'function' && now - (window._tdmLowHpHealTriedAt || 0) > 10000) {
+                window._tdmLowHpHealTriedAt = now;
+                console.log("Low health (<" + healUnderHP + "%), đang thử tự ăn food...");
+                window.tdmTriggerHeal().finally(function () {
+                    setTimeout(autoGo, 800);
+                });
+                return;
+            }
+
             console.log("Low health");
 
-            var lowHealthAlert = document.createElement("div");
-
             function showLowHealthAlert() {
+                if (document.getElementById("lowHealth")) {
+                    return;
+                }
+                var lowHealthAlert = document.createElement("div");
                 lowHealthAlert.setAttribute("id", "lowHealth")
                 lowHealthAlert.setAttribute("style", `
                     display: block;
@@ -1857,8 +1877,7 @@
                 document.getElementById("header_game").insertBefore(lowHealthAlert, document.getElementById("header_game").children[0]);
             };
             showLowHealthAlert();
-
-            // @TODO
+            setTimeout(autoGo, 30000);
         }
 
         /****************

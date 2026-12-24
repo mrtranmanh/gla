@@ -64,6 +64,24 @@ function heal() {
 
     startHealAndScan();
 
+    window.tdmTriggerHeal = async function () {
+        if (!enableHeal) {
+            return player.hp;
+        }
+        const liveHp = Number(document.getElementById("header_values_hp_percent")?.textContent?.trim()?.replace(/[^0-9]/g, '') || player.hp);
+        if (!Number.isNaN(liveHp)) {
+            player.hp = liveHp;
+        }
+        if (player.hp < underHP) {
+            try {
+                await autoHealViaAjax();
+            } catch (error) {
+                console.log('TDM Heal: Lỗi hồi máu qua ajax.php:', error);
+            }
+        }
+        return player.hp;
+    };
+
     function delay(ms) {
         return new Promise(function (resolve) {
             setTimeout(resolve, ms);
