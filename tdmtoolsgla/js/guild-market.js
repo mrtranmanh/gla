@@ -1408,7 +1408,7 @@
         } catch (error) {
             const errMsg = 'Loi Protect your gold: ' + (error.message || error);
             sessionStorage.setItem('tdmGuildMarketLastSummary', errMsg);
-            console.warn('TDM Protect Gold failed:', error && (error.stack || error));
+            console.log('TDM Protect Gold failed:', error && (error.stack || error));
             setStatus(errMsg);
             setCooldown();
             setTimeout(function () {

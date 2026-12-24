@@ -1367,7 +1367,7 @@
 
                 const moved = await moveGoldPackageToInventory(item);
                 if (!moved || moved.error) {
-                    console.warn('TDM pick gold: move package failed', moved);
+                    console.log('TDM pick gold: move package failed', moved);
                     finalStatus = `Loi lay gold: ${describeApiError(moved)}`;
                     setStatus(finalStatus);
                     continue;
@@ -1454,7 +1454,7 @@
                 });
 
                 if (!moved || moved.error) {
-                    console.warn('TDM pick food: move package failed', moved);
+                    console.log('TDM pick food: move package failed', moved);
                     finalStatus = `Loi lay food: ${describeApiError(moved)}`;
                     setStatus(finalStatus);
                     break;

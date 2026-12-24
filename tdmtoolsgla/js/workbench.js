@@ -137,7 +137,7 @@
     }
 
     function logGtsStatus(message, extra) {
-        console.warn('[TDM workbench] ' + message, Object.assign({
+        console.log('[TDM workbench] ' + message, Object.assign({
             hasGtsMain: Boolean(window.gts_main),
             hasWorkflow: Boolean(window.gts_main && window.gts_main.workflow),
             method: window.method,
@@ -160,7 +160,7 @@
                 }
             }
         } catch (error) {
-            console.warn('[TDM workbench]', error);
+            console.log('[TDM workbench]', error);
         }
 
         return null;

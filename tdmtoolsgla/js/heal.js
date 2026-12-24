@@ -46,7 +46,7 @@ function heal() {
                 try {
                     await autoHealViaAjax();
                 } catch (error) {
-                    console.warn('TDM Heal: Lỗi hồi máu qua ajax.php:', error);
+                    console.log('TDM Heal: Lỗi hồi máu qua ajax.php:', error);
                 }
             }
         } else {
@@ -652,7 +652,7 @@ function heal() {
             });
 
             if (moved && moved.error) {
-                console.warn('TDM Heal: Lỗi lấy food từ packages:', moved);
+                console.log('TDM Heal: Lỗi lấy food từ packages:', moved);
                 return;
             }
 
@@ -660,7 +660,7 @@ function heal() {
             console.log('TDM Heal: Đã lấy food từ packages vào tab 1.');
             return true;
         } catch (error) {
-            console.warn('TDM Heal: Lỗi refill food từ packages:', error);
+            console.log('TDM Heal: Lỗi refill food từ packages:', error);
             return false;
         }
     }
