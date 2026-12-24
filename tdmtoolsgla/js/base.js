@@ -1785,7 +1785,7 @@
         if (liveHpRaw !== '') {
             player.hp = Number(liveHpRaw);
         }
-        if (player.hp >= healUnderHP) {
+        if (player.hp >= 10) {
             document.getElementById("lowHealth")?.remove();
         }
 
@@ -1839,11 +1839,11 @@
         *   Use Food   *
         ***************/
 
-        if (player.hp < healUnderHP) {
+        if (player.hp < 10) {
             const now = Date.now();
             if (typeof window.tdmTriggerHeal === 'function' && now - (window._tdmLowHpHealTriedAt || 0) > 10000) {
                 window._tdmLowHpHealTriedAt = now;
-                console.log("Low health (<" + healUnderHP + "%), đang thử tự ăn food...");
+                console.log("Low health (<10%), đang thử tự ăn food...");
                 window.tdmTriggerHeal().finally(function () {
                     setTimeout(autoGo, 800);
                 });
