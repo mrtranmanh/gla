@@ -11,8 +11,6 @@
         return;
     }
 
-    console.log('reloadpage co hoat dong');
-
     // Thoi gian toi da cho phep trang dung yen: 3 phut
     const STUCK_TIMEOUT_MS = 3 * 60 * 1000;
     // Chu ky kiem tra: moi 15 giay

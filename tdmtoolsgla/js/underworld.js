@@ -1,6 +1,5 @@
 (function () {
     'use strict';
-    console.log('[TDM Underworld] init');
 
     function isUnderworldEnabled() {
         return localStorage.getItem('tdmUnderworldEnabled') === 'true'

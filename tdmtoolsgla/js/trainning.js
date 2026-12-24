@@ -63,6 +63,4 @@ if (autoGoActive && enableTrainning == 1) {
             }
         }
     }
-} else {
-    console.log('Trainning khong hoat dong');
 }

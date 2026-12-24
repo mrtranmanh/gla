@@ -507,7 +507,6 @@
         }
     }
 
-    console.log('[TDM PackageRotation] init');
     setTimeout(runPackageRotation, 3000);
     setInterval(runPackageRotation, 60000);
 })();

@@ -4,7 +4,6 @@ const shouldEnableSearchItem = enableSearchItem === 1 ? true : false;
 if (sessionStorage.getItem('autoGoActive') !== 'true') {
     console.log('SearchItem khong chay vi Auto GO dang tat');
 } else if (shouldEnableSearchItem) {
-    console.log('SearchItem co hoat dong');
 
     const dialog = document.querySelector('#blackoutDialog');
     const searchType = {

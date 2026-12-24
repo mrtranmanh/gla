@@ -7,7 +7,6 @@
     const autoGoActive = sessionStorage.getItem('autoGoActive') === 'true';
 
     if (!autoGoActive || !auctionEnabled || !window.location.href.includes('mod=auction')) {
-        console.log('Auction khong hoat dong');
         return;
     }
 
