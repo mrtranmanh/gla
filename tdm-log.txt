@@ -1,0 +1,500 @@
+[13:12:12] [TDM Underworld] init
+[13:12:13] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:13] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:12:13] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:12:13] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:12:13] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:12:13] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:12:13] TDM Heal: Vừa quét market tìm food, còn 573s trước khi thử lại.
+[13:12:15] reloadpage co hoat dong
+[13:12:15] Trainning khong hoat dong
+[13:12:15] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:15] Auction khong hoat dong
+[13:12:15] SearchItem co hoat dong
+[13:12:15] TDM Guild Market: Dang tam nghi Protect your gold, con 141s.
+[13:12:15] [TDM PackageRotation] init
+[13:12:15] [TDM Underworld] init
+[13:12:16] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:16] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:12:16] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:12:16] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:12:17] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:12:17] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:12:17] TDM Heal: Vừa quét market tìm food, còn 570s trước khi thử lại.
+[13:12:19] [TDM PackageRotation] Dang tam nghi, con 107s.
+[13:12:20] reloadpage co hoat dong
+[13:12:20] Trainning khong hoat dong
+[13:12:20] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:20] Auction khong hoat dong
+[13:12:20] SearchItem co hoat dong
+[13:12:20] TDM Guild Market: Dang tam nghi Protect your gold, con 136s.
+[13:12:20] [TDM PackageRotation] init
+[13:12:20] [TDM Underworld] init
+[13:12:21] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:21] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:12:21] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:12:21] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:12:22] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:12:22] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:12:22] TDM Heal: Vừa quét market tìm food, còn 565s trước khi thử lại.
+[13:12:23] [TDM PackageRotation] Dang tam nghi, con 103s.
+[13:12:25] reloadpage co hoat dong
+[13:12:25] Trainning khong hoat dong
+[13:12:25] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:25] Auction khong hoat dong
+[13:12:25] SearchItem co hoat dong
+[13:12:25] TDM Guild Market: Dang tam nghi Protect your gold, con 132s.
+[13:12:25] [TDM PackageRotation] init
+[13:12:25] [TDM Underworld] init
+[13:12:25] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:25] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:12:25] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:12:25] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:12:26] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:12:26] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:12:26] TDM Heal: Vừa quét market tìm food, còn 561s trước khi thử lại.
+[13:12:29] [TDM PackageRotation] Dang tam nghi, con 98s.
+[13:12:33] reloadpage co hoat dong
+[13:12:33] Trainning khong hoat dong
+[13:12:33] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:33] Auction khong hoat dong
+[13:12:33] SearchItem co hoat dong
+[13:12:33] TDM Guild Market: Dang tam nghi Protect your gold, con 123s.
+[13:12:33] [TDM PackageRotation] init
+[13:12:33] [TDM Underworld] init
+[13:12:34] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:35] TDM Heal: Đã lấy food từ packages vào tab 1.
+[13:12:36] ✅ Đã ăn food qua ajax.php từ túi 512, HP hiện tại: 43%
+[13:12:36] TDM Heal: Vừa quét shop tìm food, còn 591s trước khi thử lại.
+[13:12:36] TDM Heal: Vừa quét market tìm food, còn 551s trước khi thử lại.
+[13:12:37] [TDM PackageRotation] Dang tam nghi, con 89s.
+[13:12:37] reloadpage co hoat dong
+[13:12:37] Trainning khong hoat dong
+[13:12:37] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:37] TDM Heal: Vừa quét shop tìm food, còn 589s trước khi thử lại.
+[13:12:37] TDM Heal: Vừa quét market tìm food, còn 549s trước khi thử lại.
+[13:12:37] Auction khong hoat dong
+[13:12:37] SearchItem co hoat dong
+[13:12:37] TDM Guild Market: Dang tam nghi Protect your gold, con 119s.
+[13:12:37] [TDM PackageRotation] init
+[13:12:37] [TDM Underworld] init
+[13:12:40] reloadpage co hoat dong
+[13:12:40] Trainning khong hoat dong
+[13:12:40] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:40] TDM Heal: Vừa quét shop tìm food, còn 586s trước khi thử lại.
+[13:12:40] TDM Heal: Vừa quét market tìm food, còn 546s trước khi thử lại.
+[13:12:40] Auction khong hoat dong
+[13:12:40] SearchItem co hoat dong
+[13:12:40] TDM Guild Market: Dang tam nghi Protect your gold, con 116s.
+[13:12:40] [TDM PackageRotation] init
+[13:12:40] [TDM Underworld] init
+[13:12:43] reloadpage co hoat dong
+[13:12:43] Trainning khong hoat dong
+[13:12:43] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:43] TDM Heal: Vừa quét shop tìm food, còn 583s trước khi thử lại.
+[13:12:43] TDM Heal: Vừa quét market tìm food, còn 543s trước khi thử lại.
+[13:12:43] Auction khong hoat dong
+[13:12:43] SearchItem co hoat dong
+[13:12:43] TDM Guild Market: Dang tam nghi Protect your gold, con 113s.
+[13:12:43] [TDM PackageRotation] init
+[13:12:43] [TDM Underworld] init
+[13:12:47] [TDM PackageRotation] Dang tam nghi, con 79s.
+[13:12:48] reloadpage co hoat dong
+[13:12:48] Trainning khong hoat dong
+[13:12:48] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:48] Auction khong hoat dong
+[13:12:48] SearchItem co hoat dong
+[13:12:48] TDM Guild Market: Dang tam nghi Protect your gold, con 109s.
+[13:12:48] [TDM PackageRotation] init
+[13:12:48] [TDM Underworld] init
+[13:12:49] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:49] TDM Heal: Lỗi refill food từ packages: Failed to fetch
+[13:12:49] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:12:49] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:12:52] [TDM PackageRotation] Dang tam nghi, con 74s.
+[13:12:54] reloadpage co hoat dong
+[13:12:54] Trainning khong hoat dong
+[13:12:54] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:54] Auction khong hoat dong
+[13:12:54] SearchItem co hoat dong
+[13:12:54] TDM Guild Market: Dang tam nghi Protect your gold, con 103s.
+[13:12:54] [TDM PackageRotation] init
+[13:12:54] [TDM Underworld] init
+[13:12:54] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:54] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:12:54] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:12:54] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:12:55] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:12:55] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:12:55] TDM Heal: Vừa quét market tìm food, còn 532s trước khi thử lại.
+[13:12:57] reloadpage co hoat dong
+[13:12:57] Trainning khong hoat dong
+[13:12:57] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:12:57] Auction khong hoat dong
+[13:12:57] SearchItem co hoat dong
+[13:12:57] TDM Guild Market: Dang tam nghi Protect your gold, con 100s.
+[13:12:57] [TDM PackageRotation] init
+[13:12:57] [TDM Underworld] init
+[13:12:57] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:12:57] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:12:57] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:12:57] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:12:58] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:12:58] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:12:58] TDM Heal: Vừa quét market tìm food, còn 529s trước khi thử lại.
+[13:13:00] reloadpage co hoat dong
+[13:13:00] Trainning khong hoat dong
+[13:13:00] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:00] Auction khong hoat dong
+[13:13:00] SearchItem co hoat dong
+[13:13:00] TDM Guild Market: Dang tam nghi Protect your gold, con 96s.
+[13:13:00] [TDM PackageRotation] init
+[13:13:00] [TDM Underworld] init
+[13:13:01] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:01] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:01] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:01] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:02] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:02] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:02] TDM Heal: Vừa quét market tìm food, còn 525s trước khi thử lại.
+[13:13:04] reloadpage co hoat dong
+[13:13:04] Trainning khong hoat dong
+[13:13:04] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:04] Auction khong hoat dong
+[13:13:04] SearchItem co hoat dong
+[13:13:04] TDM Guild Market: Dang tam nghi Protect your gold, con 93s.
+[13:13:04] [TDM PackageRotation] init
+[13:13:04] [TDM Underworld] init
+[13:13:05] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:05] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:05] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:05] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:06] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:06] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:06] TDM Heal: Vừa quét market tìm food, còn 521s trước khi thử lại.
+[13:13:08] reloadpage co hoat dong
+[13:13:08] Trainning khong hoat dong
+[13:13:08] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:08] Auction khong hoat dong
+[13:13:08] SearchItem co hoat dong
+[13:13:08] TDM Guild Market: Dang tam nghi Protect your gold, con 88s.
+[13:13:08] [TDM PackageRotation] init
+[13:13:08] [TDM Underworld] init
+[13:13:09] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:09] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:09] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:09] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:10] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:10] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:10] TDM Heal: Vừa quét market tìm food, còn 517s trước khi thử lại.
+[13:13:13] reloadpage co hoat dong
+[13:13:13] Trainning khong hoat dong
+[13:13:13] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:13] Auction khong hoat dong
+[13:13:13] SearchItem co hoat dong
+[13:13:13] TDM Guild Market: Dang tam nghi Protect your gold, con 84s.
+[13:13:13] [TDM PackageRotation] init
+[13:13:13] [TDM Underworld] init
+[13:13:13] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:13] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:13] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:13] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:15] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:15] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:15] TDM Heal: Vừa quét market tìm food, còn 512s trước khi thử lại.
+[13:13:17] [TDM PackageRotation] Dang tam nghi, con 49s.
+[13:13:21] reloadpage co hoat dong
+[13:13:21] Trainning khong hoat dong
+[13:13:21] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:21] Auction khong hoat dong
+[13:13:21] SearchItem co hoat dong
+[13:13:21] TDM Guild Market: Dang tam nghi Protect your gold, con 75s.
+[13:13:21] [TDM PackageRotation] init
+[13:13:21] [TDM Underworld] init
+[13:13:22] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:22] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:22] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:22] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:23] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:23] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:23] TDM Heal: Vừa quét market tìm food, còn 504s trước khi thử lại.
+[13:13:24] [TDM PackageRotation] Dang tam nghi, con 42s.
+[13:13:26] reloadpage co hoat dong
+[13:13:26] Trainning khong hoat dong
+[13:13:26] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:26] Auction khong hoat dong
+[13:13:26] SearchItem co hoat dong
+[13:13:26] TDM Guild Market: Dang tam nghi Protect your gold, con 71s.
+[13:13:26] [TDM PackageRotation] init
+[13:13:26] [TDM Underworld] init
+[13:13:26] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:26] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:26] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:26] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:28] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:28] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:28] TDM Heal: Vừa quét market tìm food, còn 499s trước khi thử lại.
+[13:13:30] [TDM PackageRotation] Dang tam nghi, con 36s.
+[13:13:32] reloadpage co hoat dong
+[13:13:32] Trainning khong hoat dong
+[13:13:32] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:32] Auction khong hoat dong
+[13:13:32] SearchItem co hoat dong
+[13:13:32] TDM Guild Market: Dang tam nghi Protect your gold, con 65s.
+[13:13:32] [TDM PackageRotation] init
+[13:13:32] [TDM Underworld] init
+[13:13:32] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:32] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:32] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:32] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:33] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:33] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:33] TDM Heal: Vừa quét market tìm food, còn 494s trước khi thử lại.
+[13:13:37] reloadpage co hoat dong
+[13:13:37] Trainning khong hoat dong
+[13:13:37] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:37] Auction khong hoat dong
+[13:13:37] SearchItem co hoat dong
+[13:13:37] TDM Guild Market: Dang tam nghi Protect your gold, con 60s.
+[13:13:37] [TDM PackageRotation] init
+[13:13:37] [TDM Underworld] init
+[13:13:37] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:37] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:37] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:37] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:38] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:38] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:38] TDM Heal: Vừa quét market tìm food, còn 488s trước khi thử lại.
+[13:13:41] [TDM PackageRotation] Dang tam nghi, con 25s.
+[13:13:44] reloadpage co hoat dong
+[13:13:44] Trainning khong hoat dong
+[13:13:44] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:44] Auction khong hoat dong
+[13:13:44] SearchItem co hoat dong
+[13:13:44] TDM Guild Market: Dang tam nghi Protect your gold, con 53s.
+[13:13:44] [TDM PackageRotation] init
+[13:13:44] [TDM Underworld] init
+[13:13:44] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:44] TDM Heal: Vừa kiểm tra packages, chờ thêm trước khi thử lại.
+[13:13:44] TDM Heal: Thử mua thức ăn ở cửa hàng General goods vào tab 1.
+[13:13:44] TDM Heal: Bắt đầu quét cửa hàng General goods tìm food...
+[13:13:45] TDM Heal: Không tìm thấy food hợp lệ trong cửa hàng General goods.
+[13:13:45] TDM Heal: Vừa quét shop tìm food, còn 600s trước khi thử lại.
+[13:13:45] TDM Heal: Vừa quét market tìm food, còn 482s trước khi thử lại.
+[13:13:48] reloadpage co hoat dong
+[13:13:48] Trainning khong hoat dong
+[13:13:48] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:48] Auction khong hoat dong
+[13:13:48] SearchItem co hoat dong
+[13:13:48] TDM Guild Market: Dang tam nghi Protect your gold, con 49s.
+[13:13:48] [TDM PackageRotation] init
+[13:13:48] [TDM Underworld] init
+[13:13:49] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:13:50] TDM Heal: Đã lấy food từ packages vào tab 1.
+[13:13:51] ✅ Đã ăn food qua ajax.php từ túi 512, HP hiện tại: 62%
+[13:13:51] TDM Heal: Vừa quét shop tìm food, còn 595s trước khi thử lại.
+[13:13:51] TDM Heal: Vừa quét market tìm food, còn 476s trước khi thử lại.
+[13:13:52] [TDM PackageRotation] Dang tam nghi, con 15s.
+[13:13:56] reloadpage co hoat dong
+[13:13:56] Trainning khong hoat dong
+[13:13:56] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:13:56] TDM Heal: Vừa quét shop tìm food, còn 590s trước khi thử lại.
+[13:13:56] TDM Heal: Vừa quét market tìm food, còn 471s trước khi thử lại.
+[13:13:56] Auction khong hoat dong
+[13:13:56] SearchItem co hoat dong
+[13:13:56] TDM Guild Market: Dang tam nghi Protect your gold, con 41s.
+[13:13:56] [TDM PackageRotation] init
+[13:13:56] [TDM Underworld] init
+[13:14:00] reloadpage co hoat dong
+[13:14:00] Trainning khong hoat dong
+[13:14:00] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:00] TDM Heal: Vừa quét shop tìm food, còn 586s trước khi thử lại.
+[13:14:00] TDM Heal: Vừa quét market tìm food, còn 467s trước khi thử lại.
+[13:14:00] Auction khong hoat dong
+[13:14:00] SearchItem co hoat dong
+[13:14:00] TDM Guild Market: Dang tam nghi Protect your gold, con 37s.
+[13:14:00] [TDM PackageRotation] init
+[13:14:00] [TDM Underworld] init
+[13:14:03] reloadpage co hoat dong
+[13:14:03] Trainning khong hoat dong
+[13:14:03] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:03] TDM Heal: Vừa quét shop tìm food, còn 582s trước khi thử lại.
+[13:14:03] TDM Heal: Vừa quét market tìm food, còn 463s trước khi thử lại.
+[13:14:03] Auction khong hoat dong
+[13:14:03] SearchItem co hoat dong
+[13:14:03] TDM Guild Market: Dang tam nghi Protect your gold, con 33s.
+[13:14:03] [TDM PackageRotation] init
+[13:14:03] [TDM Underworld] init
+[13:14:07] reloadpage co hoat dong
+[13:14:07] Trainning khong hoat dong
+[13:14:07] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:07] TDM Heal: Vừa quét shop tìm food, còn 579s trước khi thử lại.
+[13:14:07] TDM Heal: Vừa quét market tìm food, còn 460s trước khi thử lại.
+[13:14:07] Auction khong hoat dong
+[13:14:07] SearchItem co hoat dong
+[13:14:07] TDM Guild Market: Dang tam nghi Protect your gold, con 30s.
+[13:14:07] [TDM PackageRotation] init
+[13:14:07] [TDM Underworld] init
+[13:14:10] [TDM PackageRotation] Bat dau quet package (het han <= 1 ngay)...
+[13:14:11] reloadpage co hoat dong
+[13:14:11] Trainning khong hoat dong
+[13:14:11] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:11] Auction khong hoat dong
+[13:14:11] SearchItem co hoat dong
+[13:14:11] TDM Guild Market: Dang tam nghi Protect your gold, con 26s.
+[13:14:11] [TDM PackageRotation] init
+[13:14:11] [TDM Underworld] init
+[13:14:12] [TDM PackageRotation] Khong co vat pham nao can lam moi.
+[13:14:15] reloadpage co hoat dong
+[13:14:15] Trainning khong hoat dong
+[13:14:15] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:15] TDM Heal: Vừa quét shop tìm food, còn 570s trước khi thử lại.
+[13:14:15] TDM Heal: Vừa quét market tìm food, còn 451s trước khi thử lại.
+[13:14:15] Auction khong hoat dong
+[13:14:15] SearchItem co hoat dong
+[13:14:15] TDM Guild Market: Dang tam nghi Protect your gold, con 21s.
+[13:14:15] [TDM PackageRotation] init
+[13:14:15] [TDM Underworld] init
+[13:14:19] reloadpage co hoat dong
+[13:14:19] Trainning khong hoat dong
+[13:14:19] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:19] TDM Heal: Vừa quét shop tìm food, còn 566s trước khi thử lại.
+[13:14:19] TDM Heal: Vừa quét market tìm food, còn 447s trước khi thử lại.
+[13:14:19] Auction khong hoat dong
+[13:14:19] SearchItem co hoat dong
+[13:14:19] TDM Guild Market: Dang tam nghi Protect your gold, con 17s.
+[13:14:19] [TDM PackageRotation] init
+[13:14:19] [TDM Underworld] init
+[13:14:23] reloadpage co hoat dong
+[13:14:23] Trainning khong hoat dong
+[13:14:23] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:23] TDM Heal: Vừa quét shop tìm food, còn 563s trước khi thử lại.
+[13:14:23] TDM Heal: Vừa quét market tìm food, còn 444s trước khi thử lại.
+[13:14:23] Auction khong hoat dong
+[13:14:23] SearchItem co hoat dong
+[13:14:23] TDM Guild Market: Dang tam nghi Protect your gold, con 14s.
+[13:14:23] [TDM PackageRotation] init
+[13:14:23] [TDM Underworld] init
+[13:14:27] [TDM PackageRotation] Dang tam nghi, con 1786s.
+[13:14:32] reloadpage co hoat dong
+[13:14:32] Trainning khong hoat dong
+[13:14:32] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:32] TDM Heal: Vừa quét shop tìm food, còn 553s trước khi thử lại.
+[13:14:32] TDM Heal: Vừa quét market tìm food, còn 434s trước khi thử lại.
+[13:14:32] Auction khong hoat dong
+[13:14:32] SearchItem co hoat dong
+[13:14:32] TDM Guild Market: Dang tam nghi Protect your gold, con 4s.
+[13:14:32] [TDM PackageRotation] init
+[13:14:32] [TDM Underworld] init
+[13:14:36] reloadpage co hoat dong
+[13:14:36] Trainning khong hoat dong
+[13:14:36] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:36] TDM Heal: Vừa quét shop tìm food, còn 549s trước khi thử lại.
+[13:14:36] TDM Heal: Vừa quét market tìm food, còn 431s trước khi thử lại.
+[13:14:36] Auction khong hoat dong
+[13:14:36] SearchItem co hoat dong
+[13:14:36] TDM Guild Market: Dang tam nghi Protect your gold, con 1s.
+[13:14:36] [TDM PackageRotation] init
+[13:14:36] [TDM Underworld] init
+[13:14:43] reloadpage co hoat dong
+[13:14:43] Trainning khong hoat dong
+[13:14:43] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:43] TDM Heal: Vừa quét shop tìm food, còn 543s trước khi thử lại.
+[13:14:43] TDM Heal: Vừa quét market tìm food, còn 424s trước khi thử lại.
+[13:14:43] Auction khong hoat dong
+[13:14:43] SearchItem co hoat dong
+[13:14:43] [TDM PackageRotation] init
+[13:14:43] [TDM Underworld] init
+[13:14:44] TDM Protect Gold: pause Auto Go tren guildMarket de mua/ban.
+[13:14:44] reloadpage co hoat dong
+[13:14:44] Trainning khong hoat dong
+[13:14:44] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:14:44] TDM Heal: Vừa quét shop tìm food, còn 541s trước khi thử lại.
+[13:14:44] TDM Heal: Vừa quét market tìm food, còn 423s trước khi thử lại.
+[13:14:44] Auction khong hoat dong
+[13:14:44] SearchItem co hoat dong
+[13:14:44] [TDM PackageRotation] init
+[13:14:44] [TDM Underworld] init
+[13:14:47] TDM Guild Market: Dang mua buyid 33842108 (page 2) gia 300.000...
+[13:14:48] [TDM PackageRotation] Dang tam nghi, con 1765s.
+[13:14:48] TDM Guild Market: Mua buyid 33842108 khong thanh cong (co the da co nguoi mua truoc).
+[13:14:48] TDM Guild Market: Dang mua buyid 33842129 (page 2) gia 100.000...
+[13:14:50] TDM Guild Market: Da mua buyid 33842129, dang ban lai 24h gia 100.000...
+[13:14:50] TDM Guild Market: Khong thay item trong inventory, dang tim trong Packages...
+[13:14:50] TDM Guild Market: Tim thay package moi khop item o page 1, container 314038189.
+[13:14:51] TDM Guild Market: Dang POST dang ban sellid 241189974 gia 100.000...
+[13:14:52] TDM Guild Market: Dang mua buyid 33842130 (page 2) gia 100.000...
+[13:14:53] TDM Guild Market: Da mua buyid 33842130, dang ban lai 24h gia 100.000...
+[13:14:53] TDM Guild Market: Khong thay item trong inventory, dang tim trong Packages...
+[13:14:58] TDM Guild Market: Tim thay package moi khop item o page 1, container 314038192.
+[13:14:59] TDM Guild Market: Dang POST dang ban sellid 241189976 gia 100.000...
+[13:15:00] TDM Guild Market: Da ban lai 0 mon do va mua moi 2 mon, tong chi 208.000. Dang reload...
+[13:15:02] TDM Protect Gold: pause Auto Go tren guildMarket de mua/ban.
+[13:15:02] reloadpage co hoat dong
+[13:15:02] Trainning khong hoat dong
+[13:15:02] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:15:02] TDM Heal: Vừa quét shop tìm food, còn 523s trước khi thử lại.
+[13:15:02] TDM Heal: Vừa quét market tìm food, còn 404s trước khi thử lại.
+[13:15:02] Auction khong hoat dong
+[13:15:02] SearchItem co hoat dong
+[13:15:02] [TDM PackageRotation] init
+[13:15:02] [TDM Underworld] init
+[13:15:05] TDM Guild Market: Dang mua buyid 33842135 (page 2) gia 100.000...
+[13:15:06] [TDM PackageRotation] Dang tam nghi, con 1747s.
+[13:15:06] TDM Guild Market: Mua buyid 33842135 khong thanh cong (co the da co nguoi mua truoc).
+[13:15:06] TDM Guild Market: Dang mua buyid 33842136 (page 2) gia 100.000...
+[13:15:07] TDM Guild Market: Mua buyid 33842136 khong thanh cong (co the da co nguoi mua truoc).
+[13:15:08] TDM Guild Market: Khong co mon phu hop (100.000-1.000.000, gold=192.722). p1:20items/0ok; sample[id=33842048,type=9,price=15 | id=33837924,type=9,price=5000000 | id=33837926,type=9,price=5000000 | id=33837928,type=9,price=5000000 | id=33837968,type=9,price=5000000]; p2:13items/2ok; p3:0items Tam nghi 3 phut.
+[13:15:09] [TDM PackageRotation] Dang tam nghi, con 1743s.
+[13:15:10] reloadpage co hoat dong
+[13:15:10] Trainning khong hoat dong
+[13:15:10] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:15:10] TDM Heal: Vừa quét shop tìm food, còn 516s trước khi thử lại.
+[13:15:10] TDM Heal: Vừa quét market tìm food, còn 397s trước khi thử lại.
+[13:15:10] Auction khong hoat dong
+[13:15:10] SearchItem co hoat dong
+[13:15:10] [TDM PackageRotation] init
+[13:15:10] [TDM Underworld] init
+[13:15:11] TDM Guild Market: Dang tam nghi, con 178s. Ly do truoc do: Khong co mon phu hop (100.000-1.000.000, gold=192.722). p1:20items/0ok; sample[id=33842048,type=9,price=15 | id=33837924,type=9,price=5000000 | id=33837926,type=9,price=5000000 | id=33837928,type=9,price=5000000 | id=33837968,type=9,price=5000000]; p2:13items/2ok; p3:0items
+[13:15:12] reloadpage co hoat dong
+[13:15:12] Trainning khong hoat dong
+[13:15:12] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:15:12] TDM Heal: Vừa quét shop tìm food, còn 513s trước khi thử lại.
+[13:15:12] TDM Heal: Vừa quét market tìm food, còn 394s trước khi thử lại.
+[13:15:12] Auction khong hoat dong
+[13:15:12] SearchItem co hoat dong
+[13:15:12] TDM Guild Market: Dang tam nghi Protect your gold, con 176s.
+[13:15:12] [TDM PackageRotation] init
+[13:15:12] [TDM Underworld] init
+[13:15:15] reloadpage co hoat dong
+[13:15:15] Trainning khong hoat dong
+[13:15:15] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:15:15] Auction khong hoat dong
+[13:15:15] SearchItem co hoat dong
+[13:15:15] TDM Guild Market: Dang tam nghi Protect your gold, con 174s.
+[13:15:15] [TDM PackageRotation] init
+[13:15:15] [TDM Underworld] init
+[13:15:15] ❌ Không có food ở các tab đã chọn. Thử lấy food từ packages vào tab 1.
+[13:15:17] reloadpage co hoat dong
+[13:15:17] Trainning khong hoat dong
+[13:15:17] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:15:17] Auction khong hoat dong
+[13:15:17] SearchItem co hoat dong
+[13:15:17] TDM Guild Market: Dang tam nghi Protect your gold, con 171s.
+[13:15:17] [TDM PackageRotation] init
+[13:15:17] [TDM Underworld] init
+[13:15:18] ✅ Đã ăn food qua ajax.php từ túi 512, HP hiện tại: 52%
+[13:15:18] TDM Heal: Vừa quét shop tìm food, còn 508s trước khi thử lại.
+[13:15:18] TDM Heal: Vừa quét market tìm food, còn 389s trước khi thử lại.
+[13:15:21] reloadpage co hoat dong
+[13:15:21] Trainning khong hoat dong
+[13:15:21] Heal đã được bật tại HP dưới: 40, tabs: 1
+[13:15:21] TDM Heal: Vừa quét shop tìm food, còn 505s trước khi thử lại.
+[13:15:21] TDM Heal: Vừa quét market tìm food, còn 386s trước khi thử lại.
+[13:15:21] Auction khong hoat dong
+[13:15:21] SearchItem co hoat dong
+[13:15:21] SearchItem: Phat hien dialog (inUnderworld=false) | back="Return to Safety", quick="Quick Search", thorough="Thorough Search"
+[13:15:21] SearchItem: Bam THOROUGH -> "Thorough Search"
+[13:15:21] TDM Guild Market: Dang tam nghi Protect your gold, con 168s.
+[13:15:21] [TDM PackageRotation] init
+[13:15:21] [TDM Underworld] init
