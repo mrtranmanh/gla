@@ -349,7 +349,23 @@
         if (!SMELTABLE_ITEM_TYPES.has(itemType)) {
             return false;
         }
-        const quality = String(el.dataset.quality !== undefined ? el.dataset.quality : '-1');
+        let quality = el.dataset.quality !== undefined ? String(el.dataset.quality).trim() : '';
+        if (!quality) {
+            if (el.classList.contains('item-i-red')) quality = '4';
+            else if (el.classList.contains('item-i-orange')) quality = '3';
+            else if (el.classList.contains('item-i-purple')) quality = '2';
+            else if (el.classList.contains('item-i-blue')) quality = '1';
+            else if (el.classList.contains('item-i-green')) quality = '0';
+            else {
+                const tt = (el.getAttribute('data-tooltip') || '').toLowerCase();
+                if (tt.includes('red') || tt.includes('#ff0000')) quality = '4';
+                else if (tt.includes('orange') || tt.includes('#ff6a00')) quality = '3';
+                else if (tt.includes('purple') || tt.includes('#e303e0')) quality = '2';
+                else if (tt.includes('blue') || tt.includes('#5159f7')) quality = '1';
+                else if (tt.includes('lime') || tt.includes('green')) quality = '0';
+                else quality = '-1';
+            }
+        }
         if (allowedQualities.size > 0 && !allowedQualities.has(quality)) {
             return false;
         }
@@ -528,9 +544,16 @@
     }
 
     async function runSmelter() {
-        if (isRunning || !isSmelterEnabled() || shouldSkipBySchedule()) {
+        if (isRunning || !isSmelterEnabled()) {
             return;
         }
+        if (shouldSkipBySchedule()) {
+            const nextTry = Number(sessionStorage.getItem(NEXT_TRY_KEY) || '0');
+            const remain = Math.max(1, Math.ceil((nextTry - Date.now()) / 1000));
+            console.log('[TDM Smelter] Dang tam nghi, con ' + remain + 's.');
+            return;
+        }
+        console.log('[TDM Smelter] Dang kiem tra lo...');
         if (window.tdmScheduler && !window.tdmScheduler.acquire('smelter', 90000)) {
             return;
         }
@@ -579,8 +602,22 @@
                 const candidates = await findCandidates(allowedQualities, bagGridCache);
 
                 if (!candidates.length) {
-                    console.log('[TDM Smelter] Khong tim thay do phu hop de nau, tam nghi 3 phut.');
-                    setNextTry(180000);
+                    const retrySec = Math.max(15, parseInt(localStorage.getItem('tdmSmelterRetrySeconds') || '180', 10) || 180);
+                    const bagsDbg = getConfiguredBagNumbers().join(',') || 'Packages';
+                    const qualDbg = Array.from(allowedQualities).join(',');
+                    let dbgItems = 0;
+                    let firstDbg = '';
+                    bagGridCache.forEach(function (st) {
+                        if (st && st.items) {
+                            dbgItems += st.items.length;
+                            if (!firstDbg && st.items[0] && st.items[0].element) {
+                                const el = st.items[0].element;
+                                firstDbg = `basis=${el.dataset.basis || ''},q=${el.dataset.quality},cls=${el.className}`;
+                            }
+                        }
+                    });
+                    console.log('[TDM Smelter] Khong tim thay do phu hop de nau (bags=' + bagsDbg + ', bagItems=' + dbgItems + ', qualities=' + qualDbg + ', first=' + firstDbg + '), tam nghi ' + retrySec + 's.');
+                    setNextTry(retrySec * 1000);
                 } else {
                     let candidateIdx = 0;
                     for (const slot of openSlots) {

@@ -333,6 +333,9 @@
     let smelterStoreHorreum = localStorage.getItem('tdmSmelterStoreHorreum') !== null
         ? localStorage.getItem('tdmSmelterStoreHorreum') === 'true'
         : true;
+    let smelterRetrySeconds = localStorage.getItem('tdmSmelterRetrySeconds') !== null
+        ? localStorage.getItem('tdmSmelterRetrySeconds')
+        : '180';
     const smelterQualityOptions = [
         { key: '-1', label: 'White' },
         { key: '0', label: 'Green' },
@@ -444,6 +447,7 @@
         smelterBags: 'Inventories (empty = Packages)',
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
+        smelterRetrySeconds: 'Retry delay (seconds)',
         packageRotation: 'Package Rotation',
         autoSell: 'Auto Sell',
         autoSellBags: 'Sell from bags (empty = Packages)',
@@ -512,6 +516,7 @@
         smelterBags: 'Inventories (empty = Packages)',
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
+        smelterRetrySeconds: 'Retry delay (seconds)',
         packageRotation: 'Package Rotation',
         autoSell: 'Auto Sell',
         autoSellBags: 'Sell from bags (empty = Packages)',
@@ -580,6 +585,7 @@
         smelterBags: 'Inventories (empty = Packages)',
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
+        smelterRetrySeconds: 'Retry delay (seconds)',
         packageRotation: 'Package Rotation',
         autoSell: 'Auto Sell',
         autoSellBags: 'Sell from bags (empty = Packages)',
@@ -649,6 +655,7 @@
         smelterBags: 'Túi đồ nấu (trống = quét Packages)',
         smelterQualities: 'Phẩm chất đồ nấu',
         smelterStoreHorreum: 'Tự cất nguyên liệu vào Horreum',
+        smelterRetrySeconds: 'Thời gian chờ quét lại (giây)',
         packageRotation: 'Làm mới Package',
         autoSell: 'Tự bán đồ (Shop)',
         autoSellBags: 'Bán từ túi (trống = Packages)',
@@ -1026,6 +1033,10 @@
                         <div class="settingsSubcontent">
                             <div id="do_smelter_horreum_true" class="settingsButton">${content.yes}</div>
                             <div id="do_smelter_horreum_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.smelterRetrySeconds}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_smelter_retry_seconds" class="settingsInput" type="number" min="15" step="5" value="${smelterRetrySeconds}">
                         </div>
                     </div>
 
@@ -1571,6 +1582,12 @@
 
         $("#do_smelter_horreum_true").click(function () { setSmelterStoreHorreum(true) });
         $("#do_smelter_horreum_false").click(function () { setSmelterStoreHorreum(false) });
+        $("#set_smelter_retry_seconds").on("change", function () {
+            const val = parseInt($(this).val(), 10);
+            smelterRetrySeconds = !Number.isNaN(val) && val >= 15 ? String(val) : '180';
+            $(this).val(smelterRetrySeconds);
+            localStorage.setItem('tdmSmelterRetrySeconds', smelterRetrySeconds);
+        });
 
         function reloadSettings() {
             const settingsContent = document.getElementById("settingsContent");
