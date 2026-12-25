@@ -13,7 +13,6 @@ function heal() {
     const MARKET_FOOD_MIN_GOLD_RESERVE = 5000;
 
     if (sessionStorage.getItem('autoGoActive') !== 'true') {
-        console.log('Heal khong chay vi Auto GO dang tat');
         return;
     }
 

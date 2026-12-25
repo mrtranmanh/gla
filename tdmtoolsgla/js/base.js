@@ -351,6 +351,59 @@
         ? localStorage.getItem('tdmPackageRotationInterval')
         : '30';
 
+    // Auto Sell
+    let autoSellEnabled = localStorage.getItem('tdmAutoSellEnabled') === 'true';
+    let autoSellBags = localStorage.getItem('tdmAutoSellBags') !== null ? localStorage.getItem('tdmAutoSellBags') : '';
+    const defaultAutoSellQualities = ['-1', '0'];
+    let autoSellQualities = defaultAutoSellQualities.slice();
+    if (localStorage.getItem('tdmAutoSellQualities')) {
+        try {
+            const savedAutoSellQualities = JSON.parse(localStorage.getItem('tdmAutoSellQualities'));
+            if (Array.isArray(savedAutoSellQualities)) {
+                autoSellQualities = savedAutoSellQualities.map(String);
+            }
+        } catch (e) {
+            autoSellQualities = defaultAutoSellQualities.slice();
+        }
+    }
+    const defaultAutoSellItemTypes = ['1', '2', '3', '4', '5', '6', '8', '9'];
+    let autoSellItemTypes = defaultAutoSellItemTypes.slice();
+    if (localStorage.getItem('tdmAutoSellItemTypes')) {
+        try {
+            const savedAutoSellItemTypes = JSON.parse(localStorage.getItem('tdmAutoSellItemTypes'));
+            if (Array.isArray(savedAutoSellItemTypes)) {
+                autoSellItemTypes = savedAutoSellItemTypes.map(String);
+            }
+        } catch (e) {
+            autoSellItemTypes = defaultAutoSellItemTypes.slice();
+        }
+    }
+    const autoSellItemTypeOptions = [
+        { key: '1', label: 'Weapons' },
+        { key: '2', label: 'Shields' },
+        { key: '3', label: 'Armour' },
+        { key: '4', label: 'Helmets' },
+        { key: '5', label: 'Gloves' },
+        { key: '8', label: 'Shoes' },
+        { key: '6', label: 'Rings' },
+        { key: '9', label: 'Amulets' },
+        { key: '7', label: 'Usable' },
+        { key: '12', label: 'Upgrades' },
+        { key: '18', label: 'Forging' }
+    ];
+    let autoSellMaxLevel = localStorage.getItem('tdmAutoSellMaxLevel') !== null ? localStorage.getItem('tdmAutoSellMaxLevel') : '0';
+    let autoSellMaxPrice = localStorage.getItem('tdmAutoSellMaxPrice') !== null ? localStorage.getItem('tdmAutoSellMaxPrice') : '0';
+    let autoSellSkipUnknownScroll = localStorage.getItem('tdmAutoSellSkipUnknownScroll') !== null
+        ? localStorage.getItem('tdmAutoSellSkipUnknownScroll') === 'true'
+        : true;
+    let autoSellInterval = localStorage.getItem('tdmAutoSellInterval') !== null ? localStorage.getItem('tdmAutoSellInterval') : '15';
+
+    // Search Item
+    let searchItemEnabled = localStorage.getItem('tdmSearchItemEnabled') !== null
+        ? localStorage.getItem('tdmSearchItemEnabled') === 'true'
+        : true;
+    let searchItemMode = localStorage.getItem('tdmSearchItemMode') || 'thorough';
+
     /*****************
     *  Translations  *
     *****************/
@@ -392,6 +445,16 @@
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
         packageRotation: 'Package Rotation',
+        autoSell: 'Auto Sell',
+        autoSellBags: 'Sell from bags (empty = Packages)',
+        autoSellQualities: 'Qualities to sell',
+        autoSellItemTypes: 'Item types to sell',
+        autoSellMaxLevel: 'Max item level (0 = all)',
+        autoSellMaxPrice: 'Max item price gold (0 = all)',
+        autoSellSkipUnknownScroll: 'Skip unknown scroll',
+        autoSellInterval: 'Check interval (minutes)',
+        searchItem: 'Search Item (Event/Dialog)',
+        searchItemMode: 'Search mode',
         underworld: 'Underworld',
         packageRotationDays: 'Expire under (days)',
         packageRotationInterval: 'Check interval (minutes)',
@@ -450,6 +513,16 @@
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
         packageRotation: 'Package Rotation',
+        autoSell: 'Auto Sell',
+        autoSellBags: 'Sell from bags (empty = Packages)',
+        autoSellQualities: 'Qualities to sell',
+        autoSellItemTypes: 'Item types to sell',
+        autoSellMaxLevel: 'Max item level (0 = all)',
+        autoSellMaxPrice: 'Max item price gold (0 = all)',
+        autoSellSkipUnknownScroll: 'Skip unknown scroll',
+        autoSellInterval: 'Check interval (minutes)',
+        searchItem: 'Search Item (Event/Dialog)',
+        searchItemMode: 'Search mode',
         underworld: 'Underworld',
         packageRotationDays: 'Expire under (days)',
         packageRotationInterval: 'Check interval (minutes)',
@@ -508,6 +581,16 @@
         smelterQualities: 'Qualities to smelt',
         smelterStoreHorreum: 'Store resources to Horreum',
         packageRotation: 'Package Rotation',
+        autoSell: 'Auto Sell',
+        autoSellBags: 'Sell from bags (empty = Packages)',
+        autoSellQualities: 'Qualities to sell',
+        autoSellItemTypes: 'Item types to sell',
+        autoSellMaxLevel: 'Max item level (0 = all)',
+        autoSellMaxPrice: 'Max item price gold (0 = all)',
+        autoSellSkipUnknownScroll: 'Skip unknown scroll',
+        autoSellInterval: 'Check interval (minutes)',
+        searchItem: 'Search Item (Event/Dialog)',
+        searchItemMode: 'Search mode',
         underworld: 'Underworld',
         packageRotationDays: 'Expire under (days)',
         packageRotationInterval: 'Check interval (minutes)',
@@ -567,6 +650,16 @@
         smelterQualities: 'Phẩm chất đồ nấu',
         smelterStoreHorreum: 'Tự cất nguyên liệu vào Horreum',
         packageRotation: 'Làm mới Package',
+        autoSell: 'Tự bán đồ (Shop)',
+        autoSellBags: 'Bán từ túi (trống = Packages)',
+        autoSellQualities: 'Phẩm chất cần bán',
+        autoSellItemTypes: 'Loại đồ cần bán',
+        autoSellMaxLevel: 'Level tối đa (0 = tất cả)',
+        autoSellMaxPrice: 'Giá vàng tối đa (0 = tất cả)',
+        autoSellSkipUnknownScroll: 'Bỏ qua đồ chưa học Scroll',
+        autoSellInterval: 'Chu kỳ kiểm tra (phút)',
+        searchItem: 'Tìm kiếm (Dialog Expedition)',
+        searchItemMode: 'Chế độ chọn nút',
         underworld: 'Underworld',
         packageRotationDays: 'Hết hạn dưới (ngày)',
         packageRotationInterval: 'Chu kỳ kiểm tra (phút)',
@@ -963,6 +1056,67 @@
                         <div class="settingsHeaderSmall">${content.packageRotationInterval}</div>
                         <div class="settingsSubcontent">
                             <input id="set_package_rotation_interval" class="settingsInput" type="number" min="1" step="1" value="${packageRotationInterval}">
+                        </div>
+                    </div>
+
+                    <div
+                        id="auto_sell_settings"
+                        class="settings_box"
+                    >
+                        <div class="settingsHeaderBig">${content.autoSell || 'Auto Sell'}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_auto_sell_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_auto_sell_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.autoSellBags || 'Sell from bags (empty = Packages)'}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_auto_sell_bags" class="settingsInput" type="text" placeholder="1,2,3 (trong = Packages)" value="${autoSellBags.replace(/"/g, '&quot;')}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.autoSellQualities || 'Qualities to sell'}</div>
+                        <div class="settingsSubcontent auction-status-settings-list">
+                            ${smelterQualityOptions.map(function (option) {
+                                return `<div id="set_auto_sell_quality_${option.key}" class="settingsButton auction-status-setting-button">${option.label}</div>`;
+                            }).join('')}
+                        </div>
+                        <div class="settingsHeaderSmall">${content.autoSellItemTypes || 'Item types to sell'}</div>
+                        <div class="settingsSubcontent auction-status-settings-list">
+                            ${autoSellItemTypeOptions.map(function (option) {
+                                return `<div id="set_auto_sell_type_${option.key}" class="settingsButton auction-status-setting-button">${option.label}</div>`;
+                            }).join('')}
+                        </div>
+                        <div class="settingsHeaderSmall">${content.autoSellMaxLevel || 'Max item level (0 = all)'}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_auto_sell_max_level" class="settingsInput" type="number" min="0" step="1" value="${autoSellMaxLevel}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.autoSellMaxPrice || 'Max item price gold (0 = all)'}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_auto_sell_max_price" class="settingsInput" type="number" min="0" step="1" value="${autoSellMaxPrice}">
+                        </div>
+                        <div class="settingsHeaderSmall">${content.autoSellSkipUnknownScroll || 'Skip unknown scroll'}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_auto_sell_skip_scroll_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_auto_sell_skip_scroll_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.autoSellInterval || 'Check interval (minutes)'}</div>
+                        <div class="settingsSubcontent">
+                            <input id="set_auto_sell_interval" class="settingsInput" type="number" min="1" step="1" value="${autoSellInterval}">
+                        </div>
+                    </div>
+
+                    <div
+                        id="search_item_settings"
+                        class="settings_box"
+                    >
+                        <div class="settingsHeaderBig">${content.searchItem || 'Search Item'}</div>
+                        <div class="settingsSubcontent">
+                            <div id="do_search_item_true" class="settingsButton">${content.yes}</div>
+                            <div id="do_search_item_false" class="settingsButton">${content.no}</div>
+                        </div>
+                        <div class="settingsHeaderSmall">${content.searchItemMode || 'Search mode'}</div>
+                        <div class="settingsSubcontent">
+                            <div id="set_search_item_mode_thorough" class="settingsButton">Thorough</div>
+                            <div id="set_search_item_mode_quick" class="settingsButton">Quick</div>
+                            <div id="set_search_item_mode_back" class="settingsButton">Back</div>
                         </div>
                     </div>
                 </div>`;
@@ -1491,6 +1645,20 @@
             $('#package_rotation_settings').addClass(packageRotationEnabled ? 'active' : 'inactive');
             $(`#do_package_rotation_${packageRotationEnabled}`).addClass('active');
 
+            $('#auto_sell_settings').addClass(autoSellEnabled ? 'active' : 'inactive');
+            $(`#do_auto_sell_${autoSellEnabled}`).addClass('active');
+            autoSellQualities.forEach(function (quality) {
+                $(`#set_auto_sell_quality_${quality}`).addClass('active');
+            });
+            autoSellItemTypes.forEach(function (itemType) {
+                $(`#set_auto_sell_type_${itemType}`).addClass('active');
+            });
+            $(`#do_auto_sell_skip_scroll_${autoSellSkipUnknownScroll}`).addClass('active');
+
+            $('#search_item_settings').addClass(searchItemEnabled ? 'active' : 'inactive');
+            $(`#do_search_item_${searchItemEnabled}`).addClass('active');
+            $(`#set_search_item_mode_${searchItemMode}`).addClass('active');
+
             const underworldEnabled = localStorage.getItem('tdmUnderworldEnabled') === 'true';
             $('#underworld_settings').addClass(underworldEnabled ? 'active' : 'inactive');
             $(`#do_underworld_${underworldEnabled}`).addClass('active');
@@ -1506,6 +1674,99 @@
             packageRotationEnabled = false;
             localStorage.setItem('tdmPackageRotationEnabled', 'false');
             reloadSettings();
+        });
+
+        $('#do_auto_sell_true').click(function () {
+            autoSellEnabled = true;
+            localStorage.setItem('tdmAutoSellEnabled', 'true');
+            localStorage.removeItem('tdmAutoSellNextRunAt');
+            reloadSettings();
+        });
+        $('#do_auto_sell_false').click(function () {
+            autoSellEnabled = false;
+            localStorage.setItem('tdmAutoSellEnabled', 'false');
+            reloadSettings();
+        });
+        $('#set_auto_sell_bags').change(function () {
+            autoSellBags = String(this.value || '').trim();
+            localStorage.setItem('tdmAutoSellBags', autoSellBags);
+            localStorage.removeItem('tdmAutoSellNextRunAt');
+            reloadSettings();
+        });
+        smelterQualityOptions.forEach(function (option) {
+            $(`#set_auto_sell_quality_${option.key}`).click(function () {
+                if (autoSellQualities.includes(option.key)) {
+                    autoSellQualities = autoSellQualities.filter(function (q) { return q !== option.key; });
+                } else {
+                    autoSellQualities.push(option.key);
+                }
+                localStorage.setItem('tdmAutoSellQualities', JSON.stringify(autoSellQualities));
+                localStorage.removeItem('tdmAutoSellNextRunAt');
+                reloadSettings();
+            });
+        });
+        autoSellItemTypeOptions.forEach(function (option) {
+            $(`#set_auto_sell_type_${option.key}`).click(function () {
+                if (autoSellItemTypes.includes(option.key)) {
+                    autoSellItemTypes = autoSellItemTypes.filter(function (t) { return t !== option.key; });
+                } else {
+                    autoSellItemTypes.push(option.key);
+                }
+                localStorage.setItem('tdmAutoSellItemTypes', JSON.stringify(autoSellItemTypes));
+                localStorage.removeItem('tdmAutoSellNextRunAt');
+                reloadSettings();
+            });
+        });
+        $('#set_auto_sell_max_level').change(function () {
+            const parsed = Math.max(0, parseInt(this.value, 10) || 0);
+            autoSellMaxLevel = String(parsed);
+            localStorage.setItem('tdmAutoSellMaxLevel', autoSellMaxLevel);
+            localStorage.removeItem('tdmAutoSellNextRunAt');
+            reloadSettings();
+        });
+        $('#set_auto_sell_max_price').change(function () {
+            const parsed = Math.max(0, parseInt(this.value, 10) || 0);
+            autoSellMaxPrice = String(parsed);
+            localStorage.setItem('tdmAutoSellMaxPrice', autoSellMaxPrice);
+            localStorage.removeItem('tdmAutoSellNextRunAt');
+            reloadSettings();
+        });
+        $('#do_auto_sell_skip_scroll_true').click(function () {
+            autoSellSkipUnknownScroll = true;
+            localStorage.setItem('tdmAutoSellSkipUnknownScroll', 'true');
+            localStorage.removeItem('tdmAutoSellNextRunAt');
+            reloadSettings();
+        });
+        $('#do_auto_sell_skip_scroll_false').click(function () {
+            autoSellSkipUnknownScroll = false;
+            localStorage.setItem('tdmAutoSellSkipUnknownScroll', 'false');
+            localStorage.removeItem('tdmAutoSellNextRunAt');
+            reloadSettings();
+        });
+        $('#set_auto_sell_interval').change(function () {
+            const parsed = Math.max(1, parseInt(this.value, 10) || 15);
+            autoSellInterval = String(parsed);
+            localStorage.setItem('tdmAutoSellInterval', autoSellInterval);
+            localStorage.removeItem('tdmAutoSellNextRunAt');
+            reloadSettings();
+        });
+
+        $('#do_search_item_true').click(function () {
+            searchItemEnabled = true;
+            localStorage.setItem('tdmSearchItemEnabled', 'true');
+            reloadSettings();
+        });
+        $('#do_search_item_false').click(function () {
+            searchItemEnabled = false;
+            localStorage.setItem('tdmSearchItemEnabled', 'false');
+            reloadSettings();
+        });
+        ['thorough', 'quick', 'back'].forEach(function (mode) {
+            $(`#set_search_item_mode_${mode}`).click(function () {
+                searchItemMode = mode;
+                localStorage.setItem('tdmSearchItemMode', mode);
+                reloadSettings();
+            });
         });
         $('#do_underworld_true').click(function () {
             localStorage.setItem('tdmUnderworldEnabled', 'true');

@@ -35,6 +35,7 @@
         if (window.tdmHealRunning) return 'heal';
         if (window.tdmHealScanRunning) return 'healScan';
         if (window.tdmPackageRotationRunning) return 'packageRotation';
+        if (window.tdmAutoSellRunning) return 'autoSell';
         const remote = readRemoteLock();
         return remote ? remote.name : null;
     }
@@ -50,6 +51,7 @@
         if (excludeName !== 'heal' && window.tdmHealRunning) return true;
         if (excludeName !== 'healScan' && window.tdmHealScanRunning) return true;
         if (excludeName !== 'packageRotation' && window.tdmPackageRotationRunning) return true;
+        if (excludeName !== 'autoSell' && window.tdmAutoSellRunning) return true;
         return false;
     }
 

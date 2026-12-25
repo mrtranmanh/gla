@@ -1,9 +1,8 @@
-const enableSearchItem = 1;
-const shouldEnableSearchItem = enableSearchItem === 1 ? true : false;
+const savedSearchItemEnabled = localStorage.getItem('tdmSearchItemEnabled');
+const shouldEnableSearchItem = savedSearchItemEnabled === null ? true : savedSearchItemEnabled === 'true';
+const searchItemMode = localStorage.getItem('tdmSearchItemMode') || 'thorough';
 
-if (sessionStorage.getItem('autoGoActive') !== 'true') {
-    console.log('SearchItem khong chay vi Auto GO dang tat');
-} else if (shouldEnableSearchItem) {
+if (sessionStorage.getItem('autoGoActive') === 'true' && shouldEnableSearchItem) {
 
     const dialog = document.querySelector('#blackoutDialog');
     const searchType = {
@@ -30,19 +29,25 @@ if (sessionStorage.getItem('autoGoActive') !== 'true') {
 
     if (inUnderworld) {
         if (searchType.back) {
-            console.log(`SearchItem: Bam BACK (Underworld) -> "${btnText(searchType.back)}"`);
+            console.log(`🛡️ SearchItem: Bam BACK (Underworld) -> "${btnText(searchType.back)}"`);
             searchType.back.click();
         } else if (dialog) {
             console.log('SearchItem: Khong tim thay nut BACK trong Underworld.');
         }
+    } else if (searchItemMode === 'back' && searchType.back) {
+        console.log(`🛡️ SearchItem: Bam BACK (theo cau hinh) -> "${btnText(searchType.back)}"`);
+        searchType.back.click();
+    } else if (searchItemMode === 'quick' && searchType.quick) {
+        console.log(`🔍 SearchItem: Bam QUICK (theo cau hinh) -> "${btnText(searchType.quick)}"`);
+        searchType.quick.click();
     } else if (searchType.thorough) {
-        console.log(`SearchItem: Bam THOROUGH -> "${btnText(searchType.thorough)}"`);
+        console.log(`🔍 SearchItem: Bam THOROUGH -> "${btnText(searchType.thorough)}"`);
         searchType.thorough.click();
     } else if (searchType.quick) {
-        console.log(`SearchItem: Khong co THOROUGH, bam QUICK -> "${btnText(searchType.quick)}"`);
+        console.log(`🔍 SearchItem: Khong co THOROUGH, bam QUICK -> "${btnText(searchType.quick)}"`);
         searchType.quick.click();
     } else if (searchType.back) {
-        console.log(`SearchItem: Khong co THOROUGH/QUICK, bam BACK -> "${btnText(searchType.back)}"`);
+        console.log(`🛡️ SearchItem: Khong co THOROUGH/QUICK, bam BACK -> "${btnText(searchType.back)}"`);
         searchType.back.click();
     } else if (dialog) {
         const allBtns = Array.from(dialog.querySelectorAll('button, input[type="button"], input[type="submit"]'))
@@ -50,6 +55,4 @@ if (sessionStorage.getItem('autoGoActive') !== 'true') {
             .join(', ');
         console.log(`SearchItem: Co #blackoutDialog nhung khong khop selector. Nut hien co: [${allBtns}]`);
     }
-} else {
-    console.log('SearchItem khong hoat dong');
 }

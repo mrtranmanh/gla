@@ -174,7 +174,6 @@
             return false;
         }
         if (!isAutoGoActive()) {
-            if (!silent) setStatus('Auto GO dang tat, khong tu chuyen sang Cho bang.');
             return false;
         }
         if (isCooldownActive()) {
