@@ -1,0 +1,20 @@
+Nhóm tác vụ nền (dùng khóa tdmScheduler, chờ nhau từng cái một):
+    Auto Heal (heal, healScan)
+    Auto Sell (autoSell)
+    Smelter (smelter)
+    Package Rotation (packageRotation)
+    Protect your gold (guildMarket)
+    Auction (auction)
+    Underworld (chạy thay thế autoGo() khi đang ở trong Địa Ngục)
+
+Nhóm đánh / làm nhiệm vụ trong autoGo() (chạy tuần tự theo if / else if, luôn đứng chờ khi nhóm trên đang bận):
+    Quests, Expedition, Dungeon, Arena, Circus Turma, Event Expedition
+
+Ưu tiên cao nhất (không chờ):
+    Search Item (Event/Dialog): Thấy popup #blackoutDialog là bấm ngay lập tức.
+
+Nhóm giám sát chống treo (Watchdog)
+    reloadpage (tự reload lại trang nếu bot bị đứng yên quá 3 phút).
+
+Giao diện
+    GCA UI
