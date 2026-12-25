@@ -609,6 +609,6 @@
         }
     }
 
-    setTimeout(runAutoSell, 300);
+    setTimeout(runAutoSell, 150);
     setInterval(runAutoSell, 15000);
 })();

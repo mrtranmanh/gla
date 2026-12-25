@@ -632,13 +632,12 @@ function heal() {
             return;
         }
 
-        sessionStorage.setItem(REFILL_CHECKED_AT_KEY, String(Date.now()));
-
         try {
             const bag = getTab1BagNumber();
             const bagState = await loadInventoryBag(bag);
 
             if (bagState.isUnavailable) {
+                sessionStorage.setItem(REFILL_CHECKED_AT_KEY, String(Date.now()));
                 console.log('TDM Heal: Tab 1 đang bị unavailable, không thể lấy đồ ăn từ packages.');
                 return;
             }
@@ -646,12 +645,14 @@ function heal() {
             const food = await findFoodPackageItem();
 
             if (!food) {
+                sessionStorage.setItem(REFILL_CHECKED_AT_KEY, String(Date.now()));
                 console.log('TDM Heal: Không tìm thấy food usable trong packages.');
                 return;
             }
 
             const spot = findGridSpot(food.width, food.height, bagState.grid);
             if (!spot) {
+                sessionStorage.setItem(REFILL_CHECKED_AT_KEY, String(Date.now()));
                 console.log('TDM Heal: Tab 1 không có ô trống cho food ' + food.width + 'x' + food.height + '.');
                 return;
             }

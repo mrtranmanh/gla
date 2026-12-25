@@ -2714,7 +2714,7 @@
     };
 
     if (autoGoActive) {
-        window.onload = autoGo();
+        setTimeout(autoGo, 600);
     };
 
 })();

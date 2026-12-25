@@ -27,37 +27,63 @@
         return;
     }
 
-    if (auctionStatus && !isActiveAuctionStatus(auctionStatus)) {
-        if (auctionType === 'gladiator' && mercenaryChecked) {
-            markAuctionCheckedEmpty();
-            console.log('Da check mercenary va gladiator chua den gio');
+    function runAuctionWithScheduler(startedAt) {
+        if (window.tdmScheduler && !window.tdmScheduler.acquire('auction', 30000)) {
+            if (Date.now() - startedAt < 15000) {
+                setTimeout(function () {
+                    runAuctionWithScheduler(startedAt);
+                }, 300);
+            } else {
+                console.log('TDM Auction: Het thoi gian cho tac vu khac (' + (window.tdmScheduler.getActiveTask() || 'busy') + ').');
+            }
             return;
         }
 
-        checkOtherAuctionStatus(auctionType).then(function (otherAuction) {
-            if (otherAuction.active) {
-                goToAuction(otherAuction.type, '9');
-            } else {
-                markAuctionCheckedEmpty();
-                console.log('Chua den gio');
+        try {
+            if (auctionStatus && !isActiveAuctionStatus(auctionStatus)) {
+                if (auctionType === 'gladiator' && mercenaryChecked) {
+                    markAuctionCheckedEmpty();
+                    console.log('Da check mercenary va gladiator chua den gio');
+                    if (window.tdmScheduler) window.tdmScheduler.release('auction');
+                    return;
+                }
+
+                checkOtherAuctionStatus(auctionType).then(function (otherAuction) {
+                    if (otherAuction.active) {
+                        goToAuction(otherAuction.type, '9');
+                    } else {
+                        markAuctionCheckedEmpty();
+                        console.log('Chua den gio');
+                    }
+                }).finally(function () {
+                    if (window.tdmScheduler) window.tdmScheduler.release('auction');
+                });
+                return;
             }
-        });
-        return;
+
+            if (auctionType === 'gladiator' && !mercenaryChecked) {
+                checkOtherAuctionStatus('gladiator').then(function (otherAuction) {
+                    if (otherAuction.active) {
+                        goToAuction('mercenary', '9');
+                    } else {
+                        markMercenaryChecked();
+                        buyCurrentAuction();
+                    }
+                }).finally(function () {
+                    if (window.tdmScheduler) window.tdmScheduler.release('auction');
+                });
+                return;
+            }
+
+            buyCurrentAuction();
+            if (window.tdmScheduler) window.tdmScheduler.release('auction');
+        } catch (err) {
+            if (window.tdmScheduler) window.tdmScheduler.release('auction');
+            throw err;
+        }
     }
 
-    if (auctionType === 'gladiator' && !mercenaryChecked) {
-        checkOtherAuctionStatus('gladiator').then(function (otherAuction) {
-            if (otherAuction.active) {
-                goToAuction('mercenary', '9');
-            } else {
-                markMercenaryChecked();
-                buyCurrentAuction();
-            }
-        });
-        return;
-    }
-
-    buyCurrentAuction();
+    runAuctionWithScheduler(Date.now());
 
     function buyCurrentAuction() {
         const itemType = url.searchParams.get('itemType') || getSelectedFilterValue('itemType') || getHiddenFilterValue('itemType');
