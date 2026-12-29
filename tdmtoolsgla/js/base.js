@@ -2397,6 +2397,8 @@
                                 setTimeout(function () {
                                     goArena(retryCount + 1);
                                 }, 1200);
+                            } else {
+                                setTimeout(autoGo, 2500);
                             }
                             return;
                         }
@@ -2416,7 +2418,14 @@
                             opponentIndex = getRandomIntIndex(levels)
                         }
 
-                        document.getElementsByClassName("attack")[opponentIndex]?.click();
+                        const attackBtn = own2.getElementsByClassName("attack")[opponentIndex]
+                            || document.getElementsByClassName("attack")[opponentIndex];
+                        if (attackBtn) {
+                            attackBtn.click();
+                            setTimeout(autoGo, 5000);
+                        } else {
+                            setTimeout(autoGo, 2500);
+                        }
                     }
                 }
             };
@@ -2449,6 +2458,8 @@
                                 setTimeout(function () {
                                     goCircus(retryCount + 1);
                                 }, 1200);
+                            } else {
+                                setTimeout(autoGo, 2500);
                             }
                             return;
                         }
@@ -2468,7 +2479,14 @@
                             opponentIndex = getRandomIntIndex(levels)
                         }
 
-                        document.getElementsByClassName("attack")[opponentIndex]?.click();
+                        const attackBtn = own3.getElementsByClassName("attack")[opponentIndex]
+                            || document.getElementsByClassName("attack")[opponentIndex];
+                        if (attackBtn) {
+                            attackBtn.click();
+                            setTimeout(autoGo, 5000);
+                        } else {
+                            setTimeout(autoGo, 2500);
+                        }
                     };
                 };
             };
