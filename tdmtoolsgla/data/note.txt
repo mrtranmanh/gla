@@ -1,0 +1,5 @@
+Shields không có % Charisma
+Armour không có % Agi
+Shoes không có % Dex
+Rings không có % Strength
+Amulets	không có % Strength
