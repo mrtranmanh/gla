@@ -1,71 +1,48 @@
-# Kế hoạch Build Đồ Level 205 (Đánh Boss `Caratacus` L197 ≥ 95%)
+https://gladiatus.gamerz-bg.com/character-planner?s=N4IgbiBcBMA0IBsrQIwFZ4GcoG0DsALAAywpF4ZkWnkZ7QlVoC68AlgCZSgB2AhgFsAplBAAFBHwCeQgE5seANQByIeABc26hCMggAKgAshAAgDiAVzYIOJgMoWADo4D2s9XLUgAxi8zqLYVFDdXVHTEgAekjMAGYUaABaIR4AOgBzSQ42PgDMDMEhADM3dKFU3wFI7w4eSLYBdOq-AOFMGKF1doE%2BHUj0AH1Kxx0PVMcedIB%2BMABeFDwATli8AA4CaDRYrzKeDk89Hp0QAF94ACNuEGMEYXUrnlEASVkXHhNvPkcvWSgMHygKHg3z0ACE%2BBZZBZMAADLyYIqiFxFEwAERcAgUfB43hE8F0aDQRDOIB6CgAEtiuJBeKI7IY3OoTBw%2BOkyr94L9IP9vIDgaJFL1PlDYfDEXpkSYnjxMI42LJcmw3l4CdASciipS9g9RBJsQBrbCcv7wXmQIEgEEgQUIYXQuFYcUgSXS2XyxXK-F-Ikk%2BSTFA6vRmFw2FImP3pH4mgHm-l6AAyFm8bGhYqRKIASkJMCGwHiQBZcDgQFnbK4AO77DkoVbMZi%2BhTpaCBkDB0PvCNR7mmvmW0SJ5Opx3pkwZwSOPjuI0FosloRllyVzywaC1%2Bum4z%2BFvxoS5YyyEyTgQuSFdnm9q02u2i4cSlGKeUBE%2BYHjZ6cE2JoEmZFx57A0kBHgTXd1H3Ewfz-M8e1jPs9CvSd7TTO8TAAQUwTA%2BHQrFNE9EACR9LAGWzFs7CpXppy5c8YMvBCbxABERwAdUbd9vWJeBBAsUYWzbWxMCkARzhDKCYwtGiRQdeinUlZjJmnQtIBwYszFkIQwwrKs1BQAA2OsTn0oA&t=N4IgbiBcCMA0IBcqgJZQNqgHZRAZQGsBXAGxIAIALAUxIFtql4AnKAFngGMo4QAHXABUAhyRQJKAZxDxJAM1wB7OeQnVyAUU5i%2Bk6jJD7IAZgBsATlm4a9RiAC%2BsbLjyVFzBOQAmAQwDmftSsLFAArFw88AKQIIIoAEZBKESSAAYG8koqGj4elAZGbADsVjF0PihYABI%2BWF4OTiA4MQAKJLUE0iGQ4SDcMFG4ADJEnMldIJkxyuR4imIIRF768EbGxgBMpSDKcjV1Dc4xgswokgS0KyCskBx9kfzDo%2BMZCtMqACK0KJw%2BnACeBiIGHQIAAStQvOQ%2BIoAO7LYLQUwAXWR21OWD80EOTVwAHF5sssOQMX4DDc7v1eNEQCMxilXllyF8xL8AUCQeDIdC4QiZNBzKj0ZU-Bscc1adQfGpmORcnRFERgtcwhEBo8YnhqPEfJIEChail0rI3jtsrkJAV2AAGAAc204ND14uGUpl5D8JEUYGoExuvSpg012t1%2BsNaUZ700Fvyq3Y0BKk1wnu9vpdmtqvhIfvYaupLhDeoNWCNkbN0byVpMRV40hikjcaccRxABJIUMk-zo8Xm5KgxjzQdpzwZJqZLJ%2Bf0B8GBkHQoIhUJh8KC-NtQqTMR8dFIdnsaJVkGtjhAdAwqHPuJiAElmIpib8BN0Aw8aVqdUXw8bJqaZjlK3GtyhPam4gDYDBIM2V74HwUrKv6g4arECRJKWY5Rmo5DXlgchBFgihVqE1rbOUlT7PUUESm0HQ5j0iFvoWYYlhG6HlgAYigzBXHWZp7Jm6atoS1DEqSfa3PRBYfkxaE-kyHFcRkuCktilH4kJIkimJlKvrgACCWAIPeLysTMeAIFxmKWsKmJiqpMRDG6NCyvKirwbm9zqgxUnFjJUzsZxVxGBsWygY6vqQY0EoOdKTkel6Pq0S%2BnmSaGPksbJUbydxybxU2kUuJmPjZlpEnBt5X5ljMWVVhsdw8Q2ih5S2bYdl2PYkGJA4efmZWpRVJkqNVM6cgAQiQRDqMufKwBs1objx267pBB43CF-ToOE0DGMRxjQHAGzIlBaBzi2ABqKAECKVC0BBJXdUOeIVKOGXlmZFl%2BFZoHgXu%2BWam4HjeP4gRuXR91IfphlYMZL0zJhHzMP495VmwligaR1T8XZIDUVgnR3YGSHvn1zHfn5VUBYp7x8QcWMtcJJKac%2BpX4IxaWk7%2Bg0U9ZWICXTGmYvjOm9Z%2BJOVSob3CR9sagaStm-ZKMVBHKzAKkqgvJTEENGc9ZPi%2BZkufTxYXOljADCih8LBsrxAjnBBLR2kayAWtQzrHPkAAsrkEw8SmCUCXghXFd0js9Sz5WiwN5BDaBDVNdBeAoCQPqylxrJMIeodDi70O68yih0JUtR25TICLSQe4rVAa0YJt22wNtWzGIdjTHZg0Gm8JiynARTNgzSOdu0yGhiIXWDSigSOAcYbDEV9N0-S2rjuJ4kiwu49R9wTNKnbkvnu5heBEDggFsL0PHo%2BRAk43jIfM0TIv73JXOgbsV9Y4nydK6JW9C87Bnax9gfGgzIEZ%2BCniAWc84QBjQmjyFciJ1wHh4spXm6kGYC26F1beKVH7pTzhLSy0sUEijli2aK7oXJqzvv3XB0l8HuxjkbJ0EUWzUQQOoG2fx7bqzDoPIBTJCFS1Ln7eOEpA51CKg7e%2BrN%2Bow05gpbYcdpC00JOQTs3Zey-ydg-eh7Nn6KNAuXSu3Qa5zjrk3a04Rm5HUvBKPE7QvAGkMrKb6GcKTM2vJIY%2Byxg7yNmOvZgXg%2BDtGnPPWwrDoI1DoAwEGWckIjSCMwf4Aiox4ECcE0JpdL6Y3lmCRUdR1GUBQLQTeh4kphyPuA1J5YqhBEUGcM82w365KXknFOGCyQ0JwZrIkvgJAlL8QQjJISfBhJIZiFS8tYHqB-pnZmABVU4XhFA1NMiMrJ3MyHQTBP4RKzNEmhkoNuWJayVB1LvI00uxtIlRUckrUR0jaH2STo1IZ7t0kb1GeMnKqYVHywkVmfZzyQAAA1hJ8EoO0BgZyAlfM2bHRs-yl5ED8EncQlBoTCV8AZXhQ5BAAG%2BsAACvJAAEvYUXIaZIJpRidwV2Wt0Xg60EywAFJtUIcBoCHUOkAA
+
+# Kế hoạch Build Đồ Đánh Boss `Caratacus` (L197) — Mục tiêu `≥ 90%` (`0 BUFF`)
 
 - **Boss mục tiêu:** `Caratacus` — Level `197` ([boss-197.html](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/boss-197.html): `HP 13,694`, `Dmg 1274–1563`, `Agi 2758`, `Cha 3378`, `Armour 38,791`, `Block 33%`).
-- **Mốc Level khuyến nghị:**
-  - **Level 205 (có 1 buff `Dex`):** đạt tỷ lệ thắng **~95–97%**.
-  - **Level 212 (0 buff):** đạt tỷ lệ thắng **~95%** mà không cần ăn buff.
-- **Nền tảng nâng cấp:** Đi tiếp trực tiếp từ **Phương án 1 (Level 195)** trong [char-195.md](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/char-195.md) — **giữ nguyên 7/9 món cũ**, chỉ cần nâng cấp **2 món (`Weapon` + `Amulet`)**.
-- *(Đã kiểm tra tuân thủ đầy đủ quy tắc giới hạn `%` theo slot trong `note.txt`.)*
+- **Thông số đầu vào thực tế:** `Basic Dex/Agi/Con/Int` bám trần `5 × Level`; **`Basic Str ~740`, `Basic Cha ~740`**; Enchant **`+550 Armour`**, **`+52 Damage`**.
+- **Mốc Level hoàn thành:**
+  - **Level 215 (`0 BUFF`):** đạt **`~90%`** *(có `1 buff Agi` hoặc `Dex`: **`~93–95%`**)*.
+  - **Level 218 – 220 (`0 BUFF`):** đạt **`~92–93%`**.
+- *(Tại Level 205 với bộ L195 cũ và `Basic Str 740`, `0 BUFF` chỉ đạt `77%` do `Caratacus` có `Agi 2758`, `Block 33%`, `Armour 38,791`.)*
 
 ---
 
-## Lộ trình nâng cấp từng bước (Từ Level 195 → Level 212)
+## 1. Bộ 9 món tối ưu tại Level 215 (`maxItem L231`)
+*(Đã kiểm tra tuân thủ đầy đủ quy tắc giới hạn `%` theo slot trong [note.txt](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/note.txt))*
 
-### Bước 1: Level 195 – 200 *(Giữ nguyên bộ L195 & gom scroll)*
-- **Giữ nguyên 9 món của Phương án 1** ([plan-boss-190-pa1.md](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/plan-boss-190-pa1.md)) để farm và tích dần scroll:
-  - **Prefix mới cần gom:** `Valcarus'` *(đã có sẵn `Peregrinus'` từ trước)*.
-  - **Suffix mới cần gom:** `of Eradication`, `of Strength`.
-- *Lưu ý:* Dù `Peregrinus' Gold symbol of Strength` (L212) mặc được từ L196, **không thay lẻ ở L196–200** vì đang cầm `Peregrinus' of Execution` (`-24% Con`), nếu tháo `Claudius' of Heaven` (`+10% Con`) sớm sẽ bị hụt `-161 Con` (~4,000 HP).
-
-### Bước 2: Đạt Level 201 *(Đeo được đồ L217 — Thay cùng lúc 2 món)*
-- **Rèn & đeo Weapon:** `Valcarus' Broad sword of Eradication` *(Đỏ, **L217**, `+68/+70 Damage`)* → **thay cho `Peregrinus' Broad sword of Execution` (L203).**
-- **Rèn & đeo Amulet:** `Peregrinus' Gold symbol of Strength` *(Đỏ, **L212**)* → **thay cho `Claudius' Gold symbol of Heaven` (L209).**
-- *Hiệu quả tại L201:* Thay cùng lúc 2 món này giúp max toàn bộ 6 chỉ số (`Con +337`, `Int +69`, `Dex +589` đủ gánh 1 buff `Dex`), max `50% Crit / 50% Block / 25% Res`.
-
-### Bước 3: Đạt Level 205 *(Mốc đánh Caratacus ≥ 95% với 1 buff `Dex`)*
-- Không cần rèn thêm đồ, chỉ cần train chỉ số gốc bám trần L205 (`1025` → max `1742`, ăn 1 buff `Dex` lên `2254`).
-- Tỷ lệ thắng **Caratacus (L197)** đạt **~95–97%** *(0 buff đạt **~90–91%**).*
-
-### Bước 4: Level 206 – 212 *(Mốc đánh Caratacus ~95% khi 0 buff)*
-- Tiếp tục giữ nguyên bộ L205 lên tới **Level 212** *(hoặc ở L206+ nâng thêm Weapon lên `Valcarus' Broad sword of Martial Arts` L222 nếu muốn)* → đánh **Caratacus (L197)** đạt **~95% ngay cả khi 0 buff**.
+| Slot | Trang bị (Đỏ - Q4, 100% Cond) | Level đồ | Mốc Level mặc | Enchant |
+| :--- | :--- | :---: | :---: | :--- |
+| **Ring 2** | `Lucius Golden ring of Threat` | 190 | **Đeo sẵn (từ L174+)** | — |
+| **Ring 1** | `Lucius Golden ring of Resolve` | 212 | **Level 196** | — |
+| **Amulet** | `Varus' Gold symbol of Wings` | 215 | **Level 199** | — |
+| **Shoes** | `Varus' Copper bandages of Wings` | 217 | **Level 201** | `+550 Armour` |
+| **Helmet** | `Baurus' Brass centurio of Dominance` | 228 | **Level 212** | `+550 Armour` |
+| **Gloves** | `Valcarus' Plate gauntlets of Assassination` | 228 | **Level 212** | `+550 Armour` |
+| **Weapon** | `Valcarus' Broad sword of Inspiration` | 231 | **Level 215** | `+52 Damage` |
+| **Shield** | `Valcarus' Wooden shield of Inspiration` | 231 | **Level 215** | `+550 Armour` |
+| **Chest** | `Valcarus' Full plate armour of Virtuousness` | 231 | **Level 215** | `+550 Armour` |
 
 ---
 
-## Bộ trang bị tối ưu tại Level 205 (chỉ đổi 2 món từ bộ L195)
-
-| Slot | Tên trang bị (Đỏ - Q4, 100% Cond) | Level | Trạng thái | Enchant |
-| :--- | :--- | :---: | :--- | :--- |
-| **Weapon** | **`Valcarus' Broad sword of Eradication`** *(hoặc Broad axe/Trident)* | **217** | **Nâng cấp mới (L205)** | `+68/+70 Damage` |
-| **Shield** | `Timotius' Wooden shield of Solitude` | 211 | *Giữ từ L195* | `+630 Armour` |
-| **Chest** | `Lucius Leather armour of Fortune` | 183 | *Giữ từ L174* | `+630 Armour` |
-| **Helmet** | `Lucius Iron cap of Fortune` | 183 | *Giữ từ L174* | `+630 Armour` |
-| **Gloves** | `Lucius Leather gloves of Fortune` | 183 | *Giữ từ L174* | `+630 Armour` |
-| **Shoes** | `Lucius Copper bandages of Ramparts` | 197 | *Giữ từ L187* | `+630 Armour` |
-| **Ring 1** | `Sebastianus' Blue ring of Fortune` | 202 | *Giữ từ L186* | — |
-| **Ring 2** | `Lucius Blue ring of Ramparts` | 197 | *Giữ từ L181* | — |
-| **Amulet** | **`Peregrinus' Gold symbol of Strength`** | **212** | **Nâng cấp mới (L205)** | — |
+## 2. Lộ trình chuyển tiếp từ bộ Boss 190 (L195) → Boss 197 (L215)
+1. **Level 195 – 211:** Dùng bộ L195 ([plan-boss-190.md](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/plan-boss-190.md)) farm Boss 190 và gom dần scroll **`Valcarus'`**, **`Varus'`**, **`Baurus'`**, **`of Wings`**, **`of Inspiration`**, **`of Virtuousness`**, **`of Dominance`**, **`of Resolve`**, **`of Assassination`**.
+   - Có thể rèn & mặc trước `Ring 1` (**L196**), `Amulet` (**L199**), `Shoes` (**L201**) nếu chỉ số vẫn giữ đủ trần, hoặc gom cất kho để tránh hụt `Int` từ `Timotius' of Solitude`.
+2. **Level 212:** Mở khóa `Helmet` (`Baurus' Brass centurio of Dominance` L228) và `Gloves` (`Valcarus' Plate gauntlets of Assassination` L228).
+3. **Level 215:** Mở khóa 3 món cuối `L231` (`Weapon`, `Shield`, `Chest` hệ **`Valcarus'`**) → thay hoàn chỉnh bộ mới để farm **Caratacus (L197)**.
 
 ---
 
-## Tổng chỉ số tại Level 205
-- **Level nhân vật:** `205` (Đeo tối đa Level `221` | Chỉ số gốc `1025` | Trần tối đa `1742` | 1 buff `Dex`: `2254`)
-- **Damage:** **`~1290 – 1425`** *(tăng thêm ~65–70 dmg so với bộ L195)*
-- **Armour:** **`~50,000 – 51,000`** *(hấp thụ `~675 – 840` sát thương)*
-- **Life Points:** **`~50,500+`** *(có thêm `+2,664` HP cộng thẳng từ `Valcarus'` và `of Strength`)*
-- **Critical:** **`930 / 930`** (**50% MAX**)
-- **Block:** **`1208 / 1118`** (**50% MAX**)
-- **Resilience:** **`452 / 369`** (**25% MAX**)
-- **6 Chỉ số (khi 0 buff):**
-  - `Strength`: `1742 / 1742` (dư `+1384`)
-  - `Dexterity`: `1742 / 1742` (dư `+597` — ăn 1 buff `Dex` lên `2254 / 2254` vẫn dư `+85`)
-  - `Agility`: `1742 / 1742` (dư `+453`)
-  - `Constitution`: `1742 / 1742` (dư `+340`)
-  - `Charisma`: `1742 / 1742` (dư `+299`)
-  - `Intelligence`: `1742 / 1742` (dư `+71`)
-
----
-
-## Tỷ lệ thắng Boss `Caratacus` (Level 197)
-- **Tại Level 205 + 0 buff (`Dex 1742`):** **~90–91%**
-- **Tại Level 205 + 1 buff `Dex` (`Dex 2254`):** **~95–97%**
-- **Khi lên Level 212 (0 buff, `Dex/Agi/Cha/Int 1802`):** **~95%** *(chỉ cần giữ nguyên bộ trên, hoặc nâng thêm Weapon lên `Valcarus' of Martial Arts` L222 ở L206+).*
+## 3. Tổng chỉ số dự kiến tại Level 215 (`0 BUFF`)
+- **Level nhân vật:** `215` (Đeo tối đa Level `231` | `Basic Dex/Agi/Con/Int 1075` | Trần `1827`)
+- **Damage:** **`~1,270 – 1,410`** *(tăng `~+150` dmg so với bộ L195/L205)*
+- **Armour:** **`~55,000+`** *(hấp thụ `~745 – 915` sát thương)*
+- **Life Points:** **`~59,500 – 61,000+`** *(nhờ `+10,068` HP cộng thẳng từ đồ)*
+- **Critical:** **50% MAX** | **Block:** **50% MAX** | **Resilience:** **25% MAX**
+- **4 Chỉ số chính (`Dex / Agi / Con / Int`):** đều max **`1827 / 1827`** *(dư `+1,045 Dex`, `+580 Agi`, `+1,083 Con`, `+108 Int`)*
+- **Tỷ lệ thắng Boss `Caratacus` (L197):**
+  - **Level 215 (`0 BUFF`):** **`~90%`** *(có `1 buff Agi` hoặc `Dex`: **`~93–95%`**)*
+  - **Level 218 – 220 (`0 BUFF`):** **`~92–93%`**
