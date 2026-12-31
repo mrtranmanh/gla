@@ -6,6 +6,13 @@
     const refreshBtn = document.getElementById('refreshBtn');
     const downloadBtn = document.getElementById('downloadBtn');
     const clearBtn = document.getElementById('clearBtn');
+    const simulatorBtn = document.getElementById('simulatorBtn');
+
+    if (simulatorBtn) {
+        simulatorBtn.addEventListener('click', function () {
+            chrome.tabs.create({ url: chrome.runtime.getURL('simulator.html') });
+        });
+    }
 
     function renderLogs() {
         chrome.storage.local.get([STORAGE_KEY], function (res) {

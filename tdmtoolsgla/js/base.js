@@ -2752,4 +2752,68 @@
         setTimeout(autoGo, 600);
     };
 
+    if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
+        chrome.runtime.onMessage.addListener(function (request, sender, sendResponse) {
+            if (!request || request.type !== 'TDM_GET_CHAR_STATS') return;
+            try {
+                const num = (sel) => {
+                    const el = document.querySelector(sel);
+                    if (!el) return null;
+                    const m = (el.textContent || '').replace(/[.,\s]/g, '').match(/\d+/);
+                    return m ? parseInt(m[0], 10) : null;
+                };
+                const range = (sel) => {
+                    const el = document.querySelector(sel);
+                    if (!el) return [null, null];
+                    const m = (el.textContent || '').replace(/[.,]/g, '').match(/(\d+)\s*-\s*(\d+)/);
+                    return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : [null, null];
+                };
+                const parseMaxHp = () => {
+                    const el = document.querySelector('#char_leben_tt');
+                    if (el && el.dataset && el.dataset.tooltip) {
+                        const m = el.dataset.tooltip.replace(/\\\//g, '/').match(/(\d+)\s*\/\s*(\d+)/);
+                        if (m) return parseInt(m[2], 10);
+                    }
+                    return num('#char_leben');
+                };
+                const parseBasic = (sel) => {
+                    const el = document.querySelector(sel);
+                    if (el && el.dataset && el.dataset.tooltip) {
+                        const m = el.dataset.tooltip.match(/Basic:"\s*,\s*(\d+)/);
+                        if (m) return parseInt(m[1], 10);
+                    }
+                    return null;
+                };
+                const level = num('#header_values_level') || num('#char_level');
+                const [dmgMin, dmgMax] = range('#char_schaden');
+                const armour = num('#char_panzer');
+                const hp = parseMaxHp();
+                const stats = {
+                    level: level,
+                    hp: hp,
+                    dmgMin: dmgMin,
+                    dmgMax: dmgMax,
+                    armour: armour,
+                    str: num('#char_f0'),
+                    dex: num('#char_f1'),
+                    agi: num('#char_f2'),
+                    con: num('#char_f3'),
+                    cha: num('#char_f4'),
+                    int: num('#char_f5'),
+                    basicStr: parseBasic('#char_f0_tt'),
+                    basicDex: parseBasic('#char_f1_tt'),
+                    basicAgi: parseBasic('#char_f2_tt'),
+                    basicCon: parseBasic('#char_f3_tt'),
+                    basicCha: parseBasic('#char_f4_tt'),
+                    basicInt: parseBasic('#char_f5_tt'),
+                    url: window.location.href
+                };
+                sendResponse({ ok: true, stats: stats });
+            } catch (e) {
+                sendResponse({ ok: false, error: String(e) });
+            }
+            return true;
+        });
+    }
+
 })();

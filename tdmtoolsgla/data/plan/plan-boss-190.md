@@ -15,19 +15,17 @@ https://gladiatus.gamerz-bg.com/character-planner?s=N4IgbiBcBMA0IBsoEYCcBWeBnKBt
 
 ## 2. Lộ trình từng bước (Level 174 → Level 195)
 
-### Bước 1: Level 174 – 180
-- Giữ nguyên bộ 9 món hiện tại, farm EXP & gom Scroll ở trên.
+### Bước 1: Ngay từ Level 174 – 180 *(Đeo được đồ L183+)*
+- **Rèn & đeo Ring 2:** `Lucius Golden ring of Fortune` *(Đỏ, **L183**)* → thay cho `Sebastianus' Golden ring of Earth` (L152). *(Đeo được ngay mà không cần đợi L181, giữ `Block 50% MAX` bền tới L205+ và không bị `-36% Cha / -16 Int`.)*
+- Giữ nguyên 8 món còn lại, farm EXP & gom các Scroll ở trên cho các mốc tiếp theo.
 
-### Bước 2: Level 181 *(Đeo được đồ L197)*
-- **Rèn & đeo Ring 2:** `Lucius Golden ring of Ramparts` *(Đỏ, **L197**)* → thay cho `Sebastianus' Golden ring of Earth` (L152).
-
-### Bước 3: Level 186 *(Đeo được đồ L202)*
+### Bước 2: Level 186 *(Đeo được đồ L202)*
 - **Rèn & đeo Amulet:** `Sebastianus' Gold symbol of Fortune` *(Đỏ, **L202**)* → thay cho `Sebastianus' Gold symbol of Delicacy` (L125).
 
-### Bước 4: Level 193 *(Đeo được đồ L209)*
+### Bước 3: Level 193 *(Đeo được đồ L209)*
 - **Rèn Ring 1:** `Sebastianus' Golden ring of Threat` *(Đỏ, **L209**)* → thay cho `Sebastianus' Golden ring of Delicacy` (L125) *(nếu thấy `Int` bị hụt nhẹ thì cất kho đợi L195 mặc cùng lúc với `Weapon / Shield / Shoes`)*.
 
-### Bước 5: Level 195 *(Đeo được đồ L211 — Hoàn thiện trọn bộ)*
+### Bước 4: Level 195 *(Đeo được đồ L211 — Hoàn thiện trọn bộ)*
 Thay cùng lúc để bỏ hẳn `-26% Int` của `Nicodemus'` và kích hoạt `+82% Con / +80% Int`:
 - **Rèn & đeo Weapon:** `Sebastianus' Broad sword of Threat` *(Đỏ, **L211**, `+52 Damage`)* → thay cho `Nicodemus' Short dagger of Assassination` (L181).
 - **Rèn & đeo Shield:** `Lucius Wooden shield of Ramparts` *(Đỏ, **L197**, `+550 Armour`)* → thay cho `Aulus' Planks of the Inferno` (L179). *(Đặt `of Ramparts` ở Shield giúp **bỏ hoàn toàn `-36% Charisma`**.)*
@@ -43,7 +41,7 @@ Thay cùng lúc để bỏ hẳn `-26% Int` của `Nicodemus'` và kích hoạt 
 | **Chest** | `Lucius Leather armour of Fortune` | 183 | **Có sẵn (L174)** | `+550 Armour` |
 | **Helmet** | `Lucius Iron cap of Fortune` | 183 | **Có sẵn (L174)** | `+550 Armour` |
 | **Gloves** | `Lucius Leather gloves of Fortune` | 183 | **Có sẵn (L174)** | `+550 Armour` |
-| **Ring 2** | `Lucius Golden ring of Ramparts` | 197 | **Level 181** | — |
+| **Ring 2** | `Lucius Golden ring of Fortune` | 183 | **Đeo ngay (L174–180)** | — |
 | **Amulet** | `Sebastianus' Gold symbol of Fortune` | 202 | **Level 186** | — |
 | **Ring 1** | `Sebastianus' Golden ring of Threat` | 209 | **Level 193** *(hoặc L195)* | — |
 | **Shield** | `Lucius Wooden shield of Ramparts` | 197 | **Level 195** | `+550 Armour` |
@@ -53,17 +51,17 @@ Thay cùng lúc để bỏ hẳn `-26% Int` của `Nicodemus'` và kích hoạt 
 ---
 
 ## 4. Tổng chỉ số tại Level 195 – 198 (`0 BUFF`)
-- **Damage:** **`~1120 – 1255`**
+- **Damage:** **`~1112 – 1247`**
 - **Armour:** **`~50,000+`** *(hấp thụ `~679 – 836` sát thương)*
 - **Life Points:** **`~47,000 – 47,500`**
-- **Critical:** **`913 / 885`** (**50% MAX**)
-- **Block:** **`1077 / 1063`** ở L195 (**50% MAX**) | **`1079 / 1080`** ở L198 (**~49–50%**)
-- **Resilience:** **`443 / 351`** (**25% MAX**)
+- **Critical:** **`911 / 885`** (**50% MAX**)
+- **Block:** **`1121 / 1063`** ở L195 (**50% MAX**) | **`1121 / 1080`** ở L198 (**50% MAX**, giữ bền tới L205+)
+- **Resilience:** **`407 / 351`** (**25% MAX**)
 - **6 Chỉ số:**
-  - `Dexterity`: **`1657 / 1657`** (L195, dư `+632`) → **`1683 / 1683`** (L198, dư `+639`)
-  - `Agility`: **`1657 / 1657`** (L195, dư `+611`) → **`1683 / 1683`** (L198, dư `+619`)
-  - `Constitution`: **`1657 / 1657`** (L195, dư `+310`) → **`1683 / 1683`** (L198, dư `+318`)
-  - `Intelligence`: **`1657 / 1657`** (L195, dư `+66`) → **`1683 / 1683`** (L198, dư `+67`)
-  - `Strength`: **`~1308`** *(theo Basic 740)*
-  - `Charisma`: **`~1278–1308`** *(theo Basic 720–740)*
+  - `Dexterity`: **`1657 / 1657`** (L195, dư `+929`) → **`1683 / 1683`** (L198)
+  - `Agility`: **`1657 / 1657`** (L195, dư `+611`) → **`1683 / 1683`** (L198)
+  - `Constitution`: **`1657 / 1657`** (L195, dư `+273`) → **`1683 / 1683`** (L198)
+  - `Intelligence`: **`1657 / 1657`** (L195, dư `+82`) → **`1683 / 1683`** (L198)
+  - `Strength`: **`~1318`** *(theo Basic 740)*
+  - `Charisma`: **`~1308`** *(theo Basic 740)*
 - **Tỷ lệ thắng Boss `Togodumnus` (L190):** **`~89–90%` (`0 BUFF`)** | **`~94–96%` (`1 buff Agi` hoặc `Dex`)**

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>TDM Gladiatus — Boss Combat Simulator & Builder</title>
+    <style>
+        :root {
+            --bg: #14161a;
+            --card: #1d2026;
+            --border: #2e333d;
+            --text: #e2e6ee;
+            --muted: #939aa8;
+            --gold: #f0c44d;
+            --green: #4ade80;
+            --red: #f87171;
+            --blue: #60a5fa;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 13px;
+            background: var(--bg);
+            color: var(--text);
+        }
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--gold);
+            margin-right: auto;
+        }
+        button, select, input {
+            background: #252932;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+        button {
+            cursor: pointer;
+            font-weight: 600;
+        }
+        button:hover { background: #303642; }
+        button.primary {
+            background: #b8860b;
+            border-color: #d4a017;
+            color: #111;
+        }
+        button.primary:hover { background: #d4a017; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 1100px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .card h2 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 5px 6px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: middle;
+        }
+        th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; }
+        .slot-name { font-weight: 600; width: 70px; color: var(--gold); }
+        .ilvl { font-family: monospace; text-align: center; width: 46px; }
+        .ilvl.over { color: var(--red); font-weight: 700; }
+        select.affix { width: 145px; }
+        select.base { width: 140px; }
+        input.enchant { width: 64px; text-align: right; }
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .field label { font-size: 11px; color: var(--muted); }
+        .field input { width: 76px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .stat-box {
+            background: #16181d;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 7px 9px;
+        }
+        .stat-box .k { font-size: 11px; color: var(--muted); }
+        .stat-box .v { font-size: 14px; font-weight: 700; margin-top: 2px; }
+        .ok { color: var(--green); }
+        .warn { color: var(--gold); }
+        .bad { color: var(--red); }
+        .sim-result {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .sim-box {
+            background: #16181d;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+        }
+        .sim-box .big { font-size: 26px; font-weight: 800; }
+        .muted { color: var(--muted); font-size: 11px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>TDM Gladiatus — Boss Combat Simulator &amp; Gear Builder</h1>
+        <span class="muted">Preset nhanh:</span>
+        <button id="preset190Btn">Plan Boss 190 (L195)</button>
+        <button id="preset190Pa2Btn">Plan Boss 190 PA2 (L200)</button>
+        <button id="preset197Btn">Plan Boss 197 (L215)</button>
+        <button id="syncGameBtn" class="primary">Lấy stat từ tab Game</button>
+    </header>
+
+    <div class="grid">
+        <div>
+            <div class="card">
+                <h2>
+                    <span>Bộ 9 món trang bị (Red+ 100% Cond)</span>
+                    <span id="maxItemBadge" class="muted">Max Item Level: 196</span>
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Slot</th>
+                            <th>Phôi (Base)</th>
+                            <th>Prefix</th>
+                            <th>Suffix</th>
+                            <th>Lv</th>
+                            <th>Enchant</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gearBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div>
+            <div class="card">
+                <h2>Thông số nhân vật &amp; Buff</h2>
+                <div class="row">
+                    <div class="field"><label>Level</label><input id="charLevel" type="number" value="180" min="1" max="300"></div>
+                    <div class="field"><label>Str Base</label><input id="baseStr" type="number" value="740"></div>
+                    <div class="field"><label>Dex Base</label><input id="baseDex" type="number" value="900"></div>
+                    <div class="field"><label>Agi Base</label><input id="baseAgi" type="number" value="900"></div>
+                    <div class="field"><label>Con Base</label><input id="baseCon" type="number" value="900"></div>
+                    <div class="field"><label>Cha Base</label><input id="baseCha" type="number" value="740"></div>
+                    <div class="field"><label>Int Base</label><input id="baseInt" type="number" value="900"></div>
+                    <div class="field"><label>&nbsp;</label><button id="capBaseBtn" title="Đặt Dex/Agi/Con/Int = 5 * Level">Bám trần 5×Lv</button></div>
+                </div>
+                <div class="row">
+                    <div class="field"><label>+Buff Dex</label><input id="buffDex" type="number" value="0"></div>
+                    <div class="field"><label>+Buff Agi</label><input id="buffAgi" type="number" value="0"></div>
+                    <div class="field"><label>+Buff Dmg</label><input id="buffDmg" type="number" value="0"></div>
+                    <div class="field"><label>+Buff Arm</label><input id="buffArm" type="number" value="0"></div>
+                    <div class="field"><label>+Pacts HP</label><input id="pactHp" type="number" value="1700"></div>
+                    <div class="field"><label>&nbsp;</label><button id="clearBuffBtn" title="Đặt toàn bộ Buff = 0 và đưa stat game về trần 0 Buff">0 Buff</button></div>
+                </div>
+                <div class="stats-grid" id="summaryStats"></div>
+            </div>
+
+            <div class="card">
+                <h2>Mô phỏng đánh Boss (Monte Carlo)</h2>
+                <div class="row">
+                    <div class="field" style="flex:1">
+                        <label>Chọn Boss</label>
+                        <select id="bossSelect" style="width:100%"></select>
+                    </div>
+                    <div class="field">
+                        <label>Số trận</label>
+                        <select id="sampleSelect">
+                            <option value="5000">5,000</option>
+                            <option value="10000" selected>10,000</option>
+                            <option value="20000">20,000</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>&nbsp;</label>
+                        <button id="simulateBtn" class="primary">Chạy Mô Phỏng</button>
+                    </div>
+                </div>
+                <div id="bossInfo" class="muted" style="margin-bottom:6px;"></div>
+                <div class="sim-result">
+                    <div class="sim-box"><div class="muted">Wins</div><div id="winPct" class="big ok">—</div></div>
+                    <div class="sim-box"><div class="muted">Losses</div><div id="lossPct" class="big bad">—</div></div>
+                    <div class="sim-box"><div class="muted">Draws</div><div id="drawPct" class="big muted">—</div></div>
+                </div>
+                <div id="simDetails" class="muted" style="margin-top:8px; line-height:1.5;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/simulator.js"></script>
+</body>
+</html>

@@ -37,15 +37,20 @@ Nếu bạn muốn đánh **không cần Buff** (đã test thực tế đạt **
 - **6 Chỉ số chính (đều chạm trần `1,700 / 1,700`, cần tối thiểu `+700`):**
   - `Str`: `+830` | `Dex`: `+1,834` | `Agi`: `+1,052` | `Con`: `+928` | `Cha`: `+2,538` | `Int`: `+784`
 - **Tỷ lệ thắng Boss `Togodumnus` (L190):**
-  - **`0 BUFF` ở L200:** **`90%`**
+  - **`0 BUFF` ở L200 (giữ 3 món `Lucius` L183):** `~86.1%` *(mô phỏng 20 hiệp)* / **`~90%`** *(Fansite)*.
+  - **`0 BUFF` ở L200–L201 (nâng 3 món `Lucius` lên phôi L9–L10 + `+550 Armour`):** **`~87.5% – 88.2%+`** *(mô phỏng 20 hiệp)* / **`~92–93%`** *(Fansite)*:
+    - **Chest:** `Lucius Hard leather armour of Fortune` (**L192**, `+550 Armour`)
+    - **Helmet:** `Lucius Brass centurio of Fortune` (**L192**, `+550 Armour`)
+    - **Gloves:** `Lucius Plate gauntlets of Fortune` (**L191**, `+550 Armour`)
   - **`+1 buff Dex` ở L200:** **`~93–95%`**
 
 ---
 
-## 2. Lộ trình lên đồ từng bước (Level 180 → Level 200)
+## 2. Lộ trình lên đồ từng bước (Level 174 → Level 201)
 
-- **Bước 1 — Level 180 – 185:**
-  - Giữ nguyên bộ hiện tại (kèm 3 món `Lucius ... of Fortune` L183), tập trung farm EXP và gom các scroll **`Sebastianus'`**, **`Timotius'`**, **`Gratius'`**, **`of Ramparts`**, **`of Fortune`**, **`of Solitude`**, **`of the Eclipse`**.
+- **Bước 1 — Level 174 – 185:**
+  - Đeo `Lucius Golden ring of Fortune` (L183) để farm Boss `Taximagulus` (L178) & cày EXP, đồng thời giữ 3 món `Lucius ... of Fortune` (L183) đang có và gom các scroll **`Sebastianus'`**, **`Timotius'`**, **`Gratius'`**, **`of Ramparts`**, **`of Fortune`**, **`of Solitude`**, **`of the Eclipse`**.
+  - *(Tùy chọn từ L176+ nếu dư nguyên liệu):* Có thể nâng trước 3 món `Lucius ... of Fortune` lên phôi L9–L10 (`Plate gauntlets` L191, `Hard leather armour` L192, `Brass centurio` L192 + `+550 Armour`) để tăng thêm `~1,500` giáp.
 
 - **Bước 2 — Level 186 *(Đeo được đồ L202)*:**
   - **Rèn & đeo Ring 2:** `Sebastianus' Golden ring of Fortune` *(Đỏ, **L202**)* → thay cho `Sebastianus' Golden ring of Earth` (L152).
@@ -62,4 +67,4 @@ Nếu bạn muốn đánh **không cần Buff** (đã test thực tế đạt **
     - **Rèn & đeo Weapon:** `Sebastianus' Short dagger of Ramparts` *(Đỏ, **L216**, `+52 Damage`)* → thay cho `Nicodemus' Short dagger of Assassination` (L181).
     - **Rèn & đeo Shield:** `Sebastianus' Titanium Shield of Fortune` *(Đỏ, **L211**, `+550 Armour`)* → thay cho `Aulus' Planks of the Inferno` (L179).
     - **Rèn & đeo Shoes:** `Sebastianus' Plate boots of Fortune` *(Đỏ, **L211**, `+550 Armour`)* → thay cho `Aulus' Sandals of the Inferno` (L179).
-  - *Kết quả:* Hoàn thiện 9 món tại **Level 200**, chạm trần `Crit 50% / Block 50% / Res 25%` và toàn bộ 6 chỉ số → đạt **`90%` (`0 BUFF`)**.
+  - *Kết quả:* Hoàn thiện 9 món tại **Level 200–201**, chạm trần `Crit 50% / Block 50% / Res 25%` và toàn bộ 6 chỉ số → đạt **`~87.5–88.2%+`** (mô phỏng 20 hiệp, `0 BUFF`) / **`~92–93%`** (Fansite).
