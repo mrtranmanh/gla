@@ -1,0 +1,1028 @@
+[
+  {
+    "name": "Leather gloves",
+    "materials": "2× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 3,
+        "level": 1,
+        "value": 8,
+        "durability": "1779/1779",
+        "conditioning": "0/445"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 3,
+        "level": 1,
+        "value": 8,
+        "durability": "2669/2669",
+        "conditioning": "667/667"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 3,
+        "level": 1,
+        "value": 8,
+        "durability": "1779/1779",
+        "conditioning": "0/445"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 3,
+        "level": 1,
+        "value": 8,
+        "durability": "2669/2669",
+        "conditioning": "667/667"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 3,
+        "level": 1,
+        "value": 9,
+        "durability": "2670/2670",
+        "conditioning": "0/666"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 3,
+        "level": 1,
+        "value": 9,
+        "durability": "3559/3559",
+        "conditioning": "889/889"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 3,
+        "level": 1,
+        "value": 10,
+        "durability": "4450/4450",
+        "conditioning": "0/1111"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 4,
+        "level": 1,
+        "value": 10,
+        "durability": "5339/5339",
+        "conditioning": "1334/1334"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 4,
+        "level": 1,
+        "value": 12,
+        "durability": "5340/5340",
+        "conditioning": "0/1333"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 5,
+        "level": 1,
+        "value": 12,
+        "durability": "6230/6230",
+        "conditioning": "1555/1555"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 5,
+        "level": 1,
+        "value": 13,
+        "durability": "6231/6231",
+        "conditioning": "0/1555"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 6,
+        "level": 1,
+        "value": 13,
+        "durability": "7120/7120",
+        "conditioning": "1778/1778"
+      }
+    ]
+  },
+  {
+    "name": "Copper bracers",
+    "materials": "2× Copper, 1× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 6,
+        "level": 2,
+        "value": 22,
+        "durability": "3559/3559",
+        "conditioning": "0/890"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 6,
+        "level": 2,
+        "value": 22,
+        "durability": "5339/5339",
+        "conditioning": "1335/1335"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 6,
+        "level": 2,
+        "value": 22,
+        "durability": "3559/3559",
+        "conditioning": "0/890"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 6,
+        "level": 2,
+        "value": 22,
+        "durability": "5339/5339",
+        "conditioning": "1335/1335"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 6,
+        "level": 2,
+        "value": 25,
+        "durability": "5340/5340",
+        "conditioning": "0/1334"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 7,
+        "level": 2,
+        "value": 25,
+        "durability": "7119/7119",
+        "conditioning": "1779/1779"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 7,
+        "level": 2,
+        "value": 28,
+        "durability": "8900/8900",
+        "conditioning": "0/2224"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 9,
+        "level": 2,
+        "value": 28,
+        "durability": "10679/10679",
+        "conditioning": "2669/2669"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 9,
+        "level": 2,
+        "value": 32,
+        "durability": "10680/10680",
+        "conditioning": "0/2668"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 10,
+        "level": 2,
+        "value": 32,
+        "durability": "12460/12460",
+        "conditioning": "3113/3113"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 10,
+        "level": 2,
+        "value": 37,
+        "durability": "12461/12461",
+        "conditioning": "0/3113"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 12,
+        "level": 2,
+        "value": 37,
+        "durability": "14240/14240",
+        "conditioning": "3558/3558"
+      }
+    ]
+  },
+  {
+    "name": "Copper gloves",
+    "materials": "2× Copper, 2× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 9,
+        "level": 3,
+        "value": 39,
+        "durability": "5339/5339",
+        "conditioning": "0/1335"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 9,
+        "level": 3,
+        "value": 39,
+        "durability": "8009/8009",
+        "conditioning": "2002/2002"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 9,
+        "level": 3,
+        "value": 39,
+        "durability": "5339/5339",
+        "conditioning": "0/1335"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 10,
+        "level": 3,
+        "value": 39,
+        "durability": "8009/8009",
+        "conditioning": "2002/2002"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 10,
+        "level": 3,
+        "value": 45,
+        "durability": "8010/8010",
+        "conditioning": "0/2001"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 11,
+        "level": 3,
+        "value": 45,
+        "durability": "10679/10679",
+        "conditioning": "2669/2669"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 11,
+        "level": 3,
+        "value": 51,
+        "durability": "13350/13350",
+        "conditioning": "0/3336"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 13,
+        "level": 3,
+        "value": 51,
+        "durability": "16019/16019",
+        "conditioning": "4004/4004"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 13,
+        "level": 3,
+        "value": 58,
+        "durability": "16020/16020",
+        "conditioning": "0/4003"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 15,
+        "level": 3,
+        "value": 58,
+        "durability": "18690/18690",
+        "conditioning": "4670/4670"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 15,
+        "level": 3,
+        "value": 68,
+        "durability": "18691/18691",
+        "conditioning": "0/4670"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 18,
+        "level": 3,
+        "value": 68,
+        "durability": "21360/21360",
+        "conditioning": "5338/5338"
+      }
+    ]
+  },
+  {
+    "name": "Leather battle gloves",
+    "materials": "5× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 12,
+        "level": 4,
+        "value": 60,
+        "durability": "7119/7119",
+        "conditioning": "0/1780"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 12,
+        "level": 4,
+        "value": 60,
+        "durability": "10679/10679",
+        "conditioning": "2670/2670"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 12,
+        "level": 4,
+        "value": 60,
+        "durability": "7119/7119",
+        "conditioning": "0/1780"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 13,
+        "level": 4,
+        "value": 60,
+        "durability": "10679/10679",
+        "conditioning": "2670/2670"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 13,
+        "level": 4,
+        "value": 69,
+        "durability": "10680/10680",
+        "conditioning": "0/2669"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 15,
+        "level": 4,
+        "value": 69,
+        "durability": "14239/14239",
+        "conditioning": "3559/3559"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 15,
+        "level": 4,
+        "value": 78,
+        "durability": "17800/17800",
+        "conditioning": "0/4449"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 18,
+        "level": 4,
+        "value": 78,
+        "durability": "21359/21359",
+        "conditioning": "5339/5339"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 18,
+        "level": 4,
+        "value": 90,
+        "durability": "21360/21360",
+        "conditioning": "0/5338"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 21,
+        "level": 4,
+        "value": 90,
+        "durability": "24920/24920",
+        "conditioning": "6228/6228"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 21,
+        "level": 4,
+        "value": 104,
+        "durability": "24921/24921",
+        "conditioning": "0/6228"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 24,
+        "level": 4,
+        "value": 104,
+        "durability": "28480/28480",
+        "conditioning": "7118/7118"
+      }
+    ]
+  },
+  {
+    "name": "Leather bracers",
+    "materials": "3× Copper, 4× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 15,
+        "level": 5,
+        "value": 84,
+        "durability": "8899/8899",
+        "conditioning": "0/2225"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 15,
+        "level": 5,
+        "value": 84,
+        "durability": "13349/13349",
+        "conditioning": "3337/3337"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 15,
+        "level": 5,
+        "value": 84,
+        "durability": "8899/8899",
+        "conditioning": "0/2225"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 17,
+        "level": 5,
+        "value": 84,
+        "durability": "13349/13349",
+        "conditioning": "3337/3337"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 17,
+        "level": 5,
+        "value": 96,
+        "durability": "13350/13350",
+        "conditioning": "0/3336"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 19,
+        "level": 5,
+        "value": 96,
+        "durability": "17799/17799",
+        "conditioning": "4449/4449"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 19,
+        "level": 5,
+        "value": 108,
+        "durability": "22250/22250",
+        "conditioning": "0/5561"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 22,
+        "level": 5,
+        "value": 108,
+        "durability": "26699/26699",
+        "conditioning": "6674/6674"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 22,
+        "level": 5,
+        "value": 125,
+        "durability": "26700/26700",
+        "conditioning": "0/6673"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 26,
+        "level": 5,
+        "value": 125,
+        "durability": "31150/31150",
+        "conditioning": "7785/7785"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 26,
+        "level": 5,
+        "value": 146,
+        "durability": "31151/31151",
+        "conditioning": "0/7785"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 30,
+        "level": 5,
+        "value": 146,
+        "durability": "35600/35600",
+        "conditioning": "8898/8898"
+      }
+    ]
+  },
+  {
+    "name": "Iron gauntlets",
+    "materials": "5× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 18,
+        "level": 6,
+        "value": 110,
+        "durability": "10679/10679",
+        "conditioning": "0/2670"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 18,
+        "level": 6,
+        "value": 110,
+        "durability": "16019/16019",
+        "conditioning": "4005/4005"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 18,
+        "level": 6,
+        "value": 110,
+        "durability": "10679/10679",
+        "conditioning": "0/2670"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 20,
+        "level": 6,
+        "value": 110,
+        "durability": "16019/16019",
+        "conditioning": "4005/4005"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 20,
+        "level": 6,
+        "value": 126,
+        "durability": "16020/16020",
+        "conditioning": "0/4004"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 23,
+        "level": 6,
+        "value": 126,
+        "durability": "21359/21359",
+        "conditioning": "5339/5339"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 23,
+        "level": 6,
+        "value": 142,
+        "durability": "26700/26700",
+        "conditioning": "0/6674"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 27,
+        "level": 6,
+        "value": 142,
+        "durability": "32039/32039",
+        "conditioning": "8009/8009"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 27,
+        "level": 6,
+        "value": 164,
+        "durability": "32040/32040",
+        "conditioning": "0/8008"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 31,
+        "level": 6,
+        "value": 164,
+        "durability": "37380/37380",
+        "conditioning": "9343/9343"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 31,
+        "level": 6,
+        "value": 191,
+        "durability": "37381/37381",
+        "conditioning": "0/9343"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 36,
+        "level": 6,
+        "value": 191,
+        "durability": "42720/42720",
+        "conditioning": "10678/10678"
+      }
+    ]
+  },
+  {
+    "name": "Studded gloves",
+    "materials": "1× Copper, 5× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 21,
+        "level": 7,
+        "value": 138,
+        "durability": "12459/12459",
+        "conditioning": "0/3115"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 21,
+        "level": 7,
+        "value": 138,
+        "durability": "18689/18689",
+        "conditioning": "4672/4672"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 21,
+        "level": 7,
+        "value": 138,
+        "durability": "12459/12459",
+        "conditioning": "0/3115"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 24,
+        "level": 7,
+        "value": 138,
+        "durability": "18689/18689",
+        "conditioning": "4672/4672"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 24,
+        "level": 7,
+        "value": 159,
+        "durability": "18690/18690",
+        "conditioning": "0/4671"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 27,
+        "level": 7,
+        "value": 159,
+        "durability": "24919/24919",
+        "conditioning": "6229/6229"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 27,
+        "level": 7,
+        "value": 179,
+        "durability": "31150/31150",
+        "conditioning": "0/7786"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 31,
+        "level": 7,
+        "value": 179,
+        "durability": "37379/37379",
+        "conditioning": "9344/9344"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 31,
+        "level": 7,
+        "value": 207,
+        "durability": "37380/37380",
+        "conditioning": "0/9343"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 36,
+        "level": 7,
+        "value": 207,
+        "durability": "43610/43610",
+        "conditioning": "10900/10900"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 36,
+        "level": 7,
+        "value": 241,
+        "durability": "43611/43611",
+        "conditioning": "0/10900"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 42,
+        "level": 7,
+        "value": 241,
+        "durability": "49840/49840",
+        "conditioning": "12458/12458"
+      }
+    ]
+  },
+  {
+    "name": "Plate bracers",
+    "materials": "6× Leather, 4× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 24,
+        "level": 8,
+        "value": 169,
+        "durability": "14238/14238",
+        "conditioning": "0/3560"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 24,
+        "level": 8,
+        "value": 169,
+        "durability": "21357/21357",
+        "conditioning": "5340/5340"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 24,
+        "level": 8,
+        "value": 169,
+        "durability": "14238/14238",
+        "conditioning": "0/3560"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 27,
+        "level": 8,
+        "value": 169,
+        "durability": "21357/21357",
+        "conditioning": "5340/5340"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 27,
+        "level": 8,
+        "value": 194,
+        "durability": "21358/21358",
+        "conditioning": "0/5339"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 31,
+        "level": 8,
+        "value": 194,
+        "durability": "28477/28477",
+        "conditioning": "7119/7119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 31,
+        "level": 8,
+        "value": 219,
+        "durability": "35597/35597",
+        "conditioning": "0/8899"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 36,
+        "level": 8,
+        "value": 219,
+        "durability": "42716/42716",
+        "conditioning": "10679/10679"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 36,
+        "level": 8,
+        "value": 253,
+        "durability": "42717/42717",
+        "conditioning": "0/10678"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 42,
+        "level": 8,
+        "value": 253,
+        "durability": "49836/49836",
+        "conditioning": "12458/12458"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 42,
+        "level": 8,
+        "value": 295,
+        "durability": "49837/49837",
+        "conditioning": "0/12458"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 48,
+        "level": 8,
+        "value": 295,
+        "durability": "56956/56956",
+        "conditioning": "14238/14238"
+      }
+    ]
+  },
+  {
+    "name": "Plate gauntlets",
+    "materials": "7× Leather, 5× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 27,
+        "level": 9,
+        "value": 201,
+        "durability": "16018/16018",
+        "conditioning": "0/4005"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 27,
+        "level": 9,
+        "value": 201,
+        "durability": "24027/24027",
+        "conditioning": "6007/6007"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 27,
+        "level": 9,
+        "value": 201,
+        "durability": "16018/16018",
+        "conditioning": "0/4005"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 31,
+        "level": 9,
+        "value": 201,
+        "durability": "24027/24027",
+        "conditioning": "6007/6007"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 31,
+        "level": 9,
+        "value": 231,
+        "durability": "24028/24028",
+        "conditioning": "0/6006"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 35,
+        "level": 9,
+        "value": 231,
+        "durability": "32037/32037",
+        "conditioning": "8009/8009"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 35,
+        "level": 9,
+        "value": 261,
+        "durability": "40047/40047",
+        "conditioning": "0/10011"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 40,
+        "level": 9,
+        "value": 261,
+        "durability": "48056/48056",
+        "conditioning": "12014/12014"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 40,
+        "level": 9,
+        "value": 301,
+        "durability": "48057/48057",
+        "conditioning": "0/12013"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 47,
+        "level": 9,
+        "value": 301,
+        "durability": "56066/56066",
+        "conditioning": "14015/14015"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 47,
+        "level": 9,
+        "value": 351,
+        "durability": "56067/56067",
+        "conditioning": "0/14015"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 54,
+        "level": 9,
+        "value": 351,
+        "durability": "64076/64076",
+        "conditioning": "16018/16018"
+      }
+    ]
+  }
+]

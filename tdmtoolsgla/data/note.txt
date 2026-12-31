@@ -3,3 +3,8 @@ Armour không có % Agi
 Shoes không có % Dex
 Rings không có % Strength
 Amulets	không có % Strength
+
+Công thức tính Armour khi ghép Prefix/Suffix (theo Item Level L):
+- Hệ số phẩm chất (so với Trắng = 1.0): Đỏ (Red) = x1.75 | Đỏ + 100% Cond (Red+) = x2.0
+- Giáp nền Chest (Trắng) ≈ Base0 + 10*(L - 1) + 0.05*L*(L - 1)  (nhân x2 cho Red+)
+- Tổng Armour 1 món = Giáp nền(L) + (Armour Prefix + Armour Suffix) * Hệ số phẩm chất + Đá khảm

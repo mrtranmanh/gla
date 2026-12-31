@@ -1,0 +1,1370 @@
+[
+  {
+    "name": "Rags",
+    "materials": "2× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 10,
+        "level": 1,
+        "value": 12,
+        "durability": "1072/1072",
+        "conditioning": "0/269"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 10,
+        "level": 1,
+        "value": 12,
+        "durability": "1608/1608",
+        "conditioning": "403/403"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 10,
+        "level": 1,
+        "value": 12,
+        "durability": "1072/1072",
+        "conditioning": "0/269"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 11,
+        "level": 1,
+        "value": 12,
+        "durability": "1608/1608",
+        "conditioning": "403/403"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 11,
+        "level": 1,
+        "value": 14,
+        "durability": "1609/1609",
+        "conditioning": "0/402"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 13,
+        "level": 1,
+        "value": 14,
+        "durability": "2145/2145",
+        "conditioning": "537/537"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 13,
+        "level": 1,
+        "value": 16,
+        "durability": "2682/2682",
+        "conditioning": "0/671"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 15,
+        "level": 1,
+        "value": 16,
+        "durability": "3218/3218",
+        "conditioning": "806/806"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 15,
+        "level": 1,
+        "value": 18,
+        "durability": "3219/3219",
+        "conditioning": "0/805"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 17,
+        "level": 1,
+        "value": 18,
+        "durability": "3755/3755",
+        "conditioning": "939/939"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 17,
+        "level": 1,
+        "value": 21,
+        "durability": "3756/3756",
+        "conditioning": "0/939"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 20,
+        "level": 1,
+        "value": 21,
+        "durability": "4292/4292",
+        "conditioning": "1074/1074"
+      }
+    ]
+  },
+  {
+    "name": "Leather armour",
+    "materials": "1× Copper, 1× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 15,
+        "level": 1,
+        "value": 12,
+        "durability": "1314/1314",
+        "conditioning": "0/329"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 15,
+        "level": 1,
+        "value": 12,
+        "durability": "1971/1971",
+        "conditioning": "493/493"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 15,
+        "level": 1,
+        "value": 12,
+        "durability": "1314/1314",
+        "conditioning": "0/329"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 17,
+        "level": 1,
+        "value": 12,
+        "durability": "1971/1971",
+        "conditioning": "493/493"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 17,
+        "level": 1,
+        "value": 14,
+        "durability": "1972/1972",
+        "conditioning": "0/492"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 19,
+        "level": 1,
+        "value": 14,
+        "durability": "2629/2629",
+        "conditioning": "657/657"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 19,
+        "level": 1,
+        "value": 16,
+        "durability": "3287/3287",
+        "conditioning": "0/821"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 22,
+        "level": 1,
+        "value": 16,
+        "durability": "3944/3944",
+        "conditioning": "986/986"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 22,
+        "level": 1,
+        "value": 18,
+        "durability": "3945/3945",
+        "conditioning": "0/985"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 26,
+        "level": 1,
+        "value": 18,
+        "durability": "4602/4602",
+        "conditioning": "1149/1149"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 26,
+        "level": 1,
+        "value": 21,
+        "durability": "4603/4603",
+        "conditioning": "0/1149"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 30,
+        "level": 1,
+        "value": 21,
+        "durability": "5260/5260",
+        "conditioning": "1314/1314"
+      }
+    ]
+  },
+  {
+    "name": "Double leather",
+    "materials": "1× Copper, 2× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 20,
+        "level": 2,
+        "value": 33,
+        "durability": "2839/2839",
+        "conditioning": "0/710"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 20,
+        "level": 2,
+        "value": 33,
+        "durability": "4259/4259",
+        "conditioning": "1065/1065"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 20,
+        "level": 2,
+        "value": 33,
+        "durability": "2839/2839",
+        "conditioning": "0/710"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 23,
+        "level": 2,
+        "value": 33,
+        "durability": "4259/4259",
+        "conditioning": "1065/1065"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 23,
+        "level": 2,
+        "value": 38,
+        "durability": "4260/4260",
+        "conditioning": "0/1064"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 26,
+        "level": 2,
+        "value": 38,
+        "durability": "5679/5679",
+        "conditioning": "1419/1419"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 26,
+        "level": 2,
+        "value": 43,
+        "durability": "7100/7100",
+        "conditioning": "0/1774"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 30,
+        "level": 2,
+        "value": 43,
+        "durability": "8519/8519",
+        "conditioning": "2129/2129"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 30,
+        "level": 2,
+        "value": 50,
+        "durability": "8520/8520",
+        "conditioning": "0/2128"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 35,
+        "level": 2,
+        "value": 50,
+        "durability": "9940/9940",
+        "conditioning": "2483/2483"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 35,
+        "level": 2,
+        "value": 58,
+        "durability": "9941/9941",
+        "conditioning": "0/2483"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 40,
+        "level": 2,
+        "value": 58,
+        "durability": "11360/11360",
+        "conditioning": "2838/2838"
+      }
+    ]
+  },
+  {
+    "name": "Copper shoulders",
+    "materials": "2× Copper, 1× Leather, 2× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 30,
+        "level": 3,
+        "value": 61,
+        "durability": "4829/4829",
+        "conditioning": "0/1208"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 30,
+        "level": 3,
+        "value": 61,
+        "durability": "7244/7244",
+        "conditioning": "1812/1812"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 30,
+        "level": 3,
+        "value": 61,
+        "durability": "4829/4829",
+        "conditioning": "0/1208"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 34,
+        "level": 3,
+        "value": 61,
+        "durability": "7244/7244",
+        "conditioning": "1812/1812"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 34,
+        "level": 3,
+        "value": 70,
+        "durability": "7245/7245",
+        "conditioning": "0/1811"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 39,
+        "level": 3,
+        "value": 70,
+        "durability": "9659/9659",
+        "conditioning": "2415/2415"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 39,
+        "level": 3,
+        "value": 79,
+        "durability": "12075/12075",
+        "conditioning": "0/3019"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 45,
+        "level": 3,
+        "value": 79,
+        "durability": "14489/14489",
+        "conditioning": "3623/3623"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 45,
+        "level": 3,
+        "value": 91,
+        "durability": "14490/14490",
+        "conditioning": "0/3622"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 52,
+        "level": 3,
+        "value": 91,
+        "durability": "16905/16905",
+        "conditioning": "4226/4226"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 52,
+        "level": 3,
+        "value": 106,
+        "durability": "16906/16906",
+        "conditioning": "0/4226"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 60,
+        "level": 3,
+        "value": 106,
+        "durability": "19320/19320",
+        "conditioning": "4830/4830"
+      }
+    ]
+  },
+  {
+    "name": "Half plate",
+    "materials": "5× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 40,
+        "level": 4,
+        "value": 93,
+        "durability": "7436/7436",
+        "conditioning": "0/1859"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 40,
+        "level": 4,
+        "value": 93,
+        "durability": "11154/11154",
+        "conditioning": "2788/2788"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 40,
+        "level": 4,
+        "value": 93,
+        "durability": "7436/7436",
+        "conditioning": "0/1859"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 46,
+        "level": 4,
+        "value": 93,
+        "durability": "11154/11154",
+        "conditioning": "2788/2788"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 46,
+        "level": 4,
+        "value": 107,
+        "durability": "11155/11155",
+        "conditioning": "0/2787"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 52,
+        "level": 4,
+        "value": 107,
+        "durability": "14873/14873",
+        "conditioning": "3717/3717"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 52,
+        "level": 4,
+        "value": 121,
+        "durability": "18592/18592",
+        "conditioning": "0/4646"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 60,
+        "level": 4,
+        "value": 121,
+        "durability": "22310/22310",
+        "conditioning": "5576/5576"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 60,
+        "level": 4,
+        "value": 139,
+        "durability": "22311/22311",
+        "conditioning": "0/5575"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 70,
+        "level": 4,
+        "value": 139,
+        "durability": "26029/26029",
+        "conditioning": "6504/6504"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 70,
+        "level": 4,
+        "value": 162,
+        "durability": "26030/26030",
+        "conditioning": "0/6504"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 80,
+        "level": 4,
+        "value": 162,
+        "durability": "29748/29748",
+        "conditioning": "7434/7434"
+      }
+    ]
+  },
+  {
+    "name": "Crocodile Plate Armour",
+    "materials": "3× Leather, 2× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 40,
+        "level": 4,
+        "value": 93,
+        "durability": "7436/7436",
+        "conditioning": "0/1859"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 40,
+        "level": 4,
+        "value": 93,
+        "durability": "11154/11154",
+        "conditioning": "2788/2788"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 40,
+        "level": 4,
+        "value": 93,
+        "durability": "7436/7436",
+        "conditioning": "0/1859"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 46,
+        "level": 4,
+        "value": 93,
+        "durability": "11154/11154",
+        "conditioning": "2788/2788"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 46,
+        "level": 4,
+        "value": 107,
+        "durability": "11155/11155",
+        "conditioning": "0/2787"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 52,
+        "level": 4,
+        "value": 107,
+        "durability": "14873/14873",
+        "conditioning": "3717/3717"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 52,
+        "level": 4,
+        "value": 121,
+        "durability": "18592/18592",
+        "conditioning": "0/4646"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 60,
+        "level": 4,
+        "value": 121,
+        "durability": "22310/22310",
+        "conditioning": "5576/5576"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 60,
+        "level": 4,
+        "value": 139,
+        "durability": "22311/22311",
+        "conditioning": "0/5575"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 70,
+        "level": 4,
+        "value": 139,
+        "durability": "26029/26029",
+        "conditioning": "6504/6504"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 70,
+        "level": 4,
+        "value": 162,
+        "durability": "26030/26030",
+        "conditioning": "0/6504"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 80,
+        "level": 4,
+        "value": 162,
+        "durability": "29748/29748",
+        "conditioning": "7434/7434"
+      }
+    ]
+  },
+  {
+    "name": "Copper plate",
+    "materials": "5× Copper, 2× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 50,
+        "level": 5,
+        "value": 130,
+        "durability": "9294/9294",
+        "conditioning": "0/2324"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 50,
+        "level": 5,
+        "value": 130,
+        "durability": "13941/13941",
+        "conditioning": "3486/3486"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 50,
+        "level": 5,
+        "value": 130,
+        "durability": "9294/9294",
+        "conditioning": "0/2324"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 57,
+        "level": 5,
+        "value": 130,
+        "durability": "13941/13941",
+        "conditioning": "3486/3486"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 57,
+        "level": 5,
+        "value": 149,
+        "durability": "13942/13942",
+        "conditioning": "0/3485"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 65,
+        "level": 5,
+        "value": 149,
+        "durability": "18589/18589",
+        "conditioning": "4647/4647"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 65,
+        "level": 5,
+        "value": 168,
+        "durability": "23237/23237",
+        "conditioning": "0/5809"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 75,
+        "level": 5,
+        "value": 168,
+        "durability": "27884/27884",
+        "conditioning": "6971/6971"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 75,
+        "level": 5,
+        "value": 194,
+        "durability": "27885/27885",
+        "conditioning": "0/6970"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 87,
+        "level": 5,
+        "value": 194,
+        "durability": "32532/32532",
+        "conditioning": "8132/8132"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 87,
+        "level": 5,
+        "value": 226,
+        "durability": "32533/32533",
+        "conditioning": "0/8132"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 100,
+        "level": 5,
+        "value": 226,
+        "durability": "37180/37180",
+        "conditioning": "9294/9294"
+      }
+    ]
+  },
+  {
+    "name": "Chainmail armour",
+    "materials": "3× Copper, 5× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 60,
+        "level": 6,
+        "value": 170,
+        "durability": "11153/11153",
+        "conditioning": "0/2789"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 60,
+        "level": 6,
+        "value": 170,
+        "durability": "16730/16730",
+        "conditioning": "4183/4183"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 60,
+        "level": 6,
+        "value": 170,
+        "durability": "11153/11153",
+        "conditioning": "0/2789"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 69,
+        "level": 6,
+        "value": 170,
+        "durability": "16730/16730",
+        "conditioning": "4183/4183"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 69,
+        "level": 6,
+        "value": 196,
+        "durability": "16731/16731",
+        "conditioning": "0/4182"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 78,
+        "level": 6,
+        "value": 196,
+        "durability": "22307/22307",
+        "conditioning": "5577/5577"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 78,
+        "level": 6,
+        "value": 221,
+        "durability": "27885/27885",
+        "conditioning": "0/6971"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 90,
+        "level": 6,
+        "value": 221,
+        "durability": "33461/33461",
+        "conditioning": "8366/8366"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 90,
+        "level": 6,
+        "value": 255,
+        "durability": "33462/33462",
+        "conditioning": "0/8365"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 105,
+        "level": 6,
+        "value": 255,
+        "durability": "39039/39039",
+        "conditioning": "9759/9759"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 105,
+        "level": 6,
+        "value": 298,
+        "durability": "39040/39040",
+        "conditioning": "0/9759"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 120,
+        "level": 6,
+        "value": 298,
+        "durability": "44616/44616",
+        "conditioning": "11154/11154"
+      }
+    ]
+  },
+  {
+    "name": "Iron plate",
+    "materials": "3× Copper, 6× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 70,
+        "level": 7,
+        "value": 214,
+        "durability": "13012/13012",
+        "conditioning": "0/3254"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 70,
+        "level": 7,
+        "value": 214,
+        "durability": "19518/19518",
+        "conditioning": "4881/4881"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 70,
+        "level": 7,
+        "value": 214,
+        "durability": "13012/13012",
+        "conditioning": "0/3254"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 80,
+        "level": 7,
+        "value": 214,
+        "durability": "19518/19518",
+        "conditioning": "4881/4881"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 80,
+        "level": 7,
+        "value": 246,
+        "durability": "19519/19519",
+        "conditioning": "0/4880"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 91,
+        "level": 7,
+        "value": 246,
+        "durability": "26025/26025",
+        "conditioning": "6507/6507"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 91,
+        "level": 7,
+        "value": 279,
+        "durability": "32532/32532",
+        "conditioning": "0/8134"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 105,
+        "level": 7,
+        "value": 279,
+        "durability": "39038/39038",
+        "conditioning": "9761/9761"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 105,
+        "level": 7,
+        "value": 321,
+        "durability": "39039/39039",
+        "conditioning": "0/9760"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 122,
+        "level": 7,
+        "value": 321,
+        "durability": "45545/45545",
+        "conditioning": "11387/11387"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 122,
+        "level": 7,
+        "value": 375,
+        "durability": "45546/45546",
+        "conditioning": "0/11387"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 140,
+        "level": 7,
+        "value": 375,
+        "durability": "52052/52052",
+        "conditioning": "13014/13014"
+      }
+    ]
+  },
+  {
+    "name": "Full plate",
+    "materials": "2× Copper, 2× Leather, 7× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 80,
+        "level": 8,
+        "value": 262,
+        "durability": "14872/14872",
+        "conditioning": "0/3718"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 80,
+        "level": 8,
+        "value": 262,
+        "durability": "22308/22308",
+        "conditioning": "5577/5577"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 80,
+        "level": 8,
+        "value": 262,
+        "durability": "14872/14872",
+        "conditioning": "0/3718"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 92,
+        "level": 8,
+        "value": 262,
+        "durability": "22308/22308",
+        "conditioning": "5577/5577"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 92,
+        "level": 8,
+        "value": 301,
+        "durability": "22309/22309",
+        "conditioning": "0/5576"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 104,
+        "level": 8,
+        "value": 301,
+        "durability": "29745/29745",
+        "conditioning": "7435/7435"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 104,
+        "level": 8,
+        "value": 340,
+        "durability": "37182/37182",
+        "conditioning": "0/9294"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 120,
+        "level": 8,
+        "value": 340,
+        "durability": "44618/44618",
+        "conditioning": "11153/11153"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 120,
+        "level": 8,
+        "value": 393,
+        "durability": "44619/44619",
+        "conditioning": "0/11152"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 140,
+        "level": 8,
+        "value": 393,
+        "durability": "52055/52055",
+        "conditioning": "13011/13011"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 140,
+        "level": 8,
+        "value": 458,
+        "durability": "52056/52056",
+        "conditioning": "0/13011"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 160,
+        "level": 8,
+        "value": 458,
+        "durability": "59492/59492",
+        "conditioning": "14870/14870"
+      }
+    ]
+  },
+  {
+    "name": "Iron shoulders",
+    "materials": "2× Copper, 2× Leather, 7× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 90,
+        "level": 9,
+        "value": 312,
+        "durability": "16731/16731",
+        "conditioning": "0/4183"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 90,
+        "level": 9,
+        "value": 312,
+        "durability": "25097/25097",
+        "conditioning": "6274/6274"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 90,
+        "level": 9,
+        "value": 312,
+        "durability": "16731/16731",
+        "conditioning": "0/4183"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 103,
+        "level": 9,
+        "value": 312,
+        "durability": "25097/25097",
+        "conditioning": "6274/6274"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 103,
+        "level": 9,
+        "value": 359,
+        "durability": "25098/25098",
+        "conditioning": "0/6273"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 117,
+        "level": 9,
+        "value": 359,
+        "durability": "33463/33463",
+        "conditioning": "8365/8365"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 117,
+        "level": 9,
+        "value": 406,
+        "durability": "41830/41830",
+        "conditioning": "0/10456"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 135,
+        "level": 9,
+        "value": 406,
+        "durability": "50195/50195",
+        "conditioning": "12548/12548"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 135,
+        "level": 9,
+        "value": 468,
+        "durability": "50196/50196",
+        "conditioning": "0/12547"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 157,
+        "level": 9,
+        "value": 468,
+        "durability": "58562/58562",
+        "conditioning": "14638/14638"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 157,
+        "level": 9,
+        "value": 546,
+        "durability": "58563/58563",
+        "conditioning": "0/14638"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 180,
+        "level": 9,
+        "value": 546,
+        "durability": "66928/66928",
+        "conditioning": "16730/16730"
+      }
+    ]
+  },
+  {
+    "name": "Hard leather armour",
+    "materials": "12× Leather",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "armour": 100,
+        "level": 10,
+        "value": 366,
+        "durability": "18589/18589",
+        "conditioning": "0/4648"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "armour": 100,
+        "level": 10,
+        "value": 366,
+        "durability": "27884/27884",
+        "conditioning": "6972/6972"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "armour": 100,
+        "level": 10,
+        "value": 366,
+        "durability": "18589/18589",
+        "conditioning": "0/4648"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "armour": 114,
+        "level": 10,
+        "value": 366,
+        "durability": "27884/27884",
+        "conditioning": "6972/6972"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "armour": 114,
+        "level": 10,
+        "value": 421,
+        "durability": "27885/27885",
+        "conditioning": "0/6971"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "armour": 130,
+        "level": 10,
+        "value": 421,
+        "durability": "37179/37179",
+        "conditioning": "9295/9295"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "armour": 130,
+        "level": 10,
+        "value": 475,
+        "durability": "46475/46475",
+        "conditioning": "0/11619"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "armour": 150,
+        "level": 10,
+        "value": 475,
+        "durability": "55769/55769",
+        "conditioning": "13943/13943"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "armour": 150,
+        "level": 10,
+        "value": 548,
+        "durability": "55770/55770",
+        "conditioning": "0/13942"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "armour": 175,
+        "level": 10,
+        "value": 548,
+        "durability": "65065/65065",
+        "conditioning": "16266/16266"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "armour": 175,
+        "level": 10,
+        "value": 640,
+        "durability": "65066/65066",
+        "conditioning": "0/16266"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "armour": 200,
+        "level": 10,
+        "value": 640,
+        "durability": "74360/74360",
+        "conditioning": "18590/18590"
+      }
+    ]
+  }
+]
