@@ -1,0 +1,2522 @@
+[
+  {
+    "name": "Club",
+    "materials": "2× Wood",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 18,
+        "durability": "1072/1072",
+        "conditioning": "0/269"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 18,
+        "durability": "1608/1608",
+        "conditioning": "403/403"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 18,
+        "durability": "1072/1072",
+        "conditioning": "0/269"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 18,
+        "durability": "1608/1608",
+        "conditioning": "403/403"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 21,
+        "durability": "1609/1609",
+        "conditioning": "0/402"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 21,
+        "durability": "2145/2145",
+        "conditioning": "537/537"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 24,
+        "durability": "2682/2682",
+        "conditioning": "0/671"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 24,
+        "durability": "3218/3218",
+        "conditioning": "806/806"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 27,
+        "durability": "3219/3219",
+        "conditioning": "0/805"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 5,
+        "level": 1,
+        "value": 27,
+        "durability": "3755/3755",
+        "conditioning": "939/939"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 5,
+        "level": 1,
+        "value": 32,
+        "durability": "3756/3756",
+        "conditioning": "0/939"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 1,
+        "value": 32,
+        "durability": "4292/4292",
+        "conditioning": "1074/1074"
+      }
+    ]
+  },
+  {
+    "name": "Short sword",
+    "materials": "1× Leather, 1× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 2,
+        "level": 1,
+        "value": 18,
+        "durability": "1314/1314",
+        "conditioning": "0/329"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 2,
+        "level": 1,
+        "value": 18,
+        "durability": "1971/1971",
+        "conditioning": "493/493"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 2,
+        "level": 1,
+        "value": 18,
+        "durability": "1314/1314",
+        "conditioning": "0/329"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 2,
+        "level": 1,
+        "value": 18,
+        "durability": "1971/1971",
+        "conditioning": "493/493"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 2,
+        "level": 1,
+        "value": 21,
+        "durability": "1972/1972",
+        "conditioning": "0/492"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 2,
+        "level": 1,
+        "value": 21,
+        "durability": "2629/2629",
+        "conditioning": "657/657"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 2,
+        "level": 1,
+        "value": 24,
+        "durability": "3287/3287",
+        "conditioning": "0/821"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 24,
+        "durability": "3944/3944",
+        "conditioning": "986/986"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 27,
+        "durability": "3945/3945",
+        "conditioning": "0/985"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 27,
+        "durability": "4602/4602",
+        "conditioning": "1149/1149"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 1,
+        "value": 32,
+        "durability": "4603/4603",
+        "conditioning": "0/1149"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 32,
+        "durability": "5260/5260",
+        "conditioning": "1314/1314"
+      }
+    ]
+  },
+  {
+    "name": "Short dagger",
+    "materials": "1× Leather, 1× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 18,
+        "durability": "1419/1419",
+        "conditioning": "0/355"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 18,
+        "durability": "2129/2129",
+        "conditioning": "532/532"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 18,
+        "durability": "1419/1419",
+        "conditioning": "0/355"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 18,
+        "durability": "2129/2129",
+        "conditioning": "532/532"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 1,
+        "value": 21,
+        "durability": "2130/2130",
+        "conditioning": "0/531"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 5,
+        "level": 1,
+        "value": 21,
+        "durability": "2839/2839",
+        "conditioning": "709/709"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 5,
+        "level": 1,
+        "value": 24,
+        "durability": "3550/3550",
+        "conditioning": "0/886"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 1,
+        "value": 24,
+        "durability": "4259/4259",
+        "conditioning": "1064/1064"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 1,
+        "value": 27,
+        "durability": "4260/4260",
+        "conditioning": "0/1063"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 7,
+        "level": 1,
+        "value": 27,
+        "durability": "4970/4970",
+        "conditioning": "1240/1240"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 7,
+        "level": 1,
+        "value": 32,
+        "durability": "4971/4971",
+        "conditioning": "0/1240"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 8,
+        "level": 1,
+        "value": 32,
+        "durability": "5680/5680",
+        "conditioning": "1418/1418"
+      }
+    ]
+  },
+  {
+    "name": "Battle sickle",
+    "materials": "1× Wood, 2× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 2,
+        "value": 51,
+        "durability": "3072/3072",
+        "conditioning": "0/769"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 2,
+        "value": 51,
+        "durability": "4608/4608",
+        "conditioning": "1153/1153"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 2,
+        "value": 51,
+        "durability": "3072/3072",
+        "conditioning": "0/769"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 2,
+        "value": 51,
+        "durability": "4608/4608",
+        "conditioning": "1153/1153"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 4,
+        "level": 2,
+        "value": 59,
+        "durability": "4609/4609",
+        "conditioning": "0/1152"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 5,
+        "level": 2,
+        "value": 59,
+        "durability": "6145/6145",
+        "conditioning": "1537/1537"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 5,
+        "level": 2,
+        "value": 66,
+        "durability": "7682/7682",
+        "conditioning": "0/1921"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 2,
+        "value": 66,
+        "durability": "9218/9218",
+        "conditioning": "2306/2306"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 2,
+        "value": 76,
+        "durability": "9219/9219",
+        "conditioning": "0/2305"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 7,
+        "level": 2,
+        "value": 76,
+        "durability": "10755/10755",
+        "conditioning": "2689/2689"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 7,
+        "level": 2,
+        "value": 89,
+        "durability": "10756/10756",
+        "conditioning": "0/2689"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 8,
+        "level": 2,
+        "value": 89,
+        "durability": "12292/12292",
+        "conditioning": "3074/3074"
+      }
+    ]
+  },
+  {
+    "name": "Broad sword",
+    "materials": "1× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 4,
+        "level": 3,
+        "value": 93,
+        "durability": "3809/3809",
+        "conditioning": "0/953"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 4,
+        "level": 3,
+        "value": 93,
+        "durability": "5714/5714",
+        "conditioning": "1429/1429"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 4,
+        "level": 3,
+        "value": 93,
+        "durability": "3809/3809",
+        "conditioning": "0/953"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 4,
+        "level": 3,
+        "value": 93,
+        "durability": "5714/5714",
+        "conditioning": "1429/1429"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 4,
+        "level": 3,
+        "value": 107,
+        "durability": "5715/5715",
+        "conditioning": "0/1428"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 5,
+        "level": 3,
+        "value": 107,
+        "durability": "7619/7619",
+        "conditioning": "1905/1905"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 5,
+        "level": 3,
+        "value": 121,
+        "durability": "9525/9525",
+        "conditioning": "0/2381"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 3,
+        "value": 121,
+        "durability": "11429/11429",
+        "conditioning": "2858/2858"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 3,
+        "value": 140,
+        "durability": "11430/11430",
+        "conditioning": "0/2857"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 7,
+        "level": 3,
+        "value": 140,
+        "durability": "13335/13335",
+        "conditioning": "3333/3333"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 7,
+        "level": 3,
+        "value": 163,
+        "durability": "13336/13336",
+        "conditioning": "0/3333"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 8,
+        "level": 3,
+        "value": 163,
+        "durability": "15240/15240",
+        "conditioning": "3810/3810"
+      }
+    ]
+  },
+  {
+    "name": "Sharp dagger",
+    "materials": "1× Leather, 2× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 3,
+        "level": 2,
+        "value": 51,
+        "durability": "2958/2958",
+        "conditioning": "0/740"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 3,
+        "level": 2,
+        "value": 51,
+        "durability": "4437/4437",
+        "conditioning": "1110/1110"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 3,
+        "level": 2,
+        "value": 51,
+        "durability": "2958/2958",
+        "conditioning": "0/740"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 3,
+        "level": 2,
+        "value": 51,
+        "durability": "4437/4437",
+        "conditioning": "1110/1110"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 3,
+        "level": 2,
+        "value": 59,
+        "durability": "4438/4438",
+        "conditioning": "0/1109"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 3,
+        "level": 2,
+        "value": 59,
+        "durability": "5917/5917",
+        "conditioning": "1479/1479"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 3,
+        "level": 2,
+        "value": 66,
+        "durability": "7397/7397",
+        "conditioning": "0/1849"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 4,
+        "level": 2,
+        "value": 66,
+        "durability": "8876/8876",
+        "conditioning": "2219/2219"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 4,
+        "level": 2,
+        "value": 76,
+        "durability": "8877/8877",
+        "conditioning": "0/2218"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 2,
+        "value": 76,
+        "durability": "10356/10356",
+        "conditioning": "2588/2588"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 2,
+        "value": 89,
+        "durability": "10357/10357",
+        "conditioning": "0/2588"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 6,
+        "level": 2,
+        "value": 89,
+        "durability": "11836/11836",
+        "conditioning": "2958/2958"
+      }
+    ]
+  },
+  {
+    "name": "Gut graze",
+    "materials": "2× Leather, 2× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 3,
+        "value": 93,
+        "durability": "4437/4437",
+        "conditioning": "0/1110"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 3,
+        "value": 93,
+        "durability": "6656/6656",
+        "conditioning": "1665/1665"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 3,
+        "value": 93,
+        "durability": "4437/4437",
+        "conditioning": "0/1110"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 3,
+        "value": 93,
+        "durability": "6656/6656",
+        "conditioning": "1665/1665"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 3,
+        "value": 107,
+        "durability": "6657/6657",
+        "conditioning": "0/1664"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 3,
+        "value": 107,
+        "durability": "8875/8875",
+        "conditioning": "2219/2219"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 3,
+        "level": 3,
+        "value": 121,
+        "durability": "11095/11095",
+        "conditioning": "0/2774"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 4,
+        "level": 3,
+        "value": 121,
+        "durability": "13313/13313",
+        "conditioning": "3329/3329"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 4,
+        "level": 3,
+        "value": 140,
+        "durability": "13314/13314",
+        "conditioning": "0/3328"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 5,
+        "level": 3,
+        "value": 140,
+        "durability": "15533/15533",
+        "conditioning": "3883/3883"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 5,
+        "level": 3,
+        "value": 163,
+        "durability": "15534/15534",
+        "conditioning": "0/3883"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 6,
+        "level": 3,
+        "value": 163,
+        "durability": "17752/17752",
+        "conditioning": "4438/4438"
+      }
+    ]
+  },
+  {
+    "name": "Trident",
+    "materials": "2× Copper, 1× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 5,
+        "level": 4,
+        "value": 143,
+        "durability": "5917/5917",
+        "conditioning": "0/1480"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 5,
+        "level": 4,
+        "value": 143,
+        "durability": "8876/8876",
+        "conditioning": "2220/2220"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 5,
+        "level": 4,
+        "value": 143,
+        "durability": "5917/5917",
+        "conditioning": "0/1480"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 5,
+        "level": 4,
+        "value": 143,
+        "durability": "8876/8876",
+        "conditioning": "2220/2220"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 5,
+        "level": 4,
+        "value": 165,
+        "durability": "8877/8877",
+        "conditioning": "0/2219"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 165,
+        "durability": "11835/11835",
+        "conditioning": "2959/2959"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 186,
+        "durability": "14795/14795",
+        "conditioning": "0/3699"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 7,
+        "level": 4,
+        "value": 186,
+        "durability": "17753/17753",
+        "conditioning": "4439/4439"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 7,
+        "level": 4,
+        "value": 215,
+        "durability": "17754/17754",
+        "conditioning": "0/4438"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 8,
+        "level": 4,
+        "value": 215,
+        "durability": "20713/20713",
+        "conditioning": "5178/5178"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 8,
+        "level": 4,
+        "value": 251,
+        "durability": "20714/20714",
+        "conditioning": "0/5178"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 10,
+        "level": 4,
+        "value": 251,
+        "durability": "23672/23672",
+        "conditioning": "5918/5918"
+      }
+    ]
+  },
+  {
+    "name": "Long sword",
+    "materials": "1× Copper, 1× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 4,
+        "level": 4,
+        "value": 143,
+        "durability": "5917/5917",
+        "conditioning": "0/1480"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 4,
+        "level": 4,
+        "value": 143,
+        "durability": "8876/8876",
+        "conditioning": "2220/2220"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 4,
+        "level": 4,
+        "value": 143,
+        "durability": "5917/5917",
+        "conditioning": "0/1480"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 4,
+        "level": 4,
+        "value": 143,
+        "durability": "8876/8876",
+        "conditioning": "2220/2220"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 4,
+        "level": 4,
+        "value": 165,
+        "durability": "8877/8877",
+        "conditioning": "0/2219"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 4,
+        "value": 165,
+        "durability": "11835/11835",
+        "conditioning": "2959/2959"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 4,
+        "value": 186,
+        "durability": "14795/14795",
+        "conditioning": "0/3699"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 186,
+        "durability": "17753/17753",
+        "conditioning": "4439/4439"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 215,
+        "durability": "17754/17754",
+        "conditioning": "0/4438"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 7,
+        "level": 4,
+        "value": 215,
+        "durability": "20713/20713",
+        "conditioning": "5178/5178"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 7,
+        "level": 4,
+        "value": 251,
+        "durability": "20714/20714",
+        "conditioning": "0/5178"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 8,
+        "level": 4,
+        "value": 251,
+        "durability": "23672/23672",
+        "conditioning": "5918/5918"
+      }
+    ]
+  },
+  {
+    "name": "Axe",
+    "materials": "3× Wood, 1× Leather, 2× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 143,
+        "durability": "5917/5917",
+        "conditioning": "0/1480"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 143,
+        "durability": "8876/8876",
+        "conditioning": "2220/2220"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 143,
+        "durability": "5917/5917",
+        "conditioning": "0/1480"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 143,
+        "durability": "8876/8876",
+        "conditioning": "2220/2220"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 6,
+        "level": 4,
+        "value": 165,
+        "durability": "8877/8877",
+        "conditioning": "0/2219"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 7,
+        "level": 4,
+        "value": 165,
+        "durability": "11835/11835",
+        "conditioning": "2959/2959"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 7,
+        "level": 4,
+        "value": 186,
+        "durability": "14795/14795",
+        "conditioning": "0/3699"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 9,
+        "level": 4,
+        "value": 186,
+        "durability": "17753/17753",
+        "conditioning": "4439/4439"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 9,
+        "level": 4,
+        "value": 215,
+        "durability": "17754/17754",
+        "conditioning": "0/4438"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 1,
+        "dmgMax": 10,
+        "level": 4,
+        "value": 215,
+        "durability": "20713/20713",
+        "conditioning": "5178/5178"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 1,
+        "dmgMax": 10,
+        "level": 4,
+        "value": 251,
+        "durability": "20714/20714",
+        "conditioning": "0/5178"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 12,
+        "level": 4,
+        "value": 251,
+        "durability": "23672/23672",
+        "conditioning": "5918/5918"
+      }
+    ]
+  },
+  {
+    "name": "Trident lance",
+    "materials": "1× Wood, 2× Copper, 1× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 5,
+        "value": 200,
+        "durability": "7396/7396",
+        "conditioning": "0/1850"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 5,
+        "value": 200,
+        "durability": "11094/11094",
+        "conditioning": "2775/2775"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 5,
+        "value": 200,
+        "durability": "7396/7396",
+        "conditioning": "0/1850"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 5,
+        "value": 200,
+        "durability": "11094/11094",
+        "conditioning": "2775/2775"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 6,
+        "level": 5,
+        "value": 230,
+        "durability": "11095/11095",
+        "conditioning": "0/2774"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 7,
+        "level": 5,
+        "value": 230,
+        "durability": "14793/14793",
+        "conditioning": "3699/3699"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 7,
+        "level": 5,
+        "value": 260,
+        "durability": "18492/18492",
+        "conditioning": "0/4624"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 9,
+        "level": 5,
+        "value": 260,
+        "durability": "22190/22190",
+        "conditioning": "5549/5549"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 9,
+        "level": 5,
+        "value": 300,
+        "durability": "22191/22191",
+        "conditioning": "0/5548"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 10,
+        "level": 5,
+        "value": 300,
+        "durability": "25889/25889",
+        "conditioning": "6473/6473"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 10,
+        "level": 5,
+        "value": 350,
+        "durability": "25890/25890",
+        "conditioning": "0/6473"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 12,
+        "level": 5,
+        "value": 350,
+        "durability": "29588/29588",
+        "conditioning": "7398/7398"
+      }
+    ]
+  },
+  {
+    "name": "Seax",
+    "materials": "3× Wood, 4× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 5,
+        "value": 200,
+        "durability": "7396/7396",
+        "conditioning": "0/1850"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 5,
+        "value": 200,
+        "durability": "11094/11094",
+        "conditioning": "2775/2775"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 5,
+        "value": 200,
+        "durability": "7396/7396",
+        "conditioning": "0/1850"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 5,
+        "value": 200,
+        "durability": "11094/11094",
+        "conditioning": "2775/2775"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 5,
+        "level": 5,
+        "value": 230,
+        "durability": "11095/11095",
+        "conditioning": "0/2774"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 5,
+        "value": 230,
+        "durability": "14793/14793",
+        "conditioning": "3699/3699"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 5,
+        "value": 260,
+        "durability": "18492/18492",
+        "conditioning": "0/4624"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 7,
+        "level": 5,
+        "value": 260,
+        "durability": "22190/22190",
+        "conditioning": "5549/5549"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 7,
+        "level": 5,
+        "value": 300,
+        "durability": "22191/22191",
+        "conditioning": "0/5548"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 8,
+        "level": 5,
+        "value": 300,
+        "durability": "25889/25889",
+        "conditioning": "6473/6473"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 8,
+        "level": 5,
+        "value": 350,
+        "durability": "25890/25890",
+        "conditioning": "0/6473"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 10,
+        "level": 5,
+        "value": 350,
+        "durability": "29588/29588",
+        "conditioning": "7398/7398"
+      }
+    ]
+  },
+  {
+    "name": "Broad Axe",
+    "materials": "3× Wood, 1× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 7,
+        "level": 6,
+        "value": 263,
+        "durability": "8876/8876",
+        "conditioning": "0/2219"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 7,
+        "level": 6,
+        "value": 263,
+        "durability": "13314/13314",
+        "conditioning": "3328/3328"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 7,
+        "level": 6,
+        "value": 263,
+        "durability": "8876/8876",
+        "conditioning": "0/2219"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 8,
+        "level": 6,
+        "value": 263,
+        "durability": "13314/13314",
+        "conditioning": "3328/3328"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 8,
+        "level": 6,
+        "value": 303,
+        "durability": "13315/13315",
+        "conditioning": "0/3327"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 9,
+        "level": 6,
+        "value": 303,
+        "durability": "17753/17753",
+        "conditioning": "4437/4437"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 9,
+        "level": 6,
+        "value": 342,
+        "durability": "22192/22192",
+        "conditioning": "0/5546"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 10,
+        "level": 6,
+        "value": 342,
+        "durability": "26630/26630",
+        "conditioning": "6656/6656"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 10,
+        "level": 6,
+        "value": 395,
+        "durability": "26631/26631",
+        "conditioning": "0/6655"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 12,
+        "level": 6,
+        "value": 395,
+        "durability": "31069/31069",
+        "conditioning": "7764/7764"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 12,
+        "level": 6,
+        "value": 460,
+        "durability": "31070/31070",
+        "conditioning": "0/7764"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 14,
+        "level": 6,
+        "value": 460,
+        "durability": "35508/35508",
+        "conditioning": "8874/8874"
+      }
+    ]
+  },
+  {
+    "name": "Hammer",
+    "materials": "4× Wood, 1× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 6,
+        "value": 263,
+        "durability": "8876/8876",
+        "conditioning": "0/2219"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 6,
+        "value": 263,
+        "durability": "13314/13314",
+        "conditioning": "3328/3328"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 6,
+        "value": 263,
+        "durability": "8876/8876",
+        "conditioning": "0/2219"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 6,
+        "value": 263,
+        "durability": "13314/13314",
+        "conditioning": "3328/3328"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 6,
+        "level": 6,
+        "value": 303,
+        "durability": "13315/13315",
+        "conditioning": "0/3327"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 7,
+        "level": 6,
+        "value": 303,
+        "durability": "17753/17753",
+        "conditioning": "4437/4437"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 7,
+        "level": 6,
+        "value": 342,
+        "durability": "22192/22192",
+        "conditioning": "0/5546"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 9,
+        "level": 6,
+        "value": 342,
+        "durability": "26630/26630",
+        "conditioning": "6656/6656"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 9,
+        "level": 6,
+        "value": 395,
+        "durability": "26631/26631",
+        "conditioning": "0/6655"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 10,
+        "level": 6,
+        "value": 395,
+        "durability": "31069/31069",
+        "conditioning": "7764/7764"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 10,
+        "level": 6,
+        "value": 460,
+        "durability": "31070/31070",
+        "conditioning": "0/7764"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 12,
+        "level": 6,
+        "value": 460,
+        "durability": "35508/35508",
+        "conditioning": "8874/8874"
+      }
+    ]
+  },
+  {
+    "name": "Angel of death",
+    "materials": "2× Wood, 2× Copper, 1× Leather, 4× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 8,
+        "level": 7,
+        "value": 332,
+        "durability": "10356/10356",
+        "conditioning": "0/2589"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 8,
+        "level": 7,
+        "value": 332,
+        "durability": "15534/15534",
+        "conditioning": "3883/3883"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 8,
+        "level": 7,
+        "value": 332,
+        "durability": "10356/10356",
+        "conditioning": "0/2589"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 9,
+        "level": 7,
+        "value": 332,
+        "durability": "15534/15534",
+        "conditioning": "3883/3883"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 9,
+        "level": 7,
+        "value": 381,
+        "durability": "15535/15535",
+        "conditioning": "0/3882"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 10,
+        "level": 7,
+        "value": 381,
+        "durability": "20713/20713",
+        "conditioning": "5177/5177"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 10,
+        "level": 7,
+        "value": 431,
+        "durability": "25892/25892",
+        "conditioning": "0/6471"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 12,
+        "level": 7,
+        "value": 431,
+        "durability": "31070/31070",
+        "conditioning": "7766/7766"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 12,
+        "level": 7,
+        "value": 497,
+        "durability": "31071/31071",
+        "conditioning": "0/7765"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 14,
+        "level": 7,
+        "value": 497,
+        "durability": "36249/36249",
+        "conditioning": "9059/9059"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 14,
+        "level": 7,
+        "value": 580,
+        "durability": "36250/36250",
+        "conditioning": "0/9059"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 16,
+        "level": 7,
+        "value": 580,
+        "durability": "41428/41428",
+        "conditioning": "10354/10354"
+      }
+    ]
+  },
+  {
+    "name": "Battle staff",
+    "materials": "5× Wood, 4× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 9,
+        "level": 7,
+        "value": 332,
+        "durability": "10356/10356",
+        "conditioning": "0/2589"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 9,
+        "level": 7,
+        "value": 332,
+        "durability": "15534/15534",
+        "conditioning": "3883/3883"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 9,
+        "level": 7,
+        "value": 332,
+        "durability": "10356/10356",
+        "conditioning": "0/2589"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 10,
+        "level": 7,
+        "value": 332,
+        "durability": "15534/15534",
+        "conditioning": "3883/3883"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 10,
+        "level": 7,
+        "value": 381,
+        "durability": "15535/15535",
+        "conditioning": "0/3882"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 2,
+        "dmgMax": 11,
+        "level": 7,
+        "value": 381,
+        "durability": "20713/20713",
+        "conditioning": "5177/5177"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 2,
+        "dmgMax": 11,
+        "level": 7,
+        "value": 431,
+        "durability": "25892/25892",
+        "conditioning": "0/6471"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 13,
+        "level": 7,
+        "value": 431,
+        "durability": "31070/31070",
+        "conditioning": "7766/7766"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 13,
+        "level": 7,
+        "value": 497,
+        "durability": "31071/31071",
+        "conditioning": "0/7765"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 15,
+        "level": 7,
+        "value": 497,
+        "durability": "36249/36249",
+        "conditioning": "9059/9059"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 15,
+        "level": 7,
+        "value": 580,
+        "durability": "36250/36250",
+        "conditioning": "0/9059"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 18,
+        "level": 7,
+        "value": 580,
+        "durability": "41428/41428",
+        "conditioning": "10354/10354"
+      }
+    ]
+  },
+  {
+    "name": "Schiavone",
+    "materials": "3× Copper, 7× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 7,
+        "level": 8,
+        "value": 405,
+        "durability": "11835/11835",
+        "conditioning": "0/2959"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 7,
+        "level": 8,
+        "value": 405,
+        "durability": "17753/17753",
+        "conditioning": "4438/4438"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 7,
+        "level": 8,
+        "value": 405,
+        "durability": "11835/11835",
+        "conditioning": "0/2959"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 8,
+        "level": 8,
+        "value": 405,
+        "durability": "17753/17753",
+        "conditioning": "4438/4438"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 8,
+        "level": 8,
+        "value": 466,
+        "durability": "17754/17754",
+        "conditioning": "0/4437"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 9,
+        "level": 8,
+        "value": 466,
+        "durability": "23671/23671",
+        "conditioning": "5917/5917"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 9,
+        "level": 8,
+        "value": 526,
+        "durability": "29590/29590",
+        "conditioning": "0/7396"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 10,
+        "level": 8,
+        "value": 526,
+        "durability": "35507/35507",
+        "conditioning": "8876/8876"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 6,
+        "dmgMax": 10,
+        "level": 8,
+        "value": 607,
+        "durability": "35508/35508",
+        "conditioning": "0/8875"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 7,
+        "dmgMax": 12,
+        "level": 8,
+        "value": 607,
+        "durability": "41426/41426",
+        "conditioning": "10354/10354"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 7,
+        "dmgMax": 12,
+        "level": 8,
+        "value": 708,
+        "durability": "41427/41427",
+        "conditioning": "0/10354"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 8,
+        "dmgMax": 14,
+        "level": 8,
+        "value": 708,
+        "durability": "47344/47344",
+        "conditioning": "11834/11834"
+      }
+    ]
+  },
+  {
+    "name": "Khopesh",
+    "materials": "5× Copper, 5× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 8,
+        "level": 8,
+        "value": 405,
+        "durability": "11835/11835",
+        "conditioning": "0/2959"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 8,
+        "level": 8,
+        "value": 405,
+        "durability": "17753/17753",
+        "conditioning": "4438/4438"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 8,
+        "level": 8,
+        "value": 405,
+        "durability": "11835/11835",
+        "conditioning": "0/2959"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 9,
+        "level": 8,
+        "value": 405,
+        "durability": "17753/17753",
+        "conditioning": "4438/4438"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 9,
+        "level": 8,
+        "value": 466,
+        "durability": "17754/17754",
+        "conditioning": "0/4437"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 10,
+        "level": 8,
+        "value": 466,
+        "durability": "23671/23671",
+        "conditioning": "5917/5917"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 10,
+        "level": 8,
+        "value": 526,
+        "durability": "29590/29590",
+        "conditioning": "0/7396"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 12,
+        "level": 8,
+        "value": 526,
+        "durability": "35507/35507",
+        "conditioning": "8876/8876"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 6,
+        "dmgMax": 12,
+        "level": 8,
+        "value": 607,
+        "durability": "35508/35508",
+        "conditioning": "0/8875"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 7,
+        "dmgMax": 14,
+        "level": 8,
+        "value": 607,
+        "durability": "41426/41426",
+        "conditioning": "10354/10354"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 7,
+        "dmgMax": 14,
+        "level": 8,
+        "value": 708,
+        "durability": "41427/41427",
+        "conditioning": "0/10354"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 8,
+        "dmgMax": 16,
+        "level": 8,
+        "value": 708,
+        "durability": "47344/47344",
+        "conditioning": "11834/11834"
+      }
+    ]
+  },
+  {
+    "name": "Gladius",
+    "materials": "3× Copper, 1× Leather, 7× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 9,
+        "level": 9,
+        "value": 483,
+        "durability": "13314/13314",
+        "conditioning": "0/3329"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 9,
+        "level": 9,
+        "value": 483,
+        "durability": "19971/19971",
+        "conditioning": "4993/4993"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 9,
+        "level": 9,
+        "value": 483,
+        "durability": "13314/13314",
+        "conditioning": "0/3329"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 10,
+        "level": 9,
+        "value": 483,
+        "durability": "19971/19971",
+        "conditioning": "4993/4993"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 10,
+        "level": 9,
+        "value": 556,
+        "durability": "19972/19972",
+        "conditioning": "0/4992"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 3,
+        "dmgMax": 11,
+        "level": 9,
+        "value": 556,
+        "durability": "26629/26629",
+        "conditioning": "6657/6657"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 3,
+        "dmgMax": 11,
+        "level": 9,
+        "value": 628,
+        "durability": "33287/33287",
+        "conditioning": "0/8321"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 13,
+        "level": 9,
+        "value": 628,
+        "durability": "39944/39944",
+        "conditioning": "9986/9986"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 13,
+        "level": 9,
+        "value": 724,
+        "durability": "39945/39945",
+        "conditioning": "0/9985"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 15,
+        "level": 9,
+        "value": 724,
+        "durability": "46602/46602",
+        "conditioning": "11649/11649"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 15,
+        "level": 9,
+        "value": 845,
+        "durability": "46603/46603",
+        "conditioning": "0/11649"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 18,
+        "level": 9,
+        "value": 845,
+        "durability": "53260/53260",
+        "conditioning": "13314/13314"
+      }
+    ]
+  },
+  {
+    "name": "Spear",
+    "materials": "7× Wood, 1× Leather, 3× Iron",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 10,
+        "level": 9,
+        "value": 483,
+        "durability": "13314/13314",
+        "conditioning": "0/3329"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 10,
+        "level": 9,
+        "value": 483,
+        "durability": "19971/19971",
+        "conditioning": "4993/4993"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 10,
+        "level": 9,
+        "value": 483,
+        "durability": "13314/13314",
+        "conditioning": "0/3329"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "dmgMin": 4,
+        "dmgMax": 11,
+        "level": 9,
+        "value": 483,
+        "durability": "19971/19971",
+        "conditioning": "4993/4993"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "dmgMin": 4,
+        "dmgMax": 11,
+        "level": 9,
+        "value": 556,
+        "durability": "19972/19972",
+        "conditioning": "0/4992"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "dmgMin": 5,
+        "dmgMax": 13,
+        "level": 9,
+        "value": 556,
+        "durability": "26629/26629",
+        "conditioning": "6657/6657"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "dmgMin": 5,
+        "dmgMax": 13,
+        "level": 9,
+        "value": 628,
+        "durability": "33287/33287",
+        "conditioning": "0/8321"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "dmgMin": 6,
+        "dmgMax": 15,
+        "level": 9,
+        "value": 628,
+        "durability": "39944/39944",
+        "conditioning": "9986/9986"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "dmgMin": 6,
+        "dmgMax": 15,
+        "level": 9,
+        "value": 724,
+        "durability": "39945/39945",
+        "conditioning": "0/9985"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "dmgMin": 7,
+        "dmgMax": 17,
+        "level": 9,
+        "value": 724,
+        "durability": "46602/46602",
+        "conditioning": "11649/11649"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "dmgMin": 7,
+        "dmgMax": 17,
+        "level": 9,
+        "value": 845,
+        "durability": "46603/46603",
+        "conditioning": "0/11649"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "dmgMin": 8,
+        "dmgMax": 20,
+        "level": 9,
+        "value": 845,
+        "durability": "53260/53260",
+        "conditioning": "13314/13314"
+      }
+    ]
+  }
+]

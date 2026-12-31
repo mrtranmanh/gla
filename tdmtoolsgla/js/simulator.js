@@ -53,7 +53,7 @@
         { id: 'Chest', label: 'Chest', file: 'Armour.json', defaultBase: 'Leather armour', enchantType: 'arm', defaultEnchant: 535 },
         { id: 'Helmet', label: 'Helmet', file: 'Helmets.json', defaultBase: 'Iron cap', enchantType: 'arm', defaultEnchant: 450 },
         { id: 'Gloves', label: 'Gloves', file: 'Gloves.json', defaultBase: 'Leather gloves', enchantType: 'arm', defaultEnchant: 453 },
-        { id: 'Weapon', label: 'Weapon', bases: [{ name: 'Short dagger', level: 1, armWhite: 0 }, { name: 'Broad sword', level: 1, armWhite: 0 }], defaultBase: 'Short dagger', enchantType: 'dmg', defaultEnchant: 52 },
+        { id: 'Weapon', label: 'Weapon', file: 'Weapons.json', defaultBase: 'Short dagger', enchantType: 'dmg', defaultEnchant: 52 },
         { id: 'Shield', label: 'Shield', file: 'Shields.json', defaultBase: 'Titanium Shield', enchantType: 'arm', defaultEnchant: 550 },
         { id: 'Shoes', label: 'Shoes', file: 'Shoes.json', defaultBase: 'Plate boots', enchantType: 'arm', defaultEnchant: 550 },
         { id: 'Amulet', label: 'Amulet', bases: [{ name: 'Gold symbol', level: 1, armWhite: 0 }], defaultBase: 'Gold symbol', enchantType: 'none', defaultEnchant: 0 },
@@ -449,14 +449,15 @@
     }
 
     async function init() {
-        const [pre, suf, arm, helm, glv, shd, sho] = await Promise.all([
+        const [pre, suf, arm, helm, glv, shd, sho, wpn] = await Promise.all([
             loadJson('data/scroll/Item-Prefixes.json'),
             loadJson('data/scroll/Item-Suffixes.json'),
             loadJson('data/equipment/Armour.json'),
             loadJson('data/equipment/Helmets.json'),
             loadJson('data/equipment/Gloves.json'),
             loadJson('data/equipment/Shields.json'),
-            loadJson('data/equipment/Shoes.json')
+            loadJson('data/equipment/Shoes.json'),
+            loadJson('data/equipment/Weapons.json')
         ]);
 
         prefixes = pre.slice().sort((a, b) => b.level - a.level);
@@ -467,7 +468,8 @@
             'Helmets.json': mapEquip(helm),
             'Gloves.json': mapEquip(glv),
             'Shields.json': mapEquip(shd),
-            'Shoes.json': mapEquip(sho)
+            'Shoes.json': mapEquip(sho),
+            'Weapons.json': mapEquip(wpn)
         };
 
         const bossSel = document.getElementById('bossSelect');
@@ -518,6 +520,20 @@
         bossSel.addEventListener('change', () => updateBossInfo(computeCharacterStats()));
         document.getElementById('simulateBtn').addEventListener('click', runSimulation);
 
+        document.getElementById('preset178Btn').addEventListener('click', () => {
+            applyPreset(167, { str: 740, dex: 835, agi: 835, con: 835, cha: 720, int: 835 }, {
+                Chest: { base: 'Leather armour', pre: 'Lucius', suf: 'of Fortune', enc: 535 },
+                Helmet: { base: 'Iron cap', pre: 'Lucius', suf: 'of Fortune', enc: 450 },
+                Gloves: { base: 'Leather gloves', pre: 'Lucius', suf: 'of Fortune', enc: 453 },
+                Weapon: { base: 'Short dagger', pre: 'Nicodemus`', suf: 'of Assassination', enc: 52 },
+                Shield: { base: 'Planks', pre: 'Aulus`', suf: 'of the Inferno', enc: 426 },
+                Shoes: { base: 'Sandals', pre: 'Aulus`', suf: 'of the Inferno', enc: 413 },
+                Amulet: { base: 'Gold symbol', pre: 'Sebastianus`', suf: 'of Delicacy' },
+                Ring1: { base: 'Golden ring', pre: 'Sebastianus`', suf: 'of Delicacy' },
+                Ring2: { base: 'Golden ring', pre: 'Lucius', suf: 'of Fortune' }
+            });
+        });
+
         document.getElementById('preset190Btn').addEventListener('click', () => {
             applyPreset(195, { str: 740, dex: 975, agi: 975, con: 975, cha: 740, int: 975 }, {
                 Chest: { base: 'Leather armour', pre: 'Lucius', suf: 'of Fortune', enc: 535 },
@@ -543,6 +559,20 @@
                 Amulet: { base: 'Gold symbol', pre: 'Timotius`', suf: 'of Solitude' },
                 Ring1: { base: 'Golden ring', pre: 'Gratius`', suf: 'of the Eclipse' },
                 Ring2: { base: 'Golden ring', pre: 'Sebastianus`', suf: 'of Fortune' }
+            });
+        });
+
+        document.getElementById('preset190Pa3Btn').addEventListener('click', () => {
+            applyPreset(214, { str: 740, dex: 1070, agi: 1070, con: 1070, cha: 740, int: 1070 }, {
+                Chest: { base: 'Leather armour', pre: 'Lucius', suf: 'of Fortune', enc: 535 },
+                Helmet: { base: 'Iron cap', pre: 'Lucius', suf: 'of Fortune', enc: 450 },
+                Gloves: { base: 'Leather gloves', pre: 'Lucius', suf: 'of Fortune', enc: 453 },
+                Weapon: { base: 'Spear', pre: 'Sebastianus`', suf: 'of Ramparts', enc: 52 },
+                Shield: { base: 'Titanium Shield', pre: 'Sebastianus`', suf: 'of Fortune', enc: 550 },
+                Shoes: { base: 'Plate boots', pre: 'Sebastianus`', suf: 'of Fortune', enc: 550 },
+                Amulet: { base: 'Gold symbol', pre: 'Timotius`', suf: 'of Solitude' },
+                Ring1: { base: 'Golden ring', pre: 'Gratius`', suf: 'of the Eclipse' },
+                Ring2: { base: 'Golden ring', pre: 'Lucius', suf: 'of Fortune' }
             });
         });
 
