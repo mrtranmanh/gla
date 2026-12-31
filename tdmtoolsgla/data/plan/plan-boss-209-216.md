@@ -1,6 +1,6 @@
 # Kế hoạch Build Đồ Đánh Boss `Ordovices` (L209) & `Antenociticus` (L216)
 
-## 1. Thông số 2 Boss mục tiêu (từ [boss-209.html](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/boss-209.html) & [boss-216.html](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/boss-216.html))
+## 1. Thông số 2 Boss mục tiêu (từ [boss-209.html](/data/boss-209.html) & [boss-216.html](/data/boss-216.html))
 
 | Chỉ số | `Ordovices` (Boss L209 — Cambria) | `Antenociticus` (Boss L216 — Mona Isle) |
 | :--- | :---: | :---: |

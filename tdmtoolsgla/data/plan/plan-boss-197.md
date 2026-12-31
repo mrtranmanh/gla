@@ -2,7 +2,7 @@ https://gladiatus.gamerz-bg.com/character-planner?s=N4IgbiBcBMA0IBsrQIwFZ4GcoG0D
 
 # Kế hoạch Build Đồ Đánh Boss `Caratacus` (L197) — Mục tiêu `≥ 90%` (`0 BUFF`)
 
-- **Boss mục tiêu:** `Caratacus` — Level `197` ([boss-197.html](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/boss-197.html): `HP 13,694`, `Dmg 1274–1563`, `Agi 2758`, `Cha 3378`, `Armour 38,791`, `Block 33%`).
+- **Boss mục tiêu:** `Caratacus` — Level `197` ([boss-197.html](/data/boss-197.html): `HP 13,694`, `Dmg 1274–1563`, `Agi 2758`, `Cha 3378`, `Armour 38,791`, `Block 33%`).
 - **Thông số đầu vào thực tế:** `Basic Dex/Agi/Con/Int` bám trần `5 × Level`; **`Basic Str ~740`, `Basic Cha ~740`**; Enchant **`+550 Armour`**, **`+52 Damage`**.
 - **Mốc Level hoàn thành:**
   - **Level 215 (`0 BUFF`):** đạt **`~90%`** *(có `1 buff Agi` hoặc `Dex`: **`~93–95%`**)*.
@@ -12,7 +12,7 @@ https://gladiatus.gamerz-bg.com/character-planner?s=N4IgbiBcBMA0IBsrQIwFZ4GcoG0D
 ---
 
 ## 1. Bộ 9 món tối ưu tại Level 215 (`maxItem L231`)
-*(Đã kiểm tra tuân thủ đầy đủ quy tắc giới hạn `%` theo slot trong [note.txt](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/note.txt))*
+*(Đã kiểm tra tuân thủ đầy đủ quy tắc giới hạn `%` theo slot trong [note.txt](/data/note.txt))*
 
 | Slot | Trang bị (Đỏ - Q4, 100% Cond) | Level đồ | Mốc Level mặc | Enchant |
 | :--- | :--- | :---: | :---: | :--- |
@@ -29,7 +29,7 @@ https://gladiatus.gamerz-bg.com/character-planner?s=N4IgbiBcBMA0IBsrQIwFZ4GcoG0D
 ---
 
 ## 2. Lộ trình chuyển tiếp từ bộ Boss 190 (L195) → Boss 197 (L215)
-1. **Level 195 – 211:** Dùng bộ L195 ([plan-boss-190.md](file:///home/tranmanh/site/Gla/tdmtoolsgla/data/plan-boss-190.md)) farm Boss 190 và gom dần scroll **`Valcarus'`**, **`Varus'`**, **`Baurus'`**, **`of Wings`**, **`of Inspiration`**, **`of Virtuousness`**, **`of Dominance`**, **`of Resolve`**, **`of Assassination`**.
+1. **Level 195 – 211:** Dùng bộ L195 ([plan-boss-190.md](/data/plan-boss-190.md)) farm Boss 190 và gom dần scroll **`Valcarus'`**, **`Varus'`**, **`Baurus'`**, **`of Wings`**, **`of Inspiration`**, **`of Virtuousness`**, **`of Dominance`**, **`of Resolve`**, **`of Assassination`**.
    - Có thể rèn & mặc trước `Ring 1` (**L196**), `Amulet` (**L199**), `Shoes` (**L201**) nếu chỉ số vẫn giữ đủ trần, hoặc gom cất kho để tránh hụt `Int` từ `Timotius' of Solitude`.
 2. **Level 212:** Mở khóa `Helmet` (`Baurus' Brass centurio of Dominance` L228) và `Gloves` (`Valcarus' Plate gauntlets of Assassination` L228).
 3. **Level 215:** Mở khóa 3 món cuối `L231` (`Weapon`, `Shield`, `Chest` hệ **`Valcarus'`**) → thay hoàn chỉnh bộ mới để farm **Caratacus (L197)**.

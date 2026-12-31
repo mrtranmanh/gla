@@ -39,3 +39,27 @@ Nếu bạn muốn đánh **không cần Buff** (đã test thực tế đạt **
 - **Tỷ lệ thắng Boss `Togodumnus` (L190):**
   - **`0 BUFF` ở L200:** **`90%`**
   - **`+1 buff Dex` ở L200:** **`~93–95%`**
+
+---
+
+## 2. Lộ trình lên đồ từng bước (Level 180 → Level 200)
+
+- **Bước 1 — Level 180 – 185:**
+  - Giữ nguyên bộ hiện tại (kèm 3 món `Lucius ... of Fortune` L183), tập trung farm EXP và gom các scroll **`Sebastianus'`**, **`Timotius'`**, **`Gratius'`**, **`of Ramparts`**, **`of Fortune`**, **`of Solitude`**, **`of the Eclipse`**.
+
+- **Bước 2 — Level 186 *(Đeo được đồ L202)*:**
+  - **Rèn & đeo Ring 2:** `Sebastianus' Golden ring of Fortune` *(Đỏ, **L202**)* → thay cho `Sebastianus' Golden ring of Earth` (L152).
+  - *Lợi ích:* Tăng thẳng `+16 Dmg`, `+848 Arm`, `+45 Crit`, `+26 Block`, `+28% Dex`, `+32% Cha` mà không mất bất kỳ chỉ số phòng thủ nào.
+
+- **Bước 3 — Level 192 – 195 *(Đeo được đồ L208–L211)*:**
+  - Ở **L192** rèn sẵn `Ring 1` (**L208**), đợi đến **Level 195** mặc **cùng lúc với Amulet** để không bị hụt `Con` / `Int`:
+    - **Rèn & đeo Ring 1:** `Gratius' Golden ring of the Eclipse` *(Đỏ, **L208**)* → thay cho `Sebastianus' Golden ring of Delicacy` (L125).
+    - **Rèn & đeo Amulet:** `Timotius' Gold symbol of Solitude` *(Đỏ, **L211**)* → thay cho `Sebastianus' Gold symbol of Delicacy` (L125).
+  - *Lưu ý:* Chưa thay `Shield` và `Shoes` ở L195 (vẫn giữ `Aulus' ... of the Inferno` L179) để giữ nguyên `+96% Str` từ 2 món này trong lúc chưa mặc Weapon L216.
+
+- **Bước 4 — Level 200 *(Đeo được đồ L216 — Hoàn thiện trọn bộ)*:**
+  - Thay **cùng lúc 3 món cuối** để bỏ hẳn `-26% Int` của `Nicodemus'` và bù `+42% Str` từ `Weapon`:
+    - **Rèn & đeo Weapon:** `Sebastianus' Short dagger of Ramparts` *(Đỏ, **L216**, `+52 Damage`)* → thay cho `Nicodemus' Short dagger of Assassination` (L181).
+    - **Rèn & đeo Shield:** `Sebastianus' Titanium Shield of Fortune` *(Đỏ, **L211**, `+550 Armour`)* → thay cho `Aulus' Planks of the Inferno` (L179).
+    - **Rèn & đeo Shoes:** `Sebastianus' Plate boots of Fortune` *(Đỏ, **L211**, `+550 Armour`)* → thay cho `Aulus' Sandals of the Inferno` (L179).
+  - *Kết quả:* Hoàn thiện 9 món tại **Level 200**, chạm trần `Crit 50% / Block 50% / Res 25%` và toàn bộ 6 chỉ số → đạt **`90%` (`0 BUFF`)**.
