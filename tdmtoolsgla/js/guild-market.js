@@ -48,7 +48,11 @@
 
     function getPlayerGold() {
         const goldNode = document.getElementById('sstat_gold_val');
-        return goldNode ? parseGold(goldNode.textContent) : 0;
+        if (!goldNode) {
+            return null;
+        }
+        const digits = String(goldNode.textContent || '').replace(/[^\d]/g, '');
+        return digits ? Number(digits) : null;
     }
 
     function getMinPrice() {
@@ -185,6 +189,10 @@
         const gold = getPlayerGold();
         const minGold = getMinGold();
         const hasPending = getPendingPacks().length > 0;
+        if (gold === null) {
+            if (!silent) setStatus('Khong doc duoc gold hien tai.');
+            return false;
+        }
         if (!hasPending && gold < minGold) {
             if (!silent) setStatus('Gold (' + formatGold(gold) + ') < Minimum gold (' + formatGold(minGold) + ').');
             return false;
@@ -691,7 +699,8 @@
     }
 
     async function buyGuildMarketItem(item) {
-        const beforeGold = getPlayerGold();
+        const rawBeforeGold = getPlayerGold();
+        const beforeGold = rawBeforeGold === null ? 0 : rawBeforeGold;
         const beforeInventoryIds = getInventoryItemIds(document);
         const itemQuery = getItemName(item.item);
         const beforePackages = await getLikelyPackageSnapshot(itemQuery);
@@ -1279,7 +1288,7 @@
         const minPrice = getMinPrice();
         const maxPrice = getMaxPrice();
 
-        if (remainingGold < 1) {
+        if (remainingGold === null) {
             setStatus('Khong doc duoc gold hien tai.');
             return;
         }
