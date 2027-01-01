@@ -1,0 +1,434 @@
+[
+  {
+    "name": "Blue ring",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  },
+  {
+    "name": "Malachite ring",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  },
+  {
+    "name": "Golden ring",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  },
+  {
+    "name": "Silver ring",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  },
+  {
+    "name": "Dragon ring",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  },
+  {
+    "name": "Ruby ring",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  },
+  {
+    "name": "Scarab",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  },
+  {
+    "name": "Triskele",
+    "materials": "",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 0,
+        "durability": "",
+        "conditioning": ""
+      }
+    ]
+  }
+]

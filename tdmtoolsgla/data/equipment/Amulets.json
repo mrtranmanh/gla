@@ -1,0 +1,1022 @@
+[
+  {
+    "name": "Gold symbol",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Silver wreath",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Carnelian pendant",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Silver relict",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Sugilith pendant",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Malachite pendant",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Star talisman",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Ruby pendant",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Ra`s Eye",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  },
+  {
+    "name": "Fibula",
+    "materials": "2× Copper",
+    "variants": [
+      {
+        "quality": "Common",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Common+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Green",
+        "conditioned": false,
+        "level": 1,
+        "value": 28,
+        "durability": "240/240",
+        "conditioning": "0/60"
+      },
+      {
+        "quality": "Green+",
+        "conditioned": true,
+        "level": 1,
+        "value": 28,
+        "durability": "360/360",
+        "conditioning": "90/90"
+      },
+      {
+        "quality": "Blue",
+        "conditioned": false,
+        "level": 1,
+        "value": 32,
+        "durability": "361/361",
+        "conditioning": "0/89"
+      },
+      {
+        "quality": "Blue+",
+        "conditioned": true,
+        "level": 1,
+        "value": 32,
+        "durability": "481/481",
+        "conditioning": "119/119"
+      },
+      {
+        "quality": "Purple",
+        "conditioned": false,
+        "level": 1,
+        "value": 36,
+        "durability": "602/602",
+        "conditioning": "0/149"
+      },
+      {
+        "quality": "Purple+",
+        "conditioned": true,
+        "level": 1,
+        "value": 36,
+        "durability": "722/722",
+        "conditioning": "179/179"
+      },
+      {
+        "quality": "Orange",
+        "conditioned": false,
+        "level": 1,
+        "value": 42,
+        "durability": "723/723",
+        "conditioning": "0/178"
+      },
+      {
+        "quality": "Orange+",
+        "conditioned": true,
+        "level": 1,
+        "value": 42,
+        "durability": "843/843",
+        "conditioning": "208/208"
+      },
+      {
+        "quality": "Red",
+        "conditioned": false,
+        "level": 1,
+        "value": 49,
+        "durability": "844/844",
+        "conditioning": "0/208"
+      },
+      {
+        "quality": "Red+",
+        "conditioned": true,
+        "level": 1,
+        "value": 49,
+        "durability": "964/964",
+        "conditioning": "238/238"
+      }
+    ]
+  }
+]

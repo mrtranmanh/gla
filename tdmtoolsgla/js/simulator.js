@@ -56,9 +56,9 @@
         { id: 'Weapon', label: 'Weapon', file: 'Weapons.json', defaultBase: 'Short dagger', enchantType: 'dmg', defaultEnchant: 52 },
         { id: 'Shield', label: 'Shield', file: 'Shields.json', defaultBase: 'Titanium Shield', enchantType: 'arm', defaultEnchant: 550 },
         { id: 'Shoes', label: 'Shoes', file: 'Shoes.json', defaultBase: 'Plate boots', enchantType: 'arm', defaultEnchant: 550 },
-        { id: 'Amulet', label: 'Amulet', bases: [{ name: 'Gold symbol', level: 1, armWhite: 0 }], defaultBase: 'Gold symbol', enchantType: 'none', defaultEnchant: 0 },
-        { id: 'Ring1', label: 'Ring 1', bases: [{ name: 'Golden ring', level: 1, armWhite: 0 }], defaultBase: 'Golden ring', enchantType: 'none', defaultEnchant: 0 },
-        { id: 'Ring2', label: 'Ring 2', bases: [{ name: 'Golden ring', level: 1, armWhite: 0 }], defaultBase: 'Golden ring', enchantType: 'none', defaultEnchant: 0 }
+        { id: 'Amulet', label: 'Amulet', file: 'Amulets.json', defaultBase: 'Gold symbol', enchantType: 'none', defaultEnchant: 0 },
+        { id: 'Ring1', label: 'Ring 1', file: 'Rings.json', defaultBase: 'Golden ring', enchantType: 'none', defaultEnchant: 0 },
+        { id: 'Ring2', label: 'Ring 2', file: 'Rings.json', defaultBase: 'Golden ring', enchantType: 'none', defaultEnchant: 0 }
     ];
 
     let prefixes = [];
@@ -396,9 +396,9 @@
                 for (let h = 0; h < bHits; h++) {
                     if (pHp <= 0 || bHp <= 0) break;
                     if (Math.random() < bHit) {
-                        if (Math.random() < s.blkPct) continue;
                         let dmg = randInt(boss.dmgMin, boss.dmgMax);
                         if (Math.random() < boss.crit * (1 - s.avoidCritPct)) dmg *= 2;
+                        if (Math.random() < s.blkPct) dmg = Math.floor(dmg * 0.5);
                         const arm = randInt(s.armMin, s.armMax);
                         pHp -= Math.max(0, dmg - arm);
                     }
@@ -410,9 +410,9 @@
                 for (let h = 0; h < pHits; h++) {
                     if (pHp <= 0 || bHp <= 0) break;
                     if (Math.random() < pHit) {
-                        if (Math.random() < boss.blk) continue;
                         let dmg = randInt(s.dmgMin, s.dmgMax);
                         if (Math.random() < s.critPct * (1 - boss.avoidCrit)) dmg *= 2;
+                        if (Math.random() < boss.blk) dmg = Math.floor(dmg * 0.5);
                         const arm = randInt(boss.armMin, boss.armMax);
                         bHp -= Math.max(0, dmg - arm);
                     }
@@ -449,7 +449,7 @@
     }
 
     async function init() {
-        const [pre, suf, arm, helm, glv, shd, sho, wpn] = await Promise.all([
+        const [pre, suf, arm, helm, glv, shd, sho, wpn, amu, rng] = await Promise.all([
             loadJson('data/scroll/Item-Prefixes.json'),
             loadJson('data/scroll/Item-Suffixes.json'),
             loadJson('data/equipment/Armour.json'),
@@ -457,11 +457,20 @@
             loadJson('data/equipment/Gloves.json'),
             loadJson('data/equipment/Shields.json'),
             loadJson('data/equipment/Shoes.json'),
-            loadJson('data/equipment/Weapons.json')
+            loadJson('data/equipment/Weapons.json'),
+            loadJson('data/equipment/Amulets.json'),
+            loadJson('data/equipment/Rings.json')
         ]);
 
-        prefixes = pre.slice().sort((a, b) => b.level - a.level);
-        suffixes = suf.slice().sort((a, b) => b.level - a.level);
+        const makeNone = (sample) => {
+            const obj = { ...sample, name: 'None', level: 0 };
+            for (const k of Object.keys(obj)) {
+                if (typeof obj[k] === 'number') obj[k] = 0;
+            }
+            return obj;
+        };
+        prefixes = [makeNone(pre[0]), ...pre.slice().sort((a, b) => b.level - a.level)];
+        suffixes = [makeNone(suf[0]), ...suf.slice().sort((a, b) => b.level - a.level)];
         const mapEquip = (arr) => arr.map(x => ({ name: x.name, level: getBaseLevel(x), armWhite: getBaseArmourWhite(x) }));
         equipByFile = {
             'Armour.json': mapEquip(arm),
@@ -469,7 +478,9 @@
             'Gloves.json': mapEquip(glv),
             'Shields.json': mapEquip(shd),
             'Shoes.json': mapEquip(sho),
-            'Weapons.json': mapEquip(wpn)
+            'Weapons.json': mapEquip(wpn),
+            'Amulets.json': mapEquip(amu),
+            'Rings.json': mapEquip(rng)
         };
 
         const bossSel = document.getElementById('bossSelect');
@@ -563,11 +574,11 @@
         });
 
         document.getElementById('preset190Pa3Btn').addEventListener('click', () => {
-            applyPreset(214, { str: 740, dex: 1070, agi: 1070, con: 1070, cha: 740, int: 1070 }, {
+            applyPreset(200, { str: 740, dex: 1000, agi: 1000, con: 1000, cha: 740, int: 1000 }, {
                 Chest: { base: 'Leather armour', pre: 'Lucius', suf: 'of Fortune', enc: 535 },
                 Helmet: { base: 'Iron cap', pre: 'Lucius', suf: 'of Fortune', enc: 450 },
                 Gloves: { base: 'Leather gloves', pre: 'Lucius', suf: 'of Fortune', enc: 453 },
-                Weapon: { base: 'Spear', pre: 'Sebastianus`', suf: 'of Ramparts', enc: 52 },
+                Weapon: { base: 'Short dagger', pre: 'Sebastianus`', suf: 'of Ramparts', enc: 52 },
                 Shield: { base: 'Titanium Shield', pre: 'Sebastianus`', suf: 'of Fortune', enc: 550 },
                 Shoes: { base: 'Plate boots', pre: 'Sebastianus`', suf: 'of Fortune', enc: 550 },
                 Amulet: { base: 'Gold symbol', pre: 'Timotius`', suf: 'of Solitude' },
@@ -588,6 +599,93 @@
                 Ring1: { base: 'Golden ring', pre: 'Lucius', suf: 'of Resolve' },
                 Ring2: { base: 'Golden ring', pre: 'Lucius', suf: 'of Threat' }
             });
+        });
+
+        document.getElementById('syncProfileBtn').addEventListener('click', async () => {
+            const url = prompt('Nhập link Profile Gladiatus (vd: https://s312-en.gladiatus.gameforge.com/game/index.php?mod=player&p=444602):');
+            if (!url || !url.includes('gladiatus.gameforge.com')) return;
+            try {
+                const res = await fetch(url.trim(), { credentials: 'include' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const html = await res.text();
+                const safeHtml = html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+                const doc = new DOMParser().parseFromString(safeHtml, 'text/html');
+
+                const lvEl = doc.querySelector('#char_level, .charstats_value22');
+                const level = parseInt((lvEl ? lvEl.textContent : '0').replace(/\D/g, ''), 10) || 174;
+
+                const getBasic = (id, fallback) => {
+                    const el = doc.getElementById(id);
+                    if (!el) return fallback;
+                    const tip = el.closest('[data-tooltip]')?.getAttribute('data-tooltip') || '';
+                    const m = tip.match(/Basic[^0-9]*(\d+)/i);
+                    return m ? parseInt(m[1], 10) : (parseInt(el.textContent.replace(/\D/g, ''), 10) || fallback);
+                };
+                const baseMap = {
+                    str: getBasic('char_f0', 740),
+                    dex: getBasic('char_f1', level * 5),
+                    agi: getBasic('char_f2', level * 5),
+                    con: getBasic('char_f3', level * 5),
+                    cha: getBasic('char_f4', 740),
+                    int: getBasic('char_f5', level * 5)
+                };
+
+                const containerMap = {
+                    '5': 'Chest', '2': 'Helmet', '9': 'Gloves',
+                    '3': 'Weapon', '4': 'Shield', '10': 'Shoes',
+                    '11': 'Amulet', '6': 'Ring1', '7': 'Ring2'
+                };
+                const titleMap = {
+                    'Chest Armour': 'Chest', 'Helmet': 'Helmet', 'Gloves': 'Gloves',
+                    'Main Hand': 'Weapon', 'Off Hand': 'Shield', 'Shoes': 'Shoes',
+                    'Amulet': 'Amulet', 'Ring 1': 'Ring1', 'Ring 2': 'Ring2'
+                };
+                const gearSpec = {};
+                const preList = prefixes.map(p => p.name).sort((a, b) => b.length - a.length);
+                const sufList = suffixes.map(s => s.name).sort((a, b) => b.length - a.length);
+
+                const norm = (s) => s.replace(/['’`]/g, '`');
+                const parseItem = (slotId, fullName, rawText) => {
+                    if (!fullName || gearSpec[slotId]) return;
+                    const fullNorm = norm(fullName);
+                    let pre = preList.find(p => fullNorm.startsWith(norm(p) + ' ')) || '';
+                    let rest = pre ? fullName.slice(pre.length + 1) : fullName;
+                    let suf = sufList.find(s => rest.endsWith(' ' + s)) || '';
+                    let base = suf ? rest.slice(0, rest.length - suf.length - 1).trim() : rest.trim();
+                    let enc = 0;
+                    const encMatch = rawText.match(/\+(\d+)\s*(?:Armour|Damage)/i);
+                    if (encMatch) enc = parseInt(encMatch[1], 10) || 0;
+                    gearSpec[slotId] = { base, pre: pre || prefixes[0].name, suf: suf || suffixes[0].name, enc };
+                };
+
+                for (const [cNum, slotId] of Object.entries(containerMap)) {
+                    const el = doc.querySelector(`[data-container-number="${cNum}"][data-tooltip]`);
+                    if (!el) continue;
+                    const tip = el.getAttribute('data-tooltip') || '';
+                    try {
+                        const arr = JSON.parse(tip);
+                        const fullName = arr?.[0]?.[0]?.[0] || '';
+                        parseItem(slotId, fullName.trim(), tip);
+                    } catch (e) {}
+                }
+
+                for (const [title, slotId] of Object.entries(titleMap)) {
+                    if (gearSpec[slotId]) continue;
+                    const box = doc.querySelector(`[title="${title}"]`);
+                    if (!box) continue;
+                    const tip = box.querySelector('[data-tooltip]')?.getAttribute('data-tooltip') || '';
+                    const itemEl = box.querySelector('.title_pjyT');
+                    let fullName = itemEl ? itemEl.textContent.trim() : '';
+                    if (!fullName && tip) {
+                        try { fullName = JSON.parse(tip)[0][0][0]; } catch (e) {}
+                    }
+                    parseItem(slotId, fullName, box.textContent + ' ' + tip);
+                }
+
+                applyPreset(level, baseMap, gearSpec);
+            } catch (err) {
+                alert('Không tải được Profile (hãy chắc chắn bạn đang đăng nhập Gladiatus trên trình duyệt): ' + err.message);
+            }
         });
 
         document.getElementById('syncGameBtn').addEventListener('click', () => {
