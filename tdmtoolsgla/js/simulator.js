@@ -133,25 +133,21 @@
             tdBase.appendChild(selBase);
 
             const tdPre = document.createElement('td');
-            const selPre = document.createElement('select');
+            const selPre = document.createElement('input');
+            selPre.type = 'text';
             selPre.className = 'affix pre';
-            prefixes.forEach(p => {
-                const opt = document.createElement('option');
-                opt.value = p.name;
-                opt.textContent = `${p.name} (${p.level})`;
-                selPre.appendChild(opt);
-            });
+            selPre.setAttribute('list', 'prefixDatalist');
+            selPre.placeholder = 'Gõ tìm Prefix...';
+            selPre.addEventListener('focus', () => selPre.select());
             tdPre.appendChild(selPre);
 
             const tdSuf = document.createElement('td');
-            const selSuf = document.createElement('select');
+            const selSuf = document.createElement('input');
+            selSuf.type = 'text';
             selSuf.className = 'affix suf';
-            suffixes.forEach(s => {
-                const opt = document.createElement('option');
-                opt.value = s.name;
-                opt.textContent = `${s.name} (${s.level})`;
-                selSuf.appendChild(opt);
-            });
+            selSuf.setAttribute('list', 'suffixDatalist');
+            selSuf.placeholder = 'Gõ tìm Suffix...';
+            selSuf.addEventListener('focus', () => selSuf.select());
             tdSuf.appendChild(selSuf);
 
             const tdLvl = document.createElement('td');
@@ -253,8 +249,8 @@
         SLOTS.forEach(slot => {
             const tr = document.querySelector(`tr[data-slot="${slot.id}"]`);
             const baseName = tr.querySelector('.base').value;
-            const pre = preMap[tr.querySelector('.pre').value];
-            const suf = sufMap[tr.querySelector('.suf').value];
+            const pre = preMap[tr.querySelector('.pre').value] || prefixes[0];
+            const suf = sufMap[tr.querySelector('.suf').value] || suffixes[0];
             const encEl = tr.querySelector('.enchant');
             const enc = encEl ? (parseInt(encEl.value, 10) || 0) : 0;
 
@@ -471,6 +467,24 @@
         };
         prefixes = [makeNone(pre[0]), ...pre.slice().sort((a, b) => b.level - a.level)];
         suffixes = [makeNone(suf[0]), ...suf.slice().sort((a, b) => b.level - a.level)];
+
+        const makeDatalist = (id, list) => {
+            let dl = document.getElementById(id);
+            if (!dl) {
+                dl = document.createElement('datalist');
+                dl.id = id;
+                document.body.appendChild(dl);
+            }
+            dl.innerHTML = '';
+            list.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.name;
+                opt.textContent = `${item.name} (${item.level})`;
+                dl.appendChild(opt);
+            });
+        };
+        makeDatalist('prefixDatalist', prefixes);
+        makeDatalist('suffixDatalist', suffixes);
         const mapEquip = (arr) => arr.map(x => ({ name: x.name, level: getBaseLevel(x), armWhite: getBaseArmourWhite(x) }));
         equipByFile = {
             'Armour.json': mapEquip(arm),
@@ -550,8 +564,8 @@
                 Chest: { base: 'Leather armour', pre: 'Lucius', suf: 'of Fortune', enc: 535 },
                 Helmet: { base: 'Iron cap', pre: 'Lucius', suf: 'of Fortune', enc: 450 },
                 Gloves: { base: 'Leather gloves', pre: 'Lucius', suf: 'of Fortune', enc: 453 },
-                Weapon: { base: 'Broad sword', pre: 'Sebastianus`', suf: 'of Threat', enc: 52 },
-                Shield: { base: 'Wooden shield', pre: 'Lucius', suf: 'of Ramparts', enc: 550 },
+                Weapon: { base: 'Gut graze', pre: 'Sebastianus`', suf: 'of Threat', enc: 52 },
+                Shield: { base: 'Titanium Shield', pre: 'Lucius', suf: 'of Ramparts', enc: 550 },
                 Shoes: { base: 'Sandals', pre: 'Timotius`', suf: 'of Solitude', enc: 550 },
                 Amulet: { base: 'Gold symbol', pre: 'Sebastianus`', suf: 'of Fortune' },
                 Ring1: { base: 'Golden ring', pre: 'Sebastianus`', suf: 'of Threat' },
